@@ -1,0 +1,276 @@
+<title>Garrete Equipetrol</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, quiet luxury: a preventa brochure from a Santa Cruz developer
+   IDEA the scroll is the visit: street, lobby, living room, terrace at sunset
+   PICTURE full-bleed canvas fly-through scrubbed by scroll (240 frames from 3 Higgsfield clips)
+   COLOUR night sand #14100c, ink #f6efe6, travertine cream #f3ece2, brass #c99a5c, tajibo pink #e58fb4 as tiny accent
+   TYPE Cormorant Garamond display + Manrope text
+   LAYOUT laptop: canvas fills screen, line of copy bottom-left; phone: same, copy stacked over a darker foot */
+:root{color-scheme:dark;--bg:#14100c;--ink:#f6efe6;--muted:#c9bcab;--cream:#f3ece2;--cream-ink:#2a2119;--cream-muted:#6e6052;--brass:#c99a5c;--pink:#e58fb4;--line:rgba(246,239,230,.18)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+section[id]{scroll-margin-top:84px}
+#top{scroll-margin-top:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3,.num{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.02;margin:0}
+a{color:inherit}
+.wrap{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.inner{max-width:1240px;margin:0 auto}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:20;transition:background .3s;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:calc(env(safe-area-inset-top,0px) + 18px);padding-bottom:18px;background:linear-gradient(180deg,rgba(10,8,6,.55),transparent)}
+nav.solid{background:rgba(20,16,12,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{font-family:"Cormorant Garamond",serif;font-size:24px;letter-spacing:.32em;text-decoration:none;white-space:nowrap}
+.brand small{display:block;font-family:Manrope,sans-serif;font-size:10px;letter-spacing:.3em;color:var(--muted);margin-top:-2px}
+nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-size:13px;align-items:center}
+nav ul a{text-decoration:none;color:var(--muted)}
+nav ul a:hover{color:var(--ink)}
+.pill{background:var(--brass);color:#1b140d !important;padding:10px 18px;border-radius:999px;font-weight:700;white-space:nowrap}
+
+/* fly-through */
+.scene{height:760vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;background:#2a1e14}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,9,6,.62) 0%,rgba(12,9,6,.18) 45%,transparent 70%),linear-gradient(0deg,rgba(12,9,6,.55),transparent 40%);pointer-events:none}
+.say{position:absolute;left:max(5vw,16px);bottom:clamp(64px,13vh,140px);max-width:min(640px,88vw);opacity:0;transform:translateY(24px);transition:opacity .5s ease,transform .5s ease;pointer-events:none}
+.say.on{opacity:1;transform:none}
+.say h1,.say h2{font-size:clamp(48px,7.4vw,112px);text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.say p{font-size:17px;color:var(--ink);opacity:.86;max-width:440px;margin:18px 0 0}
+.tag{display:inline-flex;gap:10px;align-items:center;font-size:13px;color:var(--ink);background:rgba(20,16,12,.45);backdrop-filter:blur(6px);border:1px solid var(--line);padding:8px 14px;border-radius:999px;margin-bottom:22px}
+.tag i{width:7px;height:7px;border-radius:50%;background:var(--pink)}
+.room{position:absolute;right:max(5vw,16px);bottom:clamp(64px,13vh,140px);font-size:13px;color:var(--muted);text-align:right}
+.room b{display:block;font-family:"Cormorant Garamond",serif;font-weight:400;font-size:26px;color:var(--ink)}
+.bar{position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:34px;height:2px;background:var(--line);border-radius:2px}
+.bar span{display:block;height:100%;width:0;background:var(--brass);border-radius:2px}
+.hint{position:absolute;left:50%;bottom:48px;translate:-50% 0;font-size:13px;color:var(--muted);transition:opacity .4s}
+.load{position:absolute;right:max(5vw,16px);top:calc(env(safe-area-inset-top,0px) + 84px);font-size:12px;color:var(--muted)}
+
+/* figures */
+.figs{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-block:clamp(40px,6vw,80px)}
+.figs .inner{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:28px}
+.num{font-size:clamp(56px,7vw,96px);color:var(--ink)}
+.figs p{margin:6px 0 0;color:var(--muted);font-size:15px}
+
+/* tipologias */
+.tipos{background:var(--cream);color:var(--cream-ink);padding-block:clamp(56px,8vw,120px)}
+.head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:clamp(32px,4vw,56px)}
+.head h2{font-size:clamp(42px,5.6vw,80px)}
+.head p{color:var(--cream-muted);margin:0;max-width:460px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.card{display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .6s ease}
+.card:hover img{transform:scale(1.035)}
+.card .pic{overflow:hidden;border-radius:4px}
+.card h3{font-size:34px;margin:18px 0 4px}
+.specs{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--cream-muted);font-size:14px;margin:0 0 14px;padding:0;list-style:none}
+.price{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(42,33,25,.16);padding-top:14px;font-size:14px;color:var(--cream-muted)}
+.price b{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:28px;color:var(--cream-ink);white-space:nowrap}
+.note{margin:28px 0 0;font-size:13px;color:var(--cream-muted)}
+
+/* ubicacion */
+.ubi{position:relative;min-height:min(100svh,880px);display:grid;align-items:center;padding-block:clamp(56px,8vw,110px);background:#1d150e url(img/terraza.webp) center/cover no-repeat}
+.ubi::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,10,7,.86) 0%,rgba(14,10,7,.6) 42%,rgba(14,10,7,.05) 75%)}
+.ubi .inner{position:relative;width:100%}
+.ubi .panel{max-width:520px}
+.ubi h2{font-size:clamp(42px,5.6vw,80px);margin-bottom:16px}
+.ubi .lead{color:var(--muted);margin:0 0 28px}
+.near{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.near li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.near span:last-child{color:var(--brass);white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* cierre */
+.end{padding-block:clamp(72px,10vw,150px);text-align:left}
+.end .inner{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:end}
+.end h2{font-size:clamp(48px,7vw,104px)}
+.end dl{margin:0;display:grid;gap:18px}
+.end dt{font-size:13px;color:var(--muted)}
+.end dd{margin:2px 0 0;font-size:18px}
+.btn{display:inline-block;margin-top:28px;background:var(--brass);color:#1b140d;text-decoration:none;font-weight:700;padding:15px 26px;border-radius:999px}
+footer{border-top:1px solid var(--line);padding-block:26px calc(26px + env(safe-area-inset-bottom,0px));font-size:13px;color:var(--muted)}
+footer .inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
+
+@media(max-width:900px){.cards{grid-template-columns:minmax(0,1fr)}.head,.end .inner{grid-template-columns:minmax(0,1fr)}.card{display:grid;grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){nav ul li:not(:last-child){display:none}.room{display:none}.say p{font-size:15px}.ubi::before{background:linear-gradient(0deg,rgba(14,10,7,.9) 30%,rgba(14,10,7,.45))}.ubi{align-items:end}}
+@media(prefers-reduced-motion:reduce){.say{transition:none}html{scroll-behavior:auto}.card img{transition:none}}
+</style>
+
+<nav class="wrap">
+  <a class="brand" href="#top">GARRETE<small>EQUIPETROL</small></a>
+  <ul>
+    <li><a href="#top">Recorrido</a></li>
+    <li><a href="#tipologias">Tipologías</a></li>
+    <li><a href="#ubicacion">Ubicación</a></li>
+    <li><a class="pill" href="#contacto">Agendar visita</a></li>
+  </ul>
+</nav>
+
+<main>
+  <section class="scene" id="top">
+    <div class="stage">
+      <canvas id="cv" aria-label="Recorrido por Garrete: fachada, lobby, departamento y terraza al atardecer" role="img"></canvas>
+      <div class="shade"></div>
+
+      <div class="say on" data-from="0" data-to="0.13">
+        <span class="tag"><i></i>Preventa · Entrega 2028</span>
+        <h1>Vivir en lo alto<br>de Equipetrol.</h1>
+        <p>Dieciocho pisos de travertino, madera y luz de atardecer, entre tajibos y palmeras de Santa Cruz.</p>
+      </div>
+      <div class="say" data-from="0.30" data-to="0.46">
+        <h2>Bienvenido<br>a casa.</h2>
+        <p>Un lobby de doble altura que recibe la luz de la tarde antes que tú.</p>
+      </div>
+      <div class="say" data-from="0.64" data-to="0.79">
+        <h2>La luz<br>entra primero.</h2>
+        <p>Ventanales de piso a techo que se abren por completo hacia la terraza.</p>
+      </div>
+      <div class="say" data-from="0.89" data-to="1.01">
+        <h2>Aquí el atardecer<br>es tuyo.</h2>
+        <p>Terraza privada de cara al poniente, con toda la ciudad a tus pies.</p>
+      </div>
+
+      <div class="room" id="room"><span>Estás en</span><b>La avenida</b></div>
+      <div class="hint" id="hint">Desliza para entrar ↓</div>
+      <div class="load" id="load">Cargando recorrido…</div>
+      <div class="bar"><span id="bar"></span></div>
+    </div>
+  </section>
+
+  <section class="figs wrap" aria-label="Garrete en cifras">
+    <div class="inner">
+      <div><div class="num">18</div><p>pisos sobre Equipetrol</p></div>
+      <div><div class="num">64</div><p>departamentos, cuatro por planta</p></div>
+      <div><div class="num">3</div><p>tipologías, de 62 a 145&nbsp;m²</p></div>
+      <div><div class="num">2028</div><p>entrega estimada</p></div>
+    </div>
+  </section>
+
+  <section class="tipos wrap" id="tipologias">
+    <div class="inner">
+      <div class="head">
+        <h2>Tres formas de vivir en lo alto.</h2>
+        <p>Todas con terraza, cocina abierta y orientación al atardecer. Elige la que se parece a tu vida de hoy, o a la que viene.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="pic"><img src="img/tipo1.webp" alt="Departamento de 1 dormitorio en vista isométrica" loading="lazy"></div>
+          <h3>Garrete Uno</h3>
+          <ul class="specs"><li>1 dormitorio</li><li>1 baño</li><li>62 m²</li><li>Balcón</li></ul>
+          <div class="price"><span>Desde</span><b>$us 118.000</b></div>
+        </article>
+        <article class="card">
+          <div class="pic"><img src="img/tipo2.webp" alt="Departamento de 2 dormitorios en vista isométrica" loading="lazy"></div>
+          <h3>Garrete Dos</h3>
+          <ul class="specs"><li>2 dormitorios</li><li>2 baños</li><li>98 m²</li><li>Terraza</li></ul>
+          <div class="price"><span>Desde</span><b>$us 176.000</b></div>
+        </article>
+        <article class="card">
+          <div class="pic"><img src="img/tipo3.webp" alt="Departamento de 3 dormitorios con piscina en vista isométrica" loading="lazy"></div>
+          <h3>Garrete Tres</h3>
+          <ul class="specs"><li>3 dormitorios</li><li>3 baños</li><li>145 m²</li><li>Terraza con piscina</li></ul>
+          <div class="price"><span>Desde</span><b>$us 259.000</b></div>
+        </article>
+      </div>
+      <p class="note">Precios y superficies referenciales de un proyecto conceptual.</p>
+    </div>
+  </section>
+
+  <section class="ubi wrap" id="ubicacion">
+    <div class="inner">
+      <div class="panel">
+        <h2>En el corazón de Equipetrol.</h2>
+        <p class="lead">Santa Cruz de la Sierra. A pasos de la Av. San Martín, con todo lo que importa a minutos.</p>
+        <ul class="near">
+          <li><span>Av. San Martín, restaurantes y cafés</span><span>3 min a pie</span></li>
+          <li><span>Centros comerciales</span><span>5 min</span></li>
+          <li><span>Colegios y clínicas</span><span>8 min</span></li>
+          <li><span>Segundo anillo</span><span>4 min</span></li>
+          <li><span>Aeropuerto Viru Viru</span><span>25 min aprox.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="end wrap" id="contacto">
+    <div class="inner">
+      <div>
+        <h2>Ven a ver<br>el atardecer.</h2>
+        <a class="btn" href="#top">Ver el recorrido otra vez</a>
+      </div>
+      <dl>
+        <div><dt>Showroom</dt><dd>Equipetrol Norte, Santa Cruz</dd></div>
+        <div><dt>Horario</dt><dd>Lunes a sábado, 9:00 a 19:00</dd></div>
+        <div><dt>Preventa</dt><dd>Reserva con el 10% y paga en cuotas hasta la entrega</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div class="inner">
+    <span>Proyecto conceptual: Garrete, sus datos y precios son ficticios.</span>
+    <span>Diseño y desarrollo por Pixel Studio Bolivia · Claude + Higgsfield</span>
+  </div>
+</footer>
+
+<script>
+{
+  const N = 240; // frames/f001.webp … f240.webp: clips of 90, 90 and 60 frames
+  const ROOMS = [[0,'La avenida'],[0.3,'El lobby'],[0.66,'Tu sala'],[0.86,'Tu terraza']];
+  const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+  const scene = document.getElementById('top');
+  const says = [...document.querySelectorAll('.say')];
+  const bar = document.getElementById('bar'), hint = document.getElementById('hint');
+  const nav = document.querySelector('nav');
+  const room = document.querySelector('#room b'), load = document.getElementById('load');
+  const frames = new Array(N);
+  let loaded = 0, pos = 0, shown = -1;
+
+  const src = i => `frames/f${String(i + 1).padStart(3, '0')}.webp`;
+  // load first frame, then every 8th, then fill gaps, so scrubbing works early
+  const order = [...new Set([0, ...Array.from({length: N}, (_, i) => i).filter(i => i % 8 === 0), ...Array.from({length: N}, (_, i) => i)])];
+  order.forEach(i => {
+    const im = new Image();
+    im.decoding = 'async';
+    im.onload = () => { frames[i] = im; loaded++; load.textContent = loaded < N ? `Cargando recorrido ${Math.round(loaded / N * 100)}%` : ''; if (i === 0 || Math.abs(i - pos) < 2) draw(true); };
+    im.src = src(i);
+  });
+
+  const nearest = i => { for (let d = 0; d < N; d++) { if (frames[i - d]) return i - d; if (frames[i + d]) return i + d; } return -1; };
+
+  function size() {
+    const r = Math.min(devicePixelRatio || 1, 2);
+    cv.width = Math.round(cv.clientWidth * r); cv.height = Math.round(cv.clientHeight * r);
+    draw(true);
+  }
+  function cover(im, alpha) {
+    const W = cv.width, H = cv.height, s = Math.max(W / im.naturalWidth, H / im.naturalHeight);
+    const w = im.naturalWidth * s, h = im.naturalHeight * s;
+    ctx.globalAlpha = alpha; ctx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h); ctx.globalAlpha = 1;
+  }
+  function draw(force) {
+    const a = Math.floor(pos), t = pos - a, key = a + t.toFixed(2);
+    if (!force && key === shown) return; shown = key;
+    const ia = nearest(a); if (ia < 0) return;
+    cover(frames[ia], 1);
+    // blend toward the next frame so scrubbing stays smooth between stored frames
+    if (t > 0.02 && frames[a + 1]) cover(frames[a + 1], t);
+  }
+  function update() {
+    const r = scene.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+    pos = p * (N - 1);
+    draw(false);
+    says.forEach(s => s.classList.toggle('on', p >= +s.dataset.from && p < +s.dataset.to));
+    bar.style.width = (p * 100) + '%';
+    hint.style.opacity = p > 0.02 ? 0 : 1;
+    room.textContent = ROOMS.filter(([at]) => p >= at).pop()[1];
+    nav.classList.toggle('solid', r.bottom < innerHeight * 1.05);
+  }
+  let ticking = false;
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { update(); ticking = false; }); } }, {passive: true});
+  const ro = new ResizeObserver(size); ro.observe(cv);
+  update();
+}
+</script>
