@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pilfrut Piña — Concepto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #07110a;
+    --green: #2fae3f;
+    --lime: #c6f24e;
+    --gold: #ffb627;
+    --orange: #ff7a1a;
+    --text: #f4f7ef;
+    --muted: #a9b8a3;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: Inter, system-ui, sans-serif; overflow-x: hidden; }
+  img { display: block; max-width: 100%; }
+
+  /* Fondo que cambia de color con el scroll (--glow lo mueve el JS) */
+  .bg {
+    position: fixed; inset: 0; z-index: -1;
+    background:
+      radial-gradient(60% 55% at 50% 60%, var(--glow, rgba(47,174,63,.35)), transparent 70%),
+      linear-gradient(180deg, #050b06 0%, var(--bg) 100%);
+    transition: background .2s linear;
+  }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px clamp(16px, 4vw, 48px);
+    background: linear-gradient(180deg, rgba(0,0,0,.6), transparent);
+  }
+  .logo { font-family: Anton, sans-serif; font-size: 26px; letter-spacing: 1px; color: var(--lime); }
+  .logo span { color: var(--gold); }
+  nav ul { display: flex; gap: 28px; list-style: none; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; }
+  nav a { color: var(--muted); text-decoration: none; }
+  nav a:hover { color: var(--text); }
+  .pill { background: var(--lime); color: #0b1a0d !important; padding: 8px 16px; border-radius: 999px; }
+
+  /* Puntos laterales de progreso */
+  .dots { position: fixed; right: clamp(12px, 2vw, 28px); top: 50%; transform: translateY(-50%); z-index: 10; display: grid; gap: 12px; }
+  .dots i { width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--muted); transition: .3s; }
+  .dots i.on { background: var(--lime); border-color: var(--lime); transform: scale(1.4); }
+
+  /* ---------- Escena fija ---------- */
+  .scene { height: 600vh; position: relative; }
+  .stage { position: sticky; top: 0; height: 100vh; overflow: hidden; display: grid; place-items: center; }
+
+  .bigword {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    font-family: Anton, sans-serif; font-size: clamp(90px, 22vw, 340px); line-height: .85; text-align: center;
+    color: transparent; -webkit-text-stroke: 2px rgba(198,242,78,.18);
+    opacity: var(--wordOp, 0); transform: scale(var(--wordScale, 1.1));
+    pointer-events: none; user-select: none;
+  }
+  .bigword.fill { color: rgba(255,182,39,.9); -webkit-text-stroke: 0; filter: blur(.5px); }
+
+  .bottle-wrap {
+    position: relative; height: min(88vh, 860px); aspect-ratio: 1 / 1;
+    transform: translate(var(--x, 0), var(--y, 0)) rotate(var(--r, 0deg)) scale(var(--s, 1));
+    will-change: transform;
+  }
+  .bottle-wrap img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+    filter: drop-shadow(0 40px 60px rgba(0,0,0,.65)) drop-shadow(0 0 40px var(--halo, rgba(198,242,78,.25)));
+    -webkit-box-reflect: below 4px linear-gradient(transparent 72%, rgba(255,255,255,.18));
+  }
+  #b2 { opacity: var(--alt, 0); }
+  #b1 { opacity: calc(1 - var(--alt, 0)); }
+
+  .float { animation: float 5s ease-in-out infinite; }
+  @keyframes float { 50% { translate: 0 -14px; } }
+
+  .fruit {
+    position: absolute; width: clamp(140px, 22vw, 320px); pointer-events: none;
+    filter: drop-shadow(0 20px 30px rgba(0,0,0,.6));
+    transform: translate(var(--fx, 0), var(--fy, 0)) rotate(var(--fr, 0deg));
+    opacity: var(--fo, 1);
+  }
+  .f1 { left: 4%; top: 22%; }
+  .f2 { right: 6%; bottom: 20%; width: clamp(110px, 16vw, 240px); }
+  .f3 { left: 18%; bottom: 4%; width: clamp(80px, 10vw, 150px); filter: blur(3px) drop-shadow(0 20px 30px rgba(0,0,0,.6)); }
+
+  /* Textos que aparecen en cada parada */
+  .copy {
+    position: absolute; left: clamp(16px, 7vw, 120px); top: 50%; width: min(400px, 40vw);
+    transform: translateY(calc(-50% + var(--ty, 30px))); opacity: var(--op, 0);
+    transition: opacity .35s, transform .35s;
+  }
+  .copy.right { left: auto; right: clamp(40px, 8vw, 140px); text-align: right; }
+  .copy small { display: inline-block; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: var(--lime); border-top: 2px solid var(--lime); padding-top: 10px; margin-bottom: 14px; }
+  .copy h2 { font-family: Anton, sans-serif; font-size: clamp(40px, 6vw, 84px); line-height: .95; text-transform: uppercase; }
+  .copy p { margin-top: 16px; color: var(--muted); font-size: 16px; line-height: 1.6; }
+
+  .hint { position: absolute; bottom: 28px; left: 50%; translate: -50% 0; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); opacity: var(--hint, 1); }
+
+  /* ---------- Final ---------- */
+  .final { min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 120px 16px 60px; position: relative; }
+  .final h2 { font-family: Anton, sans-serif; font-size: clamp(56px, 11vw, 160px); line-height: .9; text-transform: uppercase; }
+  .final h2 span { color: var(--gold); }
+  .final p { color: var(--muted); margin: 20px auto 32px; max-width: 520px; line-height: 1.6; }
+  .btn { display: inline-block; background: var(--lime); color: #0b1a0d; font-weight: 800; text-decoration: none; padding: 16px 32px; border-radius: 999px; text-transform: uppercase; letter-spacing: 2px; font-size: 14px; }
+  footer { text-align: center; padding: 28px 16px; font-size: 12px; color: var(--muted); border-top: 1px solid rgba(255,255,255,.08); }
+
+  @media (max-width: 760px) {
+    nav ul li:not(:last-child) { display: none; }
+    .copy, .copy.right { left: 16px; right: 16px; width: auto; text-align: left; top: auto; bottom: 9vh; transform: translateY(var(--ty, 30px)); }
+    .copy p { font-size: 14px; }
+    .bottle-wrap { height: 62vh; }
+    .dots { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .float { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="bg" id="bg"></div>
+
+<nav>
+  <div class="logo">PIL<span>FRUT</span></div>
+  <ul>
+    <li><a href="#sabor">Sabor</a></li>
+    <li><a href="#tamano">2 Litros</a></li>
+    <li><a href="#final">Compartir</a></li>
+    <li><a class="pill" href="#final">Probar</a></li>
+  </ul>
+</nav>
+
+<div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+<main>
+  <section class="scene" id="scene">
+    <div class="stage" id="stage">
+      <div class="bigword" id="word1" aria-hidden="true">PURA<br>PIÑA</div>
+      <div class="bigword fill" id="word2" aria-hidden="true">PURA<br>PIÑA</div>
+
+      <!-- shortcut: imágenes servidas desde la CDN de Higgsfield; si un día no cargan, descárgalas a ./img/ y cambia los src -->
+      <img class="fruit f1" id="f1" alt="" src="https://d8j0ntlcm91z4.cloudfront.net/user_3M7nZaIBwTQofFlJjYw9DEExLDi/hf_20261130_024436_048dd765-7e74-4cb5-abd5-e35a466d25a4.png">
+      <img class="fruit f2" id="f2" alt="" src="https://d8j0ntlcm91z4.cloudfront.net/user_3M7nZaIBwTQofFlJjYw9DEExLDi/hf_20261130_024436_048dd765-7e74-4cb5-abd5-e35a466d25a4.png">
+      <img class="fruit f3" id="f3" alt="" src="https://d8j0ntlcm91z4.cloudfront.net/user_3M7nZaIBwTQofFlJjYw9DEExLDi/hf_20261130_024436_048dd765-7e74-4cb5-abd5-e35a466d25a4.png">
+
+      <div class="float">
+        <div class="bottle-wrap" id="bottle">
+          <img id="b1" alt="Botella de Pilfrut sabor piña de 2 litros" src="https://d8j0ntlcm91z4.cloudfront.net/user_3M7nZaIBwTQofFlJjYw9DEExLDi/hf_20261130_024421_9247c609-29db-46dd-b3aa-a2806f475287.png">
+          <img id="b2" alt="" src="https://d8j0ntlcm91z4.cloudfront.net/user_3M7nZaIBwTQofFlJjYw9DEExLDi/hf_20261130_024434_e738583d-0159-4b37-99e8-abd2924eaa60.png">
+        </div>
+      </div>
+
+      <div class="copy" data-at="0.18" id="sabor">
+        <small>01 · Sabor</small>
+        <h2>Sabor<br>Piña</h2>
+        <p>Dulce, tropical y bien fría. El sabor de siempre, ahora como nunca lo habías visto.</p>
+      </div>
+      <div class="copy right" data-at="0.40" id="tamano">
+        <small>02 · Tamaño</small>
+        <h2>2 Litros</h2>
+        <p>Una botella que alcanza para toda la mesa. Para el almuerzo, la cancha o la reunión.</p>
+      </div>
+      <div class="copy" data-at="0.62">
+        <small>03 · Marca</small>
+        <h2>De la<br>familia Pil</h2>
+        <p>La marca que ya está en tu casa, en una versión que se toma con los ojos.</p>
+      </div>
+
+      <div class="hint" id="hint">Desliza ↓</div>
+    </div>
+  </section>
+
+  <section class="final" id="final">
+    <div>
+      <h2>Ábrela.<br><span>Compártela.</span></h2>
+      <p>Pilfrut Piña 2L. Sírvela bien fría.</p>
+      <a class="btn" href="#scene">Ver de nuevo</a>
+    </div>
+  </section>
+</main>
+
+<footer>Concepto no oficial creado por Pixel Studio Bolivia con Claude + Higgsfield. Pilfrut y Pil son marcas de sus respectivos dueños.</footer>
+
+<script>
+  // Paradas de la animación: p = progreso del scroll dentro de la escena (0 a 1).
+  // x/y en vw/vh, r en grados, s escala, alt = mezcla con la botella inclinada, glow = color de fondo.
+  const STOPS = [
+    { p: 0.00, x: 0,   y: 0,  r: 0,   s: 1.00, alt: 0, word: 0,   fill: 0, glow: [47,174,63,.35] },
+    { p: 0.18, x: 18,  y: 0,  r: 12,  s: 1.05, alt: 0, word: 0,   fill: 0, glow: [255,122,26,.40] },
+    { p: 0.40, x: -18, y: 0,  r: -14, s: 1.05, alt: 1, word: 0,   fill: 0, glow: [255,182,39,.45] },
+    { p: 0.62, x: 18,  y: 2,  r: 8,   s: 1.00, alt: 1, word: 0,   fill: 0, glow: [47,174,63,.45] },
+    { p: 0.82, x: 0,   y: 0,  r: -6,  s: 0.85, alt: 0, word: 1,   fill: 1, glow: [255,122,26,.55] },
+    { p: 1.00, x: 0,   y: 0,  r: 0,   s: 1.10, alt: 0, word: 0.6, fill: 0, glow: [198,242,78,.35] },
+  ];
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const ease = t => t < .5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2) / 2;
+
+  function at(p) {
+    let i = STOPS.findIndex(s => s.p >= p);
+    if (i <= 0) return STOPS[0];
+    const a = STOPS[i-1], b = STOPS[i], t = ease((p - a.p) / (b.p - a.p));
+    const out = {};
+    for (const k in a) out[k] = k === 'glow' ? a.glow.map((v, j) => lerp(v, b.glow[j], t)) : lerp(a[k], b[k], t);
+    return out;
+  }
+
+  const scene = document.getElementById('scene');
+  const bottle = document.getElementById('bottle').style;
+  const bg = document.getElementById('bg').style;
+  const w1 = document.getElementById('word1').style, w2 = document.getElementById('word2').style;
+  const fruits = ['f1','f2','f3'].map(id => document.getElementById(id).style);
+  const copies = [...document.querySelectorAll('.copy')];
+  const dots = [...document.querySelectorAll('.dots i')];
+  const hint = document.getElementById('hint').style;
+
+  function render() {
+    const r = scene.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+    const v = at(p);
+
+    bottle.setProperty('--x', v.x + 'vw');
+    bottle.setProperty('--y', v.y + 'vh');
+    bottle.setProperty('--r', v.r + 'deg');
+    bottle.setProperty('--s', v.s);
+    bottle.setProperty('--alt', v.alt);
+    bg.setProperty('--glow', `rgba(${v.glow.map((n, i) => i < 3 ? Math.round(n) : n.toFixed(2)).join(',')})`);
+    w1.setProperty('--wordOp', 1 - v.fill * 0.2);
+    w1.setProperty('--wordScale', 1.15 - p * 0.15);
+    w2.setProperty('--wordOp', v.fill);
+    w2.setProperty('--wordScale', 1.15 - p * 0.15);
+
+    // Parallax de la piña: cada trozo a distinta velocidad
+    fruits.forEach((f, i) => {
+      const k = [1, -1.4, 2][i];
+      f.setProperty('--fy', (-p * 25 * k) + 'vh');
+      f.setProperty('--fx', (Math.sin(p * 6 + i) * 3) + 'vw');
+      f.setProperty('--fr', (p * 120 * k) + 'deg');
+    });
+
+    // Cada texto se muestra cerca de su parada
+    copies.forEach(c => {
+      const d = Math.abs(p - parseFloat(c.dataset.at));
+      const on = d < 0.09;
+      c.style.setProperty('--op', on ? 1 : 0);
+      c.style.setProperty('--ty', on ? '0px' : (p < c.dataset.at ? '30px' : '-30px'));
+    });
+
+    const active = Math.min(dots.length - 1, Math.floor(p * dots.length));
+    dots.forEach((d, i) => d.classList.toggle('on', i === active));
+    hint.setProperty('--hint', p > 0.03 ? 0 : 1);
+  }
+
+  let ticking = false;
+  addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(() => { render(); ticking = false; }); }
+  }, { passive: true });
+  addEventListener('resize', render);
+  render();
+
+  // Auto-chequeo de la interpolación (se ve en la consola)
+  console.assert(at(0).x === 0 && Math.abs(at(1).s - 1.10) < 1e-9 && Math.abs(at(0.09).x - 9) < 0.01, 'interpolación rota');
+</script>
+</body>
+</html>
