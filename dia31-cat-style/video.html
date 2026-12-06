@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8">
+<!-- Video «Día 31 · Cat Style». 1080x1920. render(t) dibuja el fotograma del segundo t.
+     SEG: 12 segmentos [inicio, fin] (uno por frase de la voz). Escenas: 0 intro · 1 su TikTok · 2 prendas · 3 alfombra
+     · 4 problema · 5 «les hice una» · 6-9 demo en el celular · 10 pregunta · 11 cierre. -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+body{font-family:Inter,system-ui,sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+.abs{position:absolute}
+.sc{position:absolute;inset:0;opacity:0}
+#bg{inset:0;background:radial-gradient(1000px 1000px at 50% 40%,#1a1a1a 0%,#000 70%)}
+#grid{inset:0;opacity:.06;background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:90px 90px}
+#rugbg{inset:0;background:url(demo/img/hero-celeste.jpg) center/cover;opacity:0;filter:saturate(1.1)}
+#brand{top:64px;left:0;right:0;display:flex;justify-content:center;gap:14px;z-index:30}
+.chip{display:inline-flex;align-items:center;gap:14px;padding:12px 24px;border-radius:999px;border:1px solid rgba(255,255,255,.25);font-size:28px;font-weight:600;background:rgba(0,0,0,.55)}
+.pb{width:44px;height:44px;border-radius:12px;background:#fff;color:#000;display:grid;place-items:center;font-weight:900;font-size:21px}
+#daychip{background:#fff;color:#000;font-weight:900;border-color:#fff}
+
+/* intro */
+#s0{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#dl{font-size:44px;font-weight:600;letter-spacing:.5em;color:#bbb;margin-left:.5em}
+#num{position:relative;height:420px;width:700px;overflow:hidden;margin:10px 0}
+#num div{position:absolute;left:0;right:0;font-size:420px;font-weight:900;line-height:420px;letter-spacing:-.06em}
+#vis{display:flex;flex-direction:column;align-items:flex-end;gap:10px;margin-top:40px}
+.bub{padding:24px 32px;border-radius:34px;font-size:40px;font-weight:700;white-space:nowrap;box-shadow:0 26px 60px rgba(0,0,0,.6)}
+.bub small{display:block;font-size:24px;font-weight:600;letter-spacing:.12em;opacity:.6;margin-bottom:4px}
+.bw{background:#fff;color:#000}.bd{background:#1c1c1c;color:#fff;border:2px solid #444}.bg{background:#dcf8c6;color:#000}
+.seen{font-size:28px;color:#53bdeb;font-weight:700}
+
+/* teléfono */
+#phone{left:270px;top:250px;width:540px;height:1110px;border-radius:78px;background:#111;padding:16px;box-shadow:0 0 0 3px #3a3a3a,0 80px 160px rgba(0,0,0,.8);z-index:10;opacity:0}
+#screen{width:100%;height:100%;border-radius:64px;overflow:hidden;position:relative;background:#fff}
+#screen iframe{border:0;width:390px;height:844px;transform-origin:0 0;position:absolute;left:0;top:0}
+#rec{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+#notch{position:absolute;top:24px;left:50%;width:150px;height:40px;margin-left:-75px;border-radius:30px;background:#000;z-index:5}
+#tap{width:110px;height:110px;border-radius:50%;border:6px solid #fff;background:rgba(255,255,255,.25);margin:-55px 0 0 -55px;z-index:40;opacity:0;box-shadow:0 0 0 4px rgba(0,0,0,.3)}
+.tag{display:inline-flex;align-items:center;gap:12px;padding:18px 28px;border-radius:24px;background:#fff;color:#000;font-size:38px;font-weight:800;box-shadow:0 26px 60px rgba(0,0,0,.6);white-space:nowrap;z-index:20}
+.tag.lime{background:#b6e02a}
+.tag.dark{background:#000;color:#fff;border:2px solid #fff}
+
+/* prendas */
+.pc{position:absolute;width:330px;background:#fff;padding:12px 12px 18px;border-radius:18px;box-shadow:0 40px 90px rgba(0,0,0,.7);color:#000}
+.pc img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px}
+.pc b{display:block;font-size:30px;font-weight:800;margin-top:12px;text-align:center}
+
+/* problema */
+#nf{left:70px;right:70px;top:420px;background:#fff;color:#000;border-radius:36px;padding:36px 40px;box-shadow:0 40px 120px rgba(0,0,0,.7)}
+#nf .q{font-size:40px;font-weight:700;border:3px solid #ddd;border-radius:999px;padding:16px 28px;display:flex;justify-content:space-between}
+#nf .r{font-size:44px;font-weight:900;margin-top:28px;text-align:center}
+#nf .r small{display:block;font-size:30px;font-weight:600;color:#777;margin-top:6px}
+#chats{left:70px;right:70px;top:900px;display:flex;flex-direction:column;gap:22px}
+
+/* les hice una */
+#s5{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#big{font-size:150px;font-weight:900;letter-spacing:-.05em;line-height:.92}
+#logo{font-family:"UnifrakturCook",serif;font-size:150px;color:#b6e02a;margin-top:30px}
+
+/* pregunta y cierre */
+#s10{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:40px}
+#s10 .n{font-family:"UnifrakturCook",serif;font-size:170px;line-height:1}
+#s10 .q{font-size:84px;font-weight:900;letter-spacing:-.03em;line-height:1}
+#s11{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:34px;padding:0 80px}
+#s11 h2{font-size:96px;font-weight:900;letter-spacing:-.04em;line-height:.95}
+#s11 .wa{background:#25d366;color:#000;font-size:72px;font-weight:900;padding:28px 50px;border-radius:30px}
+#s11 p{font-size:38px;color:#bbb;font-weight:600}
+
+/* subtítulos */
+#cap{left:60px;right:60px;top:1470px;text-align:center;font-size:62px;font-weight:900;line-height:1.12;letter-spacing:-.01em;z-index:50;text-shadow:0 4px 0 #000,0 -4px 0 #000,4px 0 0 #000,-4px 0 0 #000,0 8px 30px rgba(0,0,0,.8)}
+#cap span{opacity:.25}#cap span.on{opacity:1}
+#cap span.k{color:#b6e02a}
+</style></head><body>
+<div id="bg" class="abs"></div><div id="rugbg" class="abs"></div><div id="grid" class="abs"></div>
+<div id="brand" class="abs"><span class="chip"><span class="pb">PS</span>Pixel Studio Bolivia</span><span class="chip" id="daychip">DÍA 31</span></div>
+
+<div id="s0" class="sc">
+  <div id="dl">DÍA</div>
+  <div id="num"><div id="n30">30</div><div id="n31">31</div></div>
+  <div id="vis"><div class="bub bg"><small>PAPINGO MAMINGA</small>¿Y la página? 👀</div><span class="seen">✓✓ Visto</span></div>
+</div>
+
+<div id="s2" class="sc"></div>
+<div id="s3" class="sc"></div>
+
+<div id="s4" class="sc">
+  <div id="nf" class="abs"><div class="q"><span>catstyle.bo</span><span>🔍</span></div><div class="r">Sin página web<small>Todo es por mensaje</small></div></div>
+  <div id="chats" class="abs"></div>
+</div>
+
+<div id="s5" class="sc"><div id="big">Así que<br>les hice<br>una.</div><div id="logo">Cat Style</div></div>
+<div id="s10" class="sc"><div class="n">Cat Style</div><div class="q">¿me van a<br>responder? 👀</div><div class="bub bd" style="font-size:44px">✓✓ Visto… o no 🙏</div></div>
+<div id="s11" class="sc"><h2>¿Tu negocio tampoco tiene página?</h2><div class="wa">7611 3430</div><p>Escribime y te muestro cómo quedaría la tuya</p></div>
+
+<div id="phone" class="abs"><div id="screen"><img id="rec" alt=""><iframe id="fr" src="demo/index.html"></iframe><div id="notch"></div></div></div>
+<div id="tap" class="abs"></div>
+<div id="tags"></div>
+<div id="cap" class="abs"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const prog=(t,a,d)=>cl((t-a)/d);
+let CFG={lines:[],keys:[]},SEG=[];
+const SC=508/390;
+const fr=$('fr');fr.style.transform=`scale(${SC})`;
+const PRE=[];for(let i=1;i<=160;i++){const im=new Image();im.src=`rec1/${String(i).padStart(4,'0')}.jpg`;PRE.push(im)}
+
+// prendas que vuelan (escena 2)
+const PIECES=[['heaven','Bordados'],['south','Southpole'],['velour-rosa','Velour Y2K'],['azul-front','Ultra baggy']];
+$('s2').innerHTML=PIECES.map(([f,n],i)=>`<div class="pc" id="pc${i}"><img src="demo/img/${f}.jpg"><b>${n}</b></div>`).join('');
+const PPOS=[[90,300,-8],[640,360,7],[110,860,5],[630,900,-6]];
+$('chats').innerHTML=[['bw','¿Precio del baggy negro? 🙏'],['bd','¿Hay talla 34?'],['bw','¿Hacen envío a La Paz?'],['bd','¿Todavía está el velour?']].map(([c,t],i)=>`<div class="bub ${c}" id="ch${i}" style="align-self:${i%2?'flex-end':'flex-start'}">${t}</div>`).join('');
+
+window.applyCfg=()=>{};
+window.ready=()=>{try{const d=fr.contentDocument;return d&&d.querySelectorAll('.card').length>5&&PRE.every(i=>i.complete)&&[...d.images].every(i=>i.complete||i.loading==='lazy')}catch(e){return false}};
+
+function fd(){return fr.contentDocument}
+function fwin(){return fr.contentWindow}
+function rectIn(sel){const d=fd();const el=typeof sel==='string'?d.querySelector(sel):sel;if(!el)return null;const r=el.getBoundingClientRect();
+  return {x:270+16+(r.left+r.width/2)*SC,y:250+16+(r.top+r.height/2)*SC}}
+let demoState='';
+function setDemo(filter,open,thumb){
+  const d=fd();if(!d)return;const key=filter+'|'+open+'|'+thumb;if(key===demoState)return;
+  const dlg=d.getElementById('dlg');
+  const cur=d.querySelector('.filters [aria-pressed=true]');if(!cur||cur.dataset.k!==filter)d.querySelector(`.filters [data-k="${filter}"]`).click();
+  if(open<0&&dlg.open)dlg.close();
+  if(open>=0){if(!dlg.open){d.querySelectorAll('.card')[open].click()}const th=d.querySelectorAll('#d-thumbs button');if(th[thumb])th[thumb].click()}
+  demoState=key;
+}
+function scrollDemo(y){const w=fwin();if(w){w.document.documentElement.style.scrollBehavior='auto';w.scrollTo(0,y)}}
+function offTop(sel){const d=fd();const el=d&&d.querySelector(sel);return el?el.getBoundingClientRect().top+fwin().scrollY:0}
+
+function show(id,o){$(id).style.opacity=o}
+function tagHTML(list){return list.map(([txt,x,y,cls,o,s])=>`<div class="tag ${cls||''} abs" style="left:${x}px;top:${y}px;opacity:${o};transform:scale(${s})">${txt}</div>`).join('')}
+
+window.render=function(t){
+  const S=i=>SEG[i]||[0,0];
+  const END=S(11)[1]+1.2;
+  const sc=(()=>{for(let i=11;i>=0;i--)if(t>=S(i)[0]-.15)return i;return 0})();
+  ['s0','s2','s3','s4','s5','s10','s11'].forEach(id=>show(id,0));
+  let phoneO=0,phoneY=0,phoneS=1,recO=0,tapO=0,tags=[];
+  $('rugbg').style.opacity=0;
+  // escena 0: intro día 31
+  if(sc===0){const a=S(0)[0],p=prog(t,a,.9);show('s0',1);
+    $('n30').style.transform=`translateY(${-420*ease(p)}px)`;$('n31').style.transform=`translateY(${420-420*ease(p)}px)`;
+    $('vis').style.opacity=prog(t,a+1.1,.3);$('vis').style.transform=`translateY(${30-30*back(prog(t,a+1.1,.4))}px)`}
+  // escena 1: su TikTok
+  if(sc===1||sc===2&&t<S(2)[0]+.3){const a=S(1)[0];phoneO=prog(t,a-.15,.3);phoneY=200-200*back(prog(t,a-.15,.5));recO=1;
+    const f=cl(Math.floor((t-a)*30),0,159);$('rec').src=PRE[f].src;
+    tags.push(['@el_estilo_del_gato',90,1180,'',prog(t,a+.8,.25),back(prog(t,a+.8,.35))]);
+    tags.push(['4.301 seguidores',600,330,'lime',prog(t,a+1.4,.25),back(prog(t,a+1.4,.35))]);
+    tags.push(['79,9 mil likes',640,440,'',prog(t,a+1.8,.25),back(prog(t,a+1.8,.35))]);
+    if(sc===2)phoneO*=1-prog(t,S(2)[0]-.1,.3)}
+  // escena 2: prendas
+  if(sc===2&&t>=S(2)[0]-.1){const a=S(2)[0];show('s2',1);PIECES.forEach((_,i)=>{const p=back(prog(t,a+i*.45,.5));const [x,y,r]=PPOS[i];const el=$('pc'+i);
+    el.style.left=x+'px';el.style.top=(y+(1-p)*900)+'px';el.style.transform=`rotate(${r*p}deg) scale(${.8+.2*p})`;el.style.opacity=prog(t,a+i*.45,.15)})}
+  // escena 3: la alfombra
+  if(sc===3){const a=S(3)[0];$('rugbg').style.opacity=ease(prog(t,a-.1,.4));$('rugbg').style.transform=`scale(${1.15-.1*prog(t,a,3)})`;
+    tags.push(['La alfombra verde 🟩',150,620,'',prog(t,a+.3,.25),back(prog(t,a+.3,.35))]);
+    tags.push(['ya es su marca',420,760,'dark',prog(t,a+1.0,.25),back(prog(t,a+1.0,.35))])}
+  // escena 4: problema
+  if(sc===4){const a=S(4)[0];show('s4',1);$('nf').style.transform=`translateY(${-80+80*back(prog(t,a,.45))}px)`;$('nf').style.opacity=prog(t,a,.2);
+    for(let i=0;i<4;i++){const el=$('ch'+i);const p=prog(t,a+.9+i*.5,.3);el.style.opacity=p;el.style.transform=`scale(${.6+.4*back(p)})`}}
+  // escena 5: les hice una
+  if(sc===5){const a=S(5)[0];show('s5',1);$('big').style.transform=`scale(${1.4-.4*ease(prog(t,a,.4))})`;$('big').style.opacity=prog(t,a,.2);
+    $('logo').style.opacity=prog(t,a+.6,.3);$('logo').style.transform=`translateY(${40-40*back(prog(t,a+.6,.4))}px)`}
+  // escenas 6-9: demo
+  if(sc>=6&&sc<=9){phoneO=prog(t,S(6)[0]-.15,.3);phoneY=200-200*back(prog(t,S(6)[0]-.15,.5));recO=0;
+    const col=offTop('#coleccion');
+    if(sc===6){const a=S(6)[0],d=S(6)[1]-a;setDemo('todo',-1,0);scrollDemo(ease(prog(t,a+1.6,d-1.4))*offTop('.cats .catgrid')*.6);
+      tags.push(['Como tienda de marca',90,1180,'lime',prog(t,a+.5,.25),back(prog(t,a+.5,.35))])}
+    if(sc===7){const a=S(7)[0];const ft=offTop('#filters');scrollDemo(ft-120);const tp=a+.8;
+      setDemo(t<tp?'todo':'ultra',-1,0);const r=rectIn('[data-k=ultra]');
+      if(r){$('tap').style.left=r.x+'px';$('tap').style.top=r.y+'px';tapO=t>tp-.35&&t<tp+.35?1:0;$('tap').style.transform=`scale(${t<tp?1:1.3})`}
+      tags.push(['Filtro por ancho',600,330,'',prog(t,a+.3,.25),back(prog(t,a+.3,.35))]);
+      tags.push(['Recto · Baggy · Ultra',520,1190,'dark',prog(t,a+1.2,.25),back(prog(t,a+1.2,.35))])}
+    if(sc===8){const a=S(8)[0];const tp=a+.4,tp2=a+1.8;scrollDemo(offTop('#filters')-120);
+      const card=fd().querySelectorAll('.card')[0];const r=card&&!fd().getElementById('dlg').open?rectIn(card):null;
+      setDemo('ultra',t<tp?-1:0,t<tp2?0:1);
+      if(t<tp&&r){$('tap').style.left=r.x+'px';$('tap').style.top=r.y+'px';tapO=t>tp-.35?1:0}
+      else{const r2=rectIn('#d-thumbs button:nth-child(2)');if(r2){$('tap').style.left=r2.x+'px';$('tap').style.top=r2.y+'px';tapO=t>tp2-.35&&t<tp2+.3?1:0}}
+      tags.push(['Fotos de los dos lados',80,1190,'lime',prog(t,a+.9,.25),back(prog(t,a+.9,.35))])}
+    if(sc===9){const a=S(9)[0];setDemo('ultra',0,1);const dlg=fd().getElementById('dlg');dlg.scrollTop=ease(prog(t,a,.6))*400;
+      const r=rectIn('#d-wa');const tp=a+1.0;if(r){$('tap').style.left=r.x+'px';$('tap').style.top=r.y+'px';tapO=t>tp-.35&&t<tp+.35?1:0}
+      tags.push(['<span style="font-size:26px;font-weight:700;color:#555;display:block">WHATSAPP · CAT STYLE</span>Hola Cat Style, me interesa<br>"Baggy índigo de cadena" 🙌',120,1120,'',prog(t,tp+.2,.25),back(prog(t,tp+.2,.4))].map((v,i)=>i===3?'':v));
+    }
+    if(sc===9)phoneO*=1-prog(t,S(9)[1]-.05,.3);
+  }
+  // escena 10 y 11
+  if(sc===10){const a=S(10)[0];show('s10',ease(prog(t,a-.1,.3)));$('s10').style.transform=`scale(${1.08-.08*ease(prog(t,a,.6))})`}
+  if(sc===11){const a=S(11)[0];show('s11',ease(prog(t,a-.1,.3)))}
+  $('phone').style.opacity=phoneO;$('phone').style.transform=`translateY(${phoneY}px) scale(${phoneS})`;$('rec').style.opacity=recO;fr.style.opacity=1-recO;
+  $('tap').style.opacity=tapO;
+  $('tags').innerHTML=tagHTML(tags.filter(x=>x[4]>0));
+  // subtítulos palabra por palabra
+  const li=(()=>{for(let i=11;i>=0;i--)if(t>=S(i)[0]-.05)return i;return 0})();
+  const words=(CFG.lines[li]||'').split(' ');const a=S(li)[0],b=S(li)[1];const n=Math.floor(cl((t-a)/(b-a))*words.length+.999);
+  const K=CFG.keys||[];
+  $('cap').innerHTML=t>b+.6&&li<11?'':words.map((w,i)=>`<span class="${i<n?'on':''} ${K.some(k=>w.toLowerCase().includes(k))?'k':''}">${w}</span>`).join(' ');
+  return END;
+};
+window.applyCfg=()=>{CFG=window.CFG;SEG=window.SEG};
+</script>
+</body></html>
