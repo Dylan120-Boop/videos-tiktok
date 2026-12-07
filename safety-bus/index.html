@@ -392,7 +392,8 @@ footer .logo small{color:#9fb8c5}
       <h2 data-i18n="q_h2">Cuéntanos sobre tu viaje</h2>
       <p class="lead" data-i18n="q_lead">Responde en pocos minutos. Al enviar, se abre WhatsApp con tus datos ya escritos.</p>
       <ul class="contact-list">
-        <li><svg><use href="#i-phone"/></svg><a href="tel:+59177387976">773-87976</a></li>
+        <li><svg><use href="#i-wa"/></svg><a class="wa-link" href="#" target="_blank" rel="noopener">773-87976 <small style="opacity:.7">WhatsApp</small></a></li>
+        <li><svg><use href="#i-wa"/></svg><a class="wa2-link" href="#" target="_blank" rel="noopener">760-54-53 <small style="opacity:.7">WhatsApp</small></a></li>
         <li><svg><use href="#i-pin"/></svg><span data-i18n="q_loc">Santa Cruz de la Sierra, Bolivia</span></li>
         <li class="fb-li" hidden><svg style="color:var(--brand)"><use href="#i-fb"/></svg><a class="fb-link" href="#" target="_blank" rel="noopener">Safety Bus Private Transport</a></li>
       </ul>
@@ -438,7 +439,7 @@ footer .logo small{color:#9fb8c5}
       <div><a href="#inicio" class="logo"><span class="logo-mark"><svg style="color:#fff"><use href="#i-bus"/></svg></span><span><small>Private Transport</small><b>Safety<span>Bus</span></b></span></a>
         <p style="margin-top:1rem;max-width:30ch" data-i18n="ft">Seguridad, puntualidad y pasión por la excelencia.</p></div>
       <ul><li><a href="#servicios" data-i18n="nav_serv">Servicios</a></li><li><a href="#flota" data-i18n="nav_fleet">Flota</a></li><li><a href="#cotizar" data-i18n="nav_quote">Cotizar</a></li></ul>
-      <ul><li><a href="tel:+59177387976">773-87976</a></li><li><a class="wa-link" href="#" target="_blank" rel="noopener">WhatsApp</a></li><li class="fb-li" hidden><a class="fb-link" href="#" target="_blank" rel="noopener">Facebook</a></li></ul>
+      <ul><li><a class="wa-link" href="#" target="_blank" rel="noopener">773-87976</a></li><li><a class="wa2-link" href="#" target="_blank" rel="noopener">760-54-53</a></li><li class="fb-li" hidden><a class="fb-link" href="#" target="_blank" rel="noopener">Facebook</a></li></ul>
     </div>
     <div class="copy"><span>© <span id="yr"></span> Safety Bus Private Transport</span><span data-i18n="ft2">Santa Cruz, Bolivia</span></div>
   </div>
@@ -451,6 +452,7 @@ footer .logo small{color:#9fb8c5}
 /* ===== CONFIGURACIÓN: edita aquí ===== */
 const CONFIG = {
   whatsapp: "59177387976",   // 591 (Bolivia) + 77387976
+  whatsapp2: "5917605453",   // 591 + 7605453 (segundo número; verificar que tenga todos los dígitos)
   facebookUrl: "",           // pega aquí el enlace de Facebook para mostrarlo
 };
 
@@ -528,8 +530,14 @@ applyLang();
 
 /* ===== WhatsApp ===== */
 const waBase = "https://wa.me/" + CONFIG.whatsapp;
-document.querySelectorAll(".wa-link").forEach(a=>a.href = waBase + "?text=" + encodeURIComponent(T[lang].wa_hi));
-document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>document.querySelectorAll(".wa-link").forEach(a=>a.href = waBase + "?text=" + encodeURIComponent(T[lang].wa_hi))));
+const waBase2 = "https://wa.me/" + CONFIG.whatsapp2;
+function setWaLinks(){
+  const t = "?text=" + encodeURIComponent(T[lang].wa_hi);
+  document.querySelectorAll(".wa-link").forEach(a=>a.href = waBase + t);
+  document.querySelectorAll(".wa2-link").forEach(a=>a.href = waBase2 + t);
+}
+setWaLinks();
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",setWaLinks));
 
 document.getElementById("qf").addEventListener("submit",e=>{
   e.preventDefault();
