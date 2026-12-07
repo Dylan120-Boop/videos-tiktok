@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Safety Bus · Transporte privado escolar, empresarial y turístico en Santa Cruz</title>
+<meta name="claude:search" content="Sitio web de presentación de Safety Bus Private Transport, empresa de transporte escolar, de personal de empresas, turismo y ejecutivo. Incluye servicios, flota con fotos, preguntas frecuentes y un formulario que arma la cotización para enviar por WhatsApp. Diseño minimalista en celeste, azul petróleo y crema, en español e inglés. También llamado landing page de empresa de transporte.">
 <meta name="description" content="Safety Bus Private Transport: transporte escolar, de personal de empresas, turismo y traslados ejecutivos en Santa Cruz, Bolivia. Seguridad, puntualidad y pasión por la excelencia.">
 <meta property="og:title" content="Safety Bus · Private Transport">
 <meta property="og:description" content="Transporte escolar, empresarial, turístico y ejecutivo. Seguridad, puntualidad y pasión por la excelencia.">
@@ -375,7 +376,7 @@ footer .logo small{color:#9fb8c5}
       <div><label for="f-pax" data-i18n="fl_pax">N.º de pasajeros</label><input id="f-pax" type="number" min="1" inputmode="numeric"></div>
       <div class="full"><label for="f-route" data-i18n="fl_route">Origen y destino</label><input id="f-route" data-i18n-ph="ph_route" placeholder="Ej.: Equipetrol → Aeropuerto Viru Viru"></div>
       <div class="full"><label for="f-msg" data-i18n="fl_msg">Comentarios (opcional)</label><textarea id="f-msg"></textarea></div>
-      <div class="full"><button class="btn btn-wa" type="submit"><svg><use href="#i-wa"/></svg><span data-i18n="send">Enviar por WhatsApp</span></button></div>
+      <div class="full"><a id="wa-go" class="btn btn-wa" href="#" target="_blank" rel="noopener" hidden style="justify-content:center;width:100%;margin-bottom:.6rem"><svg><use href="#i-wa"/></svg><span>Abrir WhatsApp / Open WhatsApp</span></a><button class="btn btn-wa" type="submit"><svg><use href="#i-wa"/></svg><span data-i18n="send">Enviar por WhatsApp</span></button></div>
       <p class="note full" data-i18n="note">No compartimos tus datos. Solo los usamos para cotizarte.</p>
     </form>
   </div>
@@ -507,7 +508,9 @@ document.getElementById("qf").addEventListener("submit",e=>{
     v("f-route") && `${d.wa_route}: ${v("f-route")}`,
     v("f-msg")   && `${d.wa_msg}: ${v("f-msg")}`
   ].filter(x=>x!==false && x!=="");
-  window.open(waBase + "?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
+  const go = document.getElementById("wa-go");
+  go.href = waBase + "?text=" + encodeURIComponent(lines.join("\n"));
+  go.hidden = false; go.click();
 });
 
 /* ===== Facebook (se muestra solo si hay enlace) ===== */
