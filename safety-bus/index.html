@@ -94,6 +94,20 @@ nav a:hover{color:var(--brand-dark)}
 .pillar span{font-size:.86rem;color:#a9c3d0}
 @media(max-width:760px){.pillars-in{grid-template-columns:1fr}.pillar{border-right:0;border-bottom:1px solid rgba(255,255,255,.1)}}
 
+/* Stats */
+.stats{padding:clamp(3rem,7vw,5rem) 0 0}
+.stats-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;text-align:center}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem .8rem;position:relative;overflow:hidden}
+.stat::after{content:"";position:absolute;left:50%;bottom:0;width:0;height:3px;background:var(--sign);transform:translateX(-50%);transition:width .9s .3s}
+.stat.in::after{width:56%}
+.stat .n{font-family:"Fraunces",Georgia,serif;font-size:clamp(2.2rem,4.2vw,3.2rem);font-weight:600;color:var(--brand);line-height:1;display:block;font-variant-numeric:tabular-nums}
+.stat .n sup{font-size:.5em;vertical-align:top;margin-left:2px}
+.stat .l{display:block;margin-top:.6rem;font-size:.86rem;color:var(--ink-soft);font-weight:600;line-height:1.35}
+.since{text-align:center;margin-top:1.6rem;color:var(--ink-soft);font-size:.95rem}
+.since b{color:var(--ink)}
+@media(max-width:900px){.stats-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:520px){.stats-grid{grid-template-columns:repeat(2,1fr)}.stat:last-child{grid-column:1/-1}}
+
 /* Services */
 .head{margin-bottom:2.8rem}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
@@ -249,7 +263,7 @@ footer .logo small{color:#9fb8c5}
     <div>
       <span class="eyebrow" data-i18n="hero_eye">Transporte privado · Santa Cruz, Bolivia</span>
       <h1 data-i18n-html="hero_h1">Viaja con <em>seguridad</em>, llega a tiempo.</h1>
-      <p class="lead" data-i18n="hero_lead">Transporte escolar, de personal para empresas, turismo y traslados ejecutivos, con conductores capacitados y unidades identificadas, siempre puntuales.</p>
+      <p class="lead" data-i18n="hero_lead">Más de 10 años llevando a 300 niños, equipos de trabajo y turistas con conductores capacitados y unidades identificadas, siempre puntuales.</p>
       <div class="cta">
         <a href="#cotizar" class="btn btn-primary" data-i18n="cta_quote">Solicitar cotización</a>
         <a href="#servicios" class="btn btn-ghost" data-i18n="cta_serv">Ver servicios</a>
@@ -270,6 +284,20 @@ footer .logo small{color:#9fb8c5}
     <div class="pillar"><svg><use href="#i-star"/></svg><div><b data-i18n="p3">Pasión por la excelencia</b><span data-i18n="p3d">En cada viaje</span></div></div>
   </div>
 </div>
+
+<!-- CIFRAS -->
+<section class="stats" aria-label="Cifras">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat rv"><span class="n"><span data-count="300">300</span></span><span class="l" data-i18n="st1">niños viajan a bordo de nuestro servicio</span></div>
+      <div class="stat rv"><span class="n"><span data-count="3">3</span></span><span class="l" data-i18n="st2">empresas de turismo interdepartamental confían en nosotros</span></div>
+      <div class="stat rv"><span class="n"><span data-count="13">13</span></span><span class="l" data-i18n="st3">unidades en operación</span></div>
+      <div class="stat rv"><span class="n"><span data-count="14">14</span></span><span class="l" data-i18n="st4">choferes profesionales</span></div>
+      <div class="stat rv"><span class="n"><span data-count="10">10</span></span><span class="l" data-i18n="st5">años de experiencia</span></div>
+    </div>
+    <p class="since rv" data-i18n-html="since">Transportando con compromiso <b>desde 2016</b>.</p>
+  </div>
+</section>
 
 <!-- SERVICIOS -->
 <section id="servicios">
@@ -357,7 +385,7 @@ footer .logo small{color:#9fb8c5}
       <h2 data-i18n="q_h2">Cuéntanos sobre tu viaje</h2>
       <p class="lead" data-i18n="q_lead">Responde en pocos minutos. Al enviar, se abre WhatsApp con tus datos ya escritos.</p>
       <ul class="contact-list">
-        <li><svg><use href="#i-phone"/></svg><a href="tel:+59175566395">755-66395</a></li>
+        <li><svg><use href="#i-phone"/></svg><a href="tel:+59177387976">773-87976</a></li>
         <li><svg><use href="#i-pin"/></svg><span data-i18n="q_loc">Santa Cruz de la Sierra, Bolivia</span></li>
         <li class="fb-li" hidden><svg style="color:var(--brand)"><use href="#i-fb"/></svg><a class="fb-link" href="#" target="_blank" rel="noopener">Safety Bus Private Transport</a></li>
       </ul>
@@ -403,7 +431,7 @@ footer .logo small{color:#9fb8c5}
       <div><a href="#inicio" class="logo"><span class="logo-mark"><svg style="color:#fff"><use href="#i-bus"/></svg></span><span><small>Private Transport</small><b>Safety<span>Bus</span></b></span></a>
         <p style="margin-top:1rem;max-width:30ch" data-i18n="ft">Seguridad, puntualidad y pasión por la excelencia.</p></div>
       <ul><li><a href="#servicios" data-i18n="nav_serv">Servicios</a></li><li><a href="#flota" data-i18n="nav_fleet">Flota</a></li><li><a href="#cotizar" data-i18n="nav_quote">Cotizar</a></li></ul>
-      <ul><li><a href="tel:+59175566395">755-66395</a></li><li><a class="wa-link" href="#" target="_blank" rel="noopener">WhatsApp</a></li><li class="fb-li" hidden><a class="fb-link" href="#" target="_blank" rel="noopener">Facebook</a></li></ul>
+      <ul><li><a href="tel:+59177387976">773-87976</a></li><li><a class="wa-link" href="#" target="_blank" rel="noopener">WhatsApp</a></li><li class="fb-li" hidden><a class="fb-link" href="#" target="_blank" rel="noopener">Facebook</a></li></ul>
     </div>
     <div class="copy"><span>© <span id="yr"></span> Safety Bus Private Transport</span><span data-i18n="ft2">Santa Cruz, Bolivia</span></div>
   </div>
@@ -415,7 +443,7 @@ footer .logo small{color:#9fb8c5}
 <script>
 /* ===== CONFIGURACIÓN: edita aquí ===== */
 const CONFIG = {
-  whatsapp: "59175566395",   // 591 (Bolivia) + 75566395
+  whatsapp: "59177387976",   // 591 (Bolivia) + 77387976
   facebookUrl: "",           // pega aquí el enlace de Facebook para mostrarlo
 };
 
@@ -423,8 +451,9 @@ const CONFIG = {
 const T = {
  es:{nav_serv:"Servicios",nav_why:"Por qué elegirnos",nav_fleet:"Flota",nav_quote:"Cotizar",nav_faq:"Preguntas",
   hero_eye:"Transporte privado · Santa Cruz, Bolivia",hero_h1:"Viaja con <em>seguridad</em>, llega a tiempo.",
-  hero_lead:"Transporte escolar, de personal para empresas, turismo y traslados ejecutivos, con conductores capacitados y unidades identificadas, siempre puntuales.",
+  hero_lead:"Más de 10 años llevando a 300 niños, equipos de trabajo y turistas con conductores capacitados y unidades identificadas, siempre puntuales.",
   cta_quote:"Solicitar cotización",cta_serv:"Ver servicios",badge:"Conductores con curso de manejo defensivo",
+  st1:"niños viajan a bordo de nuestro servicio",st2:"empresas de turismo interdepartamental confían en nosotros",st3:"unidades en operación",st4:"choferes profesionales",st5:"años de experiencia",since:"Transportando con compromiso <b>desde 2016</b>.",
   p1:"Seguridad",p1d:"Primero las personas",p2:"Puntualidad",p2d:"Tu tiempo importa",p3:"Pasión por la excelencia",p3d:"En cada viaje",
   s_eye:"Servicios",s_h2:"Un servicio para cada necesidad",s_lead:"Rutas fijas o viajes a medida. Cotizamos según tus horarios, destinos y número de pasajeros.",
   c1t:"Transporte escolar",c1p:"Rutas diarias seguras para los estudiantes, con horarios definidos y comunicación constante con los padres.",c1a:"Rutas puerta a puerta",c1b:"Horarios fijos",c1c:"Salidas y actividades escolares",
@@ -450,8 +479,9 @@ const T = {
   wa_hi:"Hola Safety Bus, quisiera una cotización.",wa_service:"Servicio",wa_name:"Nombre",wa_phone:"Teléfono",wa_date:"Fecha",wa_pax:"Pasajeros",wa_route:"Ruta",wa_msg:"Comentarios",wa_need:"Escribe tu nombre para continuar."},
  en:{nav_serv:"Services",nav_why:"Why us",nav_fleet:"Fleet",nav_quote:"Get a quote",nav_faq:"FAQ",
   hero_eye:"Private transport · Santa Cruz, Bolivia",hero_h1:"Travel <em>safely</em>, arrive on time.",
-  hero_lead:"School transport, corporate staff shuttles, tourism and executive transfers, with trained drivers and clearly identified vehicles, always on time.",
+  hero_lead:"Over 10 years moving 300 children, work teams and tourists with trained drivers and clearly identified vehicles, always on time.",
   cta_quote:"Request a quote",cta_serv:"See services",badge:"Drivers trained in defensive driving",
+  st1:"children ride with our service",st2:"interdepartmental tourism companies trust us",st3:"vehicles in operation",st4:"professional drivers",st5:"years of experience",since:"Moving people with commitment <b>since 2016</b>.",
   p1:"Safety",p1d:"People come first",p2:"Punctuality",p2d:"Your time matters",p3:"Passion for excellence",p3d:"On every trip",
   s_eye:"Services",s_h2:"A service for every need",s_lead:"Fixed routes or tailor-made trips. We quote based on your schedule, destinations and number of passengers.",
   c1t:"School transport",c1p:"Safe daily routes for students, with set schedules and constant communication with parents.",c1a:"Door-to-door routes",c1b:"Fixed schedules",c1c:"School trips and activities",
@@ -528,6 +558,19 @@ document.addEventListener("keydown",e=>{ if(e.key==="Escape") lb.classList.remov
 /* ===== Reveal on scroll ===== */
 const io = new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } }),{threshold:.12});
 document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+/* ===== Contadores animados ===== */
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const co = new IntersectionObserver(es=>es.forEach(en=>{
+  if(!en.isIntersecting) return; co.unobserve(en.target);
+  en.target.classList.add("in");
+  const el = en.target.querySelector("[data-count]"), end = +el.dataset.count;
+  if(reduce){ el.textContent = end; return; }
+  const dur = 1800, t0 = performance.now();
+  const tick = t=>{ const k = Math.min((t-t0)/dur,1), e = 1-Math.pow(1-k,4);
+    el.textContent = Math.round(end*e); if(k<1) requestAnimationFrame(tick); };
+  el.textContent = 0; requestAnimationFrame(tick);
+}),{threshold:.5});
+document.querySelectorAll(".stat").forEach(el=>co.observe(el));
 document.getElementById("yr").textContent = new Date().getFullYear();
 </script>
 </body>
