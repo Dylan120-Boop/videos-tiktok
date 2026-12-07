@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safety Bus · Transporte privado escolar, empresarial y turístico en Santa Cruz</title>
+<meta name="description" content="Safety Bus Private Transport: transporte escolar, de personal de empresas, turismo y traslados ejecutivos en Santa Cruz, Bolivia. Seguridad, puntualidad y pasión por la excelencia.">
+<meta property="og:title" content="Safety Bus · Private Transport">
+<meta property="og:description" content="Transporte escolar, empresarial, turístico y ejecutivo. Seguridad, puntualidad y pasión por la excelencia.">
+<meta property="og:image" content="img/hiace-lateral-2.jpg">
+<meta name="theme-color" content="#1b9cc4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#1b9cc4;        /* celeste del bus */
+  --brand-dark:#0f6f8f;
+  --ink:#0d2b3a;          /* azul petróleo profundo */
+  --ink-soft:#4a6472;
+  --cream:#f6ecd9;        /* círculo crema del logo */
+  --paper:#fbf8f2;
+  --line:#e6e0d3;
+  --sign:#f2b632;         /* amarillo señal de carretera */
+  --radius:18px;
+  --shadow:0 18px 40px -22px rgba(13,43,58,.35);
+}
+[hidden]{display:none!important}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,92%);margin-inline:auto}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:600;line-height:1.12;letter-spacing:-.01em}
+h2{font-size:clamp(1.9rem,4vw,2.7rem)}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--brand-dark);display:block;margin-bottom:.8rem}
+.lead{color:var(--ink-soft);font-size:1.08rem;max-width:56ch}
+section{padding:clamp(3.5rem,8vw,6.5rem) 0}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.9rem 1.5rem;border-radius:999px;font-weight:700;font-size:.97rem;border:1.5px solid transparent;cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s;font-family:inherit}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 10px 24px -12px var(--brand-dark)}
+.btn-primary:hover{background:var(--brand-dark)}
+.btn-ghost{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn-ghost:hover{background:var(--ink);color:#fff}
+.btn-wa{background:#25d366;color:#07351b}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* Header */
+header{position:sticky;top:0;z-index:50;background:rgba(251,248,242,.88);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:1rem}
+.logo{display:flex;align-items:center;gap:.7rem;font-weight:800;letter-spacing:-.01em}
+.logo-mark{width:42px;height:42px;border-radius:50%;background:var(--cream);display:grid;place-items:center;border:1.5px solid var(--ink)}
+.logo-mark svg{width:26px;height:26px}
+.logo small{display:block;font-weight:600;font-size:.62rem;letter-spacing:.2em;color:var(--ink-soft);text-transform:uppercase;line-height:1}
+.logo b{font-size:1.15rem;line-height:1.1}
+.logo b span{color:var(--brand)}
+nav ul{display:flex;gap:1.8rem;list-style:none;font-weight:600;font-size:.93rem;color:var(--ink-soft)}
+nav a:hover{color:var(--brand-dark)}
+.nav-right{display:flex;align-items:center;gap:.8rem}
+.lang{display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;font-size:.78rem;font-weight:700}
+.lang button{border:0;background:transparent;padding:.4rem .75rem;cursor:pointer;color:var(--ink-soft);font-family:inherit;font-weight:700}
+.lang button.on{background:var(--ink);color:#fff}
+.nav .btn{padding:.6rem 1.1rem;font-size:.88rem}
+@media(max-width:860px){nav{display:none}}
+@media(max-width:480px){.nav .btn{display:none}}
+
+/* Hero */
+.hero{padding:clamp(2.5rem,6vw,5rem) 0 clamp(3rem,7vw,5.5rem);background:
+  radial-gradient(900px 420px at 85% -10%,rgba(27,156,196,.14),transparent 70%),
+  radial-gradient(600px 300px at 0% 100%,rgba(246,236,217,.9),transparent 70%)}
+.hero-grid{display:grid;grid-template-columns:1.02fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+.hero h1{font-size:clamp(2.4rem,5.6vw,4rem);margin-bottom:1.2rem}
+.hero h1 em{font-style:normal;color:var(--brand)}
+.hero .lead{margin-bottom:2rem}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem}
+.hero-img{position:relative}
+.hero-img img{border-radius:26px;box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover;width:100%}
+.hero-img::before{content:"";position:absolute;inset:auto -18px -18px auto;width:62%;height:62%;background:var(--cream);border-radius:26px;z-index:-1}
+.badge{position:absolute;left:-14px;bottom:26px;background:#fff;border-radius:16px;padding:.8rem 1.1rem;box-shadow:var(--shadow);display:flex;align-items:center;gap:.7rem;font-size:.85rem;font-weight:700;max-width:230px;line-height:1.3}
+.badge i{width:36px;height:36px;border-radius:50%;background:var(--sign);display:grid;place-items:center;flex:none;font-style:normal}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}.hero-img::before{display:none}.badge{left:12px}}
+
+/* Pillars */
+.pillars{padding:0;margin-top:-1.2rem}
+.pillars-in{background:var(--ink);color:#fff;border-radius:22px;display:grid;grid-template-columns:repeat(3,1fr);overflow:hidden}
+.pillar{padding:1.7rem 1.8rem;display:flex;gap:1rem;align-items:center;border-right:1px solid rgba(255,255,255,.1)}
+.pillar:last-child{border:0}
+.pillar svg{width:34px;height:34px;color:var(--brand);flex:none}
+.pillar b{display:block;font-size:1.05rem}
+.pillar span{font-size:.86rem;color:#a9c3d0}
+@media(max-width:760px){.pillars-in{grid-template-columns:1fr}.pillar{border-right:0;border-bottom:1px solid rgba(255,255,255,.1)}}
+
+/* Services */
+.head{margin-bottom:2.8rem}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.8rem 1.5rem;transition:transform .25s,box-shadow .25s,border-color .25s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:var(--brand)}
+.ico{width:52px;height:52px;border-radius:14px;background:var(--cream);display:grid;place-items:center;margin-bottom:1.2rem;color:var(--brand-dark)}
+.ico svg{width:28px;height:28px}
+.card h3{font-size:1.3rem;margin-bottom:.6rem}
+.card p{color:var(--ink-soft);font-size:.95rem;margin-bottom:1rem}
+.card ul{list-style:none;font-size:.88rem;color:var(--ink);margin-top:auto}
+.card li{padding:.3rem 0 .3rem 1.4rem;position:relative}
+.card li::before{content:"";position:absolute;left:0;top:.82rem;width:8px;height:8px;border-radius:2px;background:var(--sign);transform:rotate(45deg)}
+@media(max-width:980px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}}
+
+/* Why */
+.why{background:var(--cream)}
+.why-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.why-img img{border-radius:24px;box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover;width:100%}
+.checks{list-style:none;margin-top:1.8rem;display:grid;gap:1.1rem}
+.checks li{display:flex;gap:1rem}
+.checks svg{width:26px;height:26px;color:var(--brand-dark);flex:none;margin-top:2px}
+.checks b{display:block}
+.checks span{color:var(--ink-soft);font-size:.94rem}
+@media(max-width:860px){.why-grid{grid-template-columns:1fr}}
+
+/* Fleet */
+.fleet-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
+.unit{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.unit .main{aspect-ratio:4/3;overflow:hidden}
+.unit .main img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.unit:hover .main img{transform:scale(1.04)}
+.unit-body{padding:1.4rem 1.5rem 1.6rem}
+.unit-body h3{font-size:1.3rem;display:flex;align-items:center;gap:.6rem;margin-bottom:.4rem}
+.tag{font-family:"Plus Jakarta Sans",sans-serif;font-size:.7rem;font-weight:800;background:var(--sign);color:var(--ink);padding:.2rem .55rem;border-radius:6px;letter-spacing:.06em}
+.unit-body p{color:var(--ink-soft);font-size:.94rem}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;padding:0 1.5rem 1.5rem}
+.thumbs img{border-radius:10px;aspect-ratio:4/3;object-fit:cover;width:100%;cursor:zoom-in;transition:opacity .2s}
+.thumbs img:hover{opacity:.8}
+@media(max-width:760px){.fleet-grid{grid-template-columns:1fr}}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;counter-reset:s}
+.step{padding:1.8rem;border-top:3px solid var(--brand);background:#fff;border-radius:0 0 var(--radius) var(--radius);box-shadow:0 1px 0 var(--line)}
+.step::before{counter-increment:s;content:"0" counter(s);font-family:"Fraunces",serif;font-size:2.2rem;color:var(--brand);display:block;margin-bottom:.4rem}
+.step h3{font-size:1.2rem;margin-bottom:.4rem}
+.step p{color:var(--ink-soft);font-size:.94rem}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+
+/* Quote */
+.quote{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.quote::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(27,156,196,.35),transparent 70%)}
+.quote-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,5vw,4rem);position:relative;z-index:1}
+.quote .eyebrow{color:var(--brand)}
+.quote .lead{color:#b4cbd6}
+.contact-list{list-style:none;margin-top:2rem;display:grid;gap:.9rem}
+.contact-list li{display:flex;gap:.8rem;align-items:center;color:#d6e5ec}
+.contact-list svg{width:22px;height:22px;color:var(--brand);flex:none}
+form{background:#fff;color:var(--ink);padding:clamp(1.4rem,3vw,2.2rem);border-radius:24px;display:grid;gap:1rem;grid-template-columns:1fr 1fr}
+form .full{grid-column:1/-1}
+label{font-size:.8rem;font-weight:700;display:block;margin-bottom:.35rem;color:var(--ink-soft)}
+input,select,textarea{width:100%;font:inherit;font-size:.96rem;padding:.8rem .95rem;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px rgba(27,156,196,.15)}
+textarea{resize:vertical;min-height:84px}
+form .btn{justify-content:center;width:100%}
+.note{font-size:.78rem;color:var(--ink-soft);text-align:center}
+@media(max-width:860px){.quote-grid{grid-template-columns:1fr}}
+@media(max-width:520px){form{grid-template-columns:1fr}}
+
+/* FAQ */
+.faq{max-width:780px;margin-inline:auto}
+details{border-bottom:1px solid var(--line);padding:1.2rem 0}
+summary{cursor:pointer;font-weight:700;font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.5rem;color:var(--brand);transition:transform .25s;line-height:1}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--ink-soft);margin-top:.7rem;max-width:62ch}
+
+/* Footer */
+footer{background:#08202c;color:#9fb8c5;padding:3rem 0 2rem;font-size:.9rem}
+.foot{display:flex;flex-wrap:wrap;gap:2rem;justify-content:space-between;align-items:flex-start;margin-bottom:2rem}
+footer .logo{color:#fff}
+footer .logo-mark{border-color:#fff}
+footer .logo small{color:#9fb8c5}
+.foot a:hover{color:#fff}
+.foot ul{list-style:none;display:grid;gap:.5rem}
+.copy{border-top:1px solid rgba(255,255,255,.1);padding-top:1.4rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;font-size:.8rem}
+
+/* Floating WhatsApp */
+.fab{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 28px -8px rgba(0,0,0,.4);transition:transform .2s}
+.fab:hover{transform:scale(1.08)}
+.fab svg{width:32px;height:32px;color:#fff}
+
+/* Lightbox */
+.lb{position:fixed;inset:0;background:rgba(8,32,44,.92);display:none;place-items:center;z-index:100;padding:1rem;cursor:zoom-out}
+.lb.on{display:grid}
+.lb img{max-height:90vh;border-radius:14px}
+
+/* Reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.btn,.card,.unit .main img{transition:none}}
+</style>
+</head>
+<body>
+
+<!-- SVG icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-bus" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V10a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3v12"/><path d="M4 22h24v3H4zM4 15h24"/><circle cx="9.5" cy="25.5" r="2" fill="currentColor"/><circle cx="22.5" cy="25.5" r="2" fill="currentColor"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3l11 4v8c0 7-4.5 11.5-11 14C9.5 26.500 5 22 5 15V7z"/><path d="M11 16l4 4 6-8"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="12"/><path d="M16 9v7l5 3"/></symbol>
+  <symbol id="i-star" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3l3.900 8 8.800 1.200-6.400 6.200 1.600 8.800L16 22.800 8.100 27.200l1.600-8.800L3.300 12.200 12.100 11z"/></symbol>
+  <symbol id="i-school" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12l14-7 14 7-14 7z"/><path d="M8 15v6c0 2 4 4 8 4s8-2 8-4v-6M30 12v8"/></symbol>
+  <symbol id="i-office" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="16" height="24" rx="1.500"/><path d="M21 12h6v16H21M10 10h6M10 15h6M10 20h6"/></symbol>
+  <symbol id="i-palm" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 29V14M16 14c-2-5-7-6-11-5 3 0 5 2 6 4M16 14c2-5 7-6 11-5-3 0-5 2-6 4M16 14c0-4 2-8 5-9-2 2-2 5-2 8M16 14c0-4-2-8-5-9 2 2 2 5 2 8M9 29h14"/></symbol>
+  <symbol id="i-tie" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4h8l-2 5 3 17-5 3-5-3 3-17z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="12"/><path d="M10.500 16.500l4 4 7-8"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 29s9-8.500 9-16a9 9 0 0 0-18 0c0 7.500 9 16 9 16z"/><circle cx="16" cy="13" r="3.500"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h5l2 7-3 2c1.500 3 4 5.500 7 7l2-3 7 2v5a2 2 0 0 1-2 2C13 26 6 19 5 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M12.040 2a9.900 9.900 0 0 0-8.500 14.900L2 22l5.300-1.400A9.900 9.900 0 1 0 12.040 2zm0 1.800a8.100 8.100 0 1 1-4.300 15l-.3-.2-3.100.8.800-3-.2-.3A8.100 8.100 0 0 1 12.040 3.800zm-3 3.700c-.2 0-.5.100-.7.400-.3.300-1 1-1 2.400s1 2.800 1.200 3c.1.200 2 3.200 5 4.400 2.500 1 3 .8 3.500.7.600-.1 1.700-.7 2-1.400.2-.7.200-1.200.2-1.400-.1-.1-.3-.2-.6-.4l-2-1c-.3-.1-.5-.1-.7.100l-.9 1.100c-.2.200-.3.200-.6.100-.3-.2-1.200-.4-2.300-1.400-.9-.8-1.400-1.700-1.600-2-.2-.3 0-.5.100-.6l.4-.5c.1-.1.200-.3.300-.5.100-.2 0-.4 0-.5l-.9-2.200c-.2-.5-.5-.5-.7-.5z"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24" fill="currentColor"><path d="M13.500 22v-8.200h2.800l.4-3.300h-3.200V8.400c0-.9.300-1.600 1.600-1.600h1.700V3.900c-.3 0-1.300-.1-2.400-.1-2.400 0-4 1.500-4 4.100v2.600H7.600v3.300h2.800V22z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="26" height="18" rx="3"/><path d="M4 9l12 9 12-9"/></symbol>
+</svg>
+
+<header>
+  <div class="wrap nav">
+    <a href="#inicio" class="logo" aria-label="Safety Bus">
+      <span class="logo-mark"><svg><use href="#i-bus"/></svg></span>
+      <span><small>Private Transport</small><b>Safety<span>Bus</span></b></span>
+    </a>
+    <nav aria-label="principal">
+      <ul>
+        <li><a href="#servicios" data-i18n="nav_serv">Servicios</a></li>
+        <li><a href="#nosotros" data-i18n="nav_why">Por qué elegirnos</a></li>
+        <li><a href="#flota" data-i18n="nav_fleet">Flota</a></li>
+        <li><a href="#cotizar" data-i18n="nav_quote">Cotizar</a></li>
+        <li><a href="#faq" data-i18n="nav_faq">Preguntas</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Idioma">
+        <button data-lang="es" class="on">ES</button><button data-lang="en">EN</button>
+      </div>
+      <a class="btn btn-primary wa-link" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+    </div>
+  </div>
+</header>
+
+<main id="inicio">
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow" data-i18n="hero_eye">Transporte privado · Santa Cruz, Bolivia</span>
+      <h1 data-i18n-html="hero_h1">Viaja con <em>seguridad</em>, llega a tiempo.</h1>
+      <p class="lead" data-i18n="hero_lead">Transporte escolar, de personal para empresas, turismo y traslados ejecutivos, con conductores capacitados y unidades identificadas, siempre puntuales.</p>
+      <div class="cta">
+        <a href="#cotizar" class="btn btn-primary" data-i18n="cta_quote">Solicitar cotización</a>
+        <a href="#servicios" class="btn btn-ghost" data-i18n="cta_serv">Ver servicios</a>
+      </div>
+    </div>
+    <div class="hero-img rv">
+      <img src="img/hiace-lateral-2.jpg" alt="Van Safety Bus Private Transport, unidad 12, con servicios School, Company y Tourism" fetchpriority="high">
+      <div class="badge"><i><svg width="20" height="20"><use href="#i-shield"/></svg></i><span data-i18n="badge">Conductores con curso de manejo defensivo</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PILARES -->
+<div class="wrap pillars rv">
+  <div class="pillars-in">
+    <div class="pillar"><svg><use href="#i-shield"/></svg><div><b data-i18n="p1">Seguridad</b><span data-i18n="p1d">Primero las personas</span></div></div>
+    <div class="pillar"><svg><use href="#i-clock"/></svg><div><b data-i18n="p2">Puntualidad</b><span data-i18n="p2d">Tu tiempo importa</span></div></div>
+    <div class="pillar"><svg><use href="#i-star"/></svg><div><b data-i18n="p3">Pasión por la excelencia</b><span data-i18n="p3d">En cada viaje</span></div></div>
+  </div>
+</div>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow" data-i18n="s_eye">Servicios</span>
+      <h2 data-i18n="s_h2">Un servicio para cada necesidad</h2>
+      <p class="lead" data-i18n="s_lead">Rutas fijas o viajes a medida. Cotizamos según tus horarios, destinos y número de pasajeros.</p>
+    </div>
+    <div class="cards">
+      <article class="card rv"><div class="ico"><svg><use href="#i-school"/></svg></div>
+        <h3 data-i18n="c1t">Transporte escolar</h3><p data-i18n="c1p">Rutas diarias seguras para los estudiantes, con horarios definidos y comunicación constante con los padres.</p>
+        <ul><li data-i18n="c1a">Rutas puerta a puerta</li><li data-i18n="c1b">Horarios fijos</li><li data-i18n="c1c">Salidas y actividades escolares</li></ul></article>
+      <article class="card rv"><div class="ico"><svg><use href="#i-office"/></svg></div>
+        <h3 data-i18n="c2t">Personal de empresas</h3><p data-i18n="c2p">Traslado puntual de equipos de trabajo. Contratos mensuales y rutas diseñadas para tu operación.</p>
+        <ul><li data-i18n="c2a">Contratos mensuales</li><li data-i18n="c2b">Turnos y rutas fijas</li><li data-i18n="c2c">Facturación empresarial</li></ul></article>
+      <article class="card rv"><div class="ico"><svg><use href="#i-palm"/></svg></div>
+        <h3 data-i18n="c3t">Turismo</h3><p data-i18n="c3p">Recorridos, excursiones y traslados cómodos para grupos, familias y visitantes que quieren conocer la región.</p>
+        <ul><li data-i18n="c3a">Tours y excursiones</li><li data-i18n="c3b">Traslados aeropuerto y hotel</li><li data-i18n="c3c">Grupos y eventos</li></ul></article>
+      <article class="card rv"><div class="ico"><svg><use href="#i-tie"/></svg></div>
+        <h3 data-i18n="c4t">Ejecutivo</h3><p data-i18n="c4p">Un servicio discreto y puntual para ejecutivos, delegaciones e invitados que esperan lo mejor.</p>
+        <ul><li data-i18n="c4a">Atención personalizada</li><li data-i18n="c4b">Discreción y puntualidad</li><li data-i18n="c4c">Reserva anticipada</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<!-- POR QUÉ -->
+<section id="nosotros" class="why">
+  <div class="wrap why-grid">
+    <div class="why-img rv"><img src="img/hiace-lateral.jpg" alt="Van Safety Bus con los valores Seguridad, Puntualidad y Pasión por la excelencia en la ventana" loading="lazy"></div>
+    <div class="rv">
+      <span class="eyebrow" data-i18n="w_eye">Por qué elegirnos</span>
+      <h2 data-i18n="w_h2">Tranquilidad en cada kilómetro</h2>
+      <p class="lead" data-i18n="w_lead">Sabemos que nos confías a tus hijos, a tu equipo y a tus invitados. Por eso cuidamos cada detalle.</p>
+      <ul class="checks">
+        <li><svg><use href="#i-check"/></svg><div><b data-i18n="w1">Conductores capacitados</b><span data-i18n="w1d">Con curso de manejo defensivo del National Safety Council.</span></div></li>
+        <li><svg><use href="#i-check"/></svg><div><b data-i18n="w2">Unidades identificadas</b><span data-i18n="w2d">Cada vehículo está numerado y con la marca visible, fácil de reconocer.</span></div></li>
+        <li><svg><use href="#i-check"/></svg><div><b data-i18n="w3">Puntualidad real</b><span data-i18n="w3d">Planificamos rutas y tiempos para que llegues cuando lo necesitas.</span></div></li>
+        <li><svg><use href="#i-check"/></svg><div><b data-i18n="w4">Trato directo</b><span data-i18n="w4d">Hablas con nosotros por WhatsApp, sin intermediarios ni esperas.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FLOTA -->
+<section id="flota">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow" data-i18n="f_eye">Nuestra flota</span>
+      <h2 data-i18n="f_h2">Unidades listas para tu viaje</h2>
+      <p class="lead" data-i18n="f_lead">Toca una foto para verla en grande. Consúltanos la capacidad según tu grupo.</p>
+    </div>
+    <div class="fleet-grid">
+      <article class="unit rv">
+        <div class="main"><img src="img/hiace-frente.jpg" alt="Frente de la unidad 12 de Safety Bus" loading="lazy"></div>
+        <div class="unit-body"><h3><span data-i18n="u1">Van de pasajeros</span> <span class="tag">UNIDAD 12</span></h3><p data-i18n="u1d">Amplia y de techo alto, con portaequipaje en el techo. Ideal para grupos, turismo, escuela y empresas.</p></div>
+        <div class="thumbs"><img src="img/hiace-lateral.jpg" alt="Unidad 12, lateral" loading="lazy"><img src="img/hiace-lateral-2.jpg" alt="Unidad 12, lateral izquierdo" loading="lazy"><img src="img/hiace-trasera.jpg" alt="Unidad 12, parte trasera" loading="lazy"></div>
+      </article>
+      <article class="unit rv">
+        <div class="main"><img src="img/foton-lateral.jpg" alt="Minivan Safety Bus unidad 07, lateral" loading="lazy"></div>
+        <div class="unit-body"><h3><span data-i18n="u2">Minivan</span> <span class="tag">UNIDAD 07</span></h3><p data-i18n="u2d">Ágil y práctica para rutas urbanas, grupos pequeños, traslados y servicio escolar.</p></div>
+        <div class="thumbs"><img src="img/foton-frente.jpg" alt="Unidad 07, frente" loading="lazy"><img src="img/foton-trasera.jpg" alt="Unidad 07, parte trasera" loading="lazy"><img src="img/foton-lateral.jpg" alt="Unidad 07, lateral" loading="lazy"></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PASOS -->
+<section style="background:var(--cream)">
+  <div class="wrap">
+    <div class="head rv"><span class="eyebrow" data-i18n="h_eye">Cómo funciona</span><h2 data-i18n="h_h2">Reservar es muy simple</h2></div>
+    <div class="steps">
+      <div class="step rv"><h3 data-i18n="h1">Cuéntanos qué necesitas</h3><p data-i18n="h1d">Completa el formulario o escríbenos por WhatsApp con tu destino, fecha y número de pasajeros.</p></div>
+      <div class="step rv"><h3 data-i18n="h2t">Recibe tu cotización</h3><p data-i18n="h2d">Te respondemos con una propuesta clara y sin sorpresas.</p></div>
+      <div class="step rv"><h3 data-i18n="h3t">Nosotros nos encargamos</h3><p data-i18n="h3d">Confirmamos horarios y la unidad llega puntual al lugar acordado.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- COTIZAR -->
+<section id="cotizar" class="quote">
+  <div class="wrap quote-grid">
+    <div class="rv">
+      <span class="eyebrow" data-i18n="q_eye">Cotización</span>
+      <h2 data-i18n="q_h2">Cuéntanos sobre tu viaje</h2>
+      <p class="lead" data-i18n="q_lead">Responde en pocos minutos. Al enviar, se abre WhatsApp con tus datos ya escritos.</p>
+      <ul class="contact-list">
+        <li><svg><use href="#i-phone"/></svg><a href="tel:+59175566395">755-66395</a></li>
+        <li><svg><use href="#i-pin"/></svg><span data-i18n="q_loc">Santa Cruz de la Sierra, Bolivia</span></li>
+        <li class="fb-li" hidden><svg style="color:var(--brand)"><use href="#i-fb"/></svg><a class="fb-link" href="#" target="_blank" rel="noopener">Safety Bus Private Transport</a></li>
+      </ul>
+    </div>
+    <form id="qf" class="rv" novalidate>
+      <div class="full"><label for="f-service" data-i18n="fl_service">Tipo de servicio</label>
+        <select id="f-service" required>
+          <option value="school" data-i18n="o_school">Transporte escolar</option>
+          <option value="company" data-i18n="o_company">Personal de empresa</option>
+          <option value="tourism" data-i18n="o_tourism">Turismo</option>
+          <option value="exec" data-i18n="o_exec">Ejecutivo / VIP</option>
+        </select></div>
+      <div><label for="f-name" data-i18n="fl_name">Nombre</label><input id="f-name" required autocomplete="name"></div>
+      <div><label for="f-phone" data-i18n="fl_phone">Teléfono</label><input id="f-phone" type="tel" autocomplete="tel"></div>
+      <div><label for="f-date" data-i18n="fl_date">Fecha</label><input id="f-date" type="date"></div>
+      <div><label for="f-pax" data-i18n="fl_pax">N.º de pasajeros</label><input id="f-pax" type="number" min="1" inputmode="numeric"></div>
+      <div class="full"><label for="f-route" data-i18n="fl_route">Origen y destino</label><input id="f-route" data-i18n-ph="ph_route" placeholder="Ej.: Equipetrol → Aeropuerto Viru Viru"></div>
+      <div class="full"><label for="f-msg" data-i18n="fl_msg">Comentarios (opcional)</label><textarea id="f-msg"></textarea></div>
+      <div class="full"><button class="btn btn-wa" type="submit"><svg><use href="#i-wa"/></svg><span data-i18n="send">Enviar por WhatsApp</span></button></div>
+      <p class="note full" data-i18n="note">No compartimos tus datos. Solo los usamos para cotizarte.</p>
+    </form>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="head rv" style="text-align:center"><span class="eyebrow" data-i18n="a_eye">Preguntas frecuentes</span><h2 data-i18n="a_h2">Resolvemos tus dudas</h2></div>
+    <div class="faq rv">
+      <details><summary data-i18n="q1">¿Cómo se calcula el precio?</summary><p data-i18n="q1a">Depende de la ruta, el horario, la frecuencia y el número de pasajeros. Cada servicio se cotiza a medida; escríbenos y te respondemos con una propuesta clara.</p></details>
+      <details><summary data-i18n="q2">¿Hacen contratos mensuales para empresas y colegios?</summary><p data-i18n="q2a">Sí. Diseñamos rutas fijas con horarios definidos para personal de empresas y para familias de unidades educativas.</p></details>
+      <details><summary data-i18n="q3">¿Con cuánta anticipación debo reservar?</summary><p data-i18n="q3a">Para turismo y servicio ejecutivo recomendamos reservar con anticipación para asegurar la unidad. Para rutas fijas, coordinamos el inicio contigo.</p></details>
+      <details><summary data-i18n="q4">¿Atienden turistas que hablan inglés?</summary><p data-i18n="q4a">Sí. Esta página está disponible en inglés y atendemos solicitudes de visitantes extranjeros.</p></details>
+      <details><summary data-i18n="q5">¿Cómo identifico la unidad?</summary><p data-i18n="q5a">Todas las unidades llevan el logo de Safety Bus, un número de unidad al frente y nuestro WhatsApp visible.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><a href="#inicio" class="logo"><span class="logo-mark"><svg style="color:#fff"><use href="#i-bus"/></svg></span><span><small>Private Transport</small><b>Safety<span>Bus</span></b></span></a>
+        <p style="margin-top:1rem;max-width:30ch" data-i18n="ft">Seguridad, puntualidad y pasión por la excelencia.</p></div>
+      <ul><li><a href="#servicios" data-i18n="nav_serv">Servicios</a></li><li><a href="#flota" data-i18n="nav_fleet">Flota</a></li><li><a href="#cotizar" data-i18n="nav_quote">Cotizar</a></li></ul>
+      <ul><li><a href="tel:+59175566395">755-66395</a></li><li><a class="wa-link" href="#" target="_blank" rel="noopener">WhatsApp</a></li><li class="fb-li" hidden><a class="fb-link" href="#" target="_blank" rel="noopener">Facebook</a></li></ul>
+    </div>
+    <div class="copy"><span>© <span id="yr"></span> Safety Bus Private Transport</span><span data-i18n="ft2">Santa Cruz, Bolivia</span></div>
+  </div>
+</footer>
+
+<a class="fab wa-link" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
+<div class="lb" id="lb" role="dialog" aria-label="Foto ampliada"><img alt=""></div>
+
+<script>
+/* ===== CONFIGURACIÓN: edita aquí ===== */
+const CONFIG = {
+  whatsapp: "59175566395",   // 591 (Bolivia) + 75566395
+  facebookUrl: "",           // pega aquí el enlace de Facebook para mostrarlo
+};
+
+/* ===== Textos ES / EN ===== */
+const T = {
+ es:{nav_serv:"Servicios",nav_why:"Por qué elegirnos",nav_fleet:"Flota",nav_quote:"Cotizar",nav_faq:"Preguntas",
+  hero_eye:"Transporte privado · Santa Cruz, Bolivia",hero_h1:"Viaja con <em>seguridad</em>, llega a tiempo.",
+  hero_lead:"Transporte escolar, de personal para empresas, turismo y traslados ejecutivos, con conductores capacitados y unidades identificadas, siempre puntuales.",
+  cta_quote:"Solicitar cotización",cta_serv:"Ver servicios",badge:"Conductores con curso de manejo defensivo",
+  p1:"Seguridad",p1d:"Primero las personas",p2:"Puntualidad",p2d:"Tu tiempo importa",p3:"Pasión por la excelencia",p3d:"En cada viaje",
+  s_eye:"Servicios",s_h2:"Un servicio para cada necesidad",s_lead:"Rutas fijas o viajes a medida. Cotizamos según tus horarios, destinos y número de pasajeros.",
+  c1t:"Transporte escolar",c1p:"Rutas diarias seguras para los estudiantes, con horarios definidos y comunicación constante con los padres.",c1a:"Rutas puerta a puerta",c1b:"Horarios fijos",c1c:"Salidas y actividades escolares",
+  c2t:"Personal de empresas",c2p:"Traslado puntual de equipos de trabajo. Contratos mensuales y rutas diseñadas para tu operación.",c2a:"Contratos mensuales",c2b:"Turnos y rutas fijas",c2c:"Facturación empresarial",
+  c3t:"Turismo",c3p:"Recorridos, excursiones y traslados cómodos para grupos, familias y visitantes que quieren conocer la región.",c3a:"Tours y excursiones",c3b:"Traslados aeropuerto y hotel",c3c:"Grupos y eventos",
+  c4t:"Ejecutivo",c4p:"Un servicio discreto y puntual para ejecutivos, delegaciones e invitados que esperan lo mejor.",c4a:"Atención personalizada",c4b:"Discreción y puntualidad",c4c:"Reserva anticipada",
+  w_eye:"Por qué elegirnos",w_h2:"Tranquilidad en cada kilómetro",w_lead:"Sabemos que nos confías a tus hijos, a tu equipo y a tus invitados. Por eso cuidamos cada detalle.",
+  w1:"Conductores capacitados",w1d:"Con curso de manejo defensivo del National Safety Council.",w2:"Unidades identificadas",w2d:"Cada vehículo está numerado y con la marca visible, fácil de reconocer.",
+  w3:"Puntualidad real",w3d:"Planificamos rutas y tiempos para que llegues cuando lo necesitas.",w4:"Trato directo",w4d:"Hablas con nosotros por WhatsApp, sin intermediarios ni esperas.",
+  f_eye:"Nuestra flota",f_h2:"Unidades listas para tu viaje",f_lead:"Toca una foto para verla en grande. Consúltanos la capacidad según tu grupo.",
+  u1:"Van de pasajeros",u1d:"Amplia y de techo alto, con portaequipaje en el techo. Ideal para grupos, turismo, escuela y empresas.",u2:"Minivan",u2d:"Ágil y práctica para rutas urbanas, grupos pequeños, traslados y servicio escolar.",
+  h_eye:"Cómo funciona",h_h2:"Reservar es muy simple",h1:"Cuéntanos qué necesitas",h1d:"Completa el formulario o escríbenos por WhatsApp con tu destino, fecha y número de pasajeros.",h2t:"Recibe tu cotización",h2d:"Te respondemos con una propuesta clara y sin sorpresas.",h3t:"Nosotros nos encargamos",h3d:"Confirmamos horarios y la unidad llega puntual al lugar acordado.",
+  q_eye:"Cotización",q_h2:"Cuéntanos sobre tu viaje",q_lead:"Responde en pocos minutos. Al enviar, se abre WhatsApp con tus datos ya escritos.",q_loc:"Santa Cruz de la Sierra, Bolivia",
+  fl_service:"Tipo de servicio",o_school:"Transporte escolar",o_company:"Personal de empresa",o_tourism:"Turismo",o_exec:"Ejecutivo / VIP",
+  fl_name:"Nombre",fl_phone:"Teléfono",fl_date:"Fecha",fl_pax:"N.º de pasajeros",fl_route:"Origen y destino",ph_route:"Ej.: Equipetrol → Aeropuerto Viru Viru",fl_msg:"Comentarios (opcional)",send:"Enviar por WhatsApp",note:"No compartimos tus datos. Solo los usamos para cotizarte.",
+  a_eye:"Preguntas frecuentes",a_h2:"Resolvemos tus dudas",
+  q1:"¿Cómo se calcula el precio?",q1a:"Depende de la ruta, el horario, la frecuencia y el número de pasajeros. Cada servicio se cotiza a medida; escríbenos y te respondemos con una propuesta clara.",
+  q2:"¿Hacen contratos mensuales para empresas y colegios?",q2a:"Sí. Diseñamos rutas fijas con horarios definidos para personal de empresas y para familias de unidades educativas.",
+  q3:"¿Con cuánta anticipación debo reservar?",q3a:"Para turismo y servicio ejecutivo recomendamos reservar con anticipación para asegurar la unidad. Para rutas fijas, coordinamos el inicio contigo.",
+  q4:"¿Atienden turistas que hablan inglés?",q4a:"Sí. Esta página está disponible en inglés y atendemos solicitudes de visitantes extranjeros.",
+  q5:"¿Cómo identifico la unidad?",q5a:"Todas las unidades llevan el logo de Safety Bus, un número de unidad al frente y nuestro WhatsApp visible.",
+  ft:"Seguridad, puntualidad y pasión por la excelencia.",ft2:"Santa Cruz, Bolivia",
+  wa_hi:"Hola Safety Bus, quisiera una cotización.",wa_service:"Servicio",wa_name:"Nombre",wa_phone:"Teléfono",wa_date:"Fecha",wa_pax:"Pasajeros",wa_route:"Ruta",wa_msg:"Comentarios",wa_need:"Escribe tu nombre para continuar."},
+ en:{nav_serv:"Services",nav_why:"Why us",nav_fleet:"Fleet",nav_quote:"Get a quote",nav_faq:"FAQ",
+  hero_eye:"Private transport · Santa Cruz, Bolivia",hero_h1:"Travel <em>safely</em>, arrive on time.",
+  hero_lead:"School transport, corporate staff shuttles, tourism and executive transfers, with trained drivers and clearly identified vehicles, always on time.",
+  cta_quote:"Request a quote",cta_serv:"See services",badge:"Drivers trained in defensive driving",
+  p1:"Safety",p1d:"People come first",p2:"Punctuality",p2d:"Your time matters",p3:"Passion for excellence",p3d:"On every trip",
+  s_eye:"Services",s_h2:"A service for every need",s_lead:"Fixed routes or tailor-made trips. We quote based on your schedule, destinations and number of passengers.",
+  c1t:"School transport",c1p:"Safe daily routes for students, with set schedules and constant communication with parents.",c1a:"Door-to-door routes",c1b:"Fixed schedules",c1c:"School trips and activities",
+  c2t:"Corporate staff",c2p:"Punctual transport for work teams. Monthly contracts and routes designed around your operation.",c2a:"Monthly contracts",c2b:"Shifts and fixed routes",c2c:"Business invoicing",
+  c3t:"Tourism",c3p:"Tours, excursions and comfortable transfers for groups, families and visitors exploring the region.",c3a:"Tours and excursions",c3b:"Airport and hotel transfers",c3c:"Groups and events",
+  c4t:"Executive",c4p:"A discreet, punctual service for executives, delegations and guests who expect the best.",c4a:"Personal attention",c4b:"Discretion and punctuality",c4c:"Advance booking",
+  w_eye:"Why choose us",w_h2:"Peace of mind on every kilometer",w_lead:"You trust us with your children, your team and your guests. That's why we care about every detail.",
+  w1:"Trained drivers",w1d:"With defensive driving training from the National Safety Council.",w2:"Identified vehicles",w2d:"Every vehicle is numbered and carries our brand, easy to recognize.",
+  w3:"Real punctuality",w3d:"We plan routes and timing so you arrive when you need to.",w4:"Direct contact",w4d:"Talk to us on WhatsApp, no middlemen and no waiting.",
+  f_eye:"Our fleet",f_h2:"Vehicles ready for your trip",f_lead:"Tap a photo to enlarge it. Ask us about capacity for your group.",
+  u1:"Passenger van",u1d:"Spacious, high-roof van with a roof rack. Ideal for groups, tourism, schools and companies.",u2:"Minivan",u2d:"Agile and practical for city routes, small groups, transfers and school service.",
+  h_eye:"How it works",h_h2:"Booking is simple",h1:"Tell us what you need",h1d:"Fill in the form or message us on WhatsApp with your destination, date and number of passengers.",h2t:"Get your quote",h2d:"We reply with a clear proposal and no surprises.",h3t:"We take care of the rest",h3d:"We confirm the schedule and the vehicle arrives on time at the agreed place.",
+  q_eye:"Quote",q_h2:"Tell us about your trip",q_lead:"Answer in a few minutes. When you submit, WhatsApp opens with your details already written.",q_loc:"Santa Cruz de la Sierra, Bolivia",
+  fl_service:"Service type",o_school:"School transport",o_company:"Corporate staff",o_tourism:"Tourism",o_exec:"Executive / VIP",
+  fl_name:"Name",fl_phone:"Phone",fl_date:"Date",fl_pax:"No. of passengers",fl_route:"Pick-up and destination",ph_route:"E.g.: Equipetrol → Viru Viru Airport",fl_msg:"Comments (optional)",send:"Send via WhatsApp",note:"We don't share your data. We only use it to quote you.",
+  a_eye:"FAQ",a_h2:"Answers to your questions",
+  q1:"How is the price calculated?",q1a:"It depends on the route, schedule, frequency and number of passengers. Every service is quoted individually; message us and we'll reply with a clear proposal.",
+  q2:"Do you offer monthly contracts for companies and schools?",q2a:"Yes. We design fixed routes with set schedules for company staff and for school families.",
+  q3:"How far in advance should I book?",q3a:"For tourism and executive service we recommend booking ahead to secure your vehicle. For fixed routes, we coordinate the start with you.",
+  q4:"Do you serve English-speaking tourists?",q4a:"Yes. This site is available in English and we welcome requests from international visitors.",
+  q5:"How do I recognize the vehicle?",q5a:"All vehicles carry the Safety Bus logo, a unit number on the front and our WhatsApp number visible.",
+  ft:"Safety, punctuality and passion for excellence.",ft2:"Santa Cruz, Bolivia",
+  wa_hi:"Hello Safety Bus, I'd like a quote.",wa_service:"Service",wa_name:"Name",wa_phone:"Phone",wa_date:"Date",wa_pax:"Passengers",wa_route:"Route",wa_msg:"Comments",wa_need:"Please enter your name to continue."}
+};
+let lang = (localStorage.getItem("sb-lang") || (navigator.language||"es").slice(0,2)) === "en" ? "en" : "es";
+
+function applyLang(){
+  const d = T[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(el=>{ if(d[el.dataset.i18n]!==undefined) el.textContent = d[el.dataset.i18n]; });
+  document.querySelectorAll("[data-i18n-html]").forEach(el=>{ el.innerHTML = d[el.dataset.i18nHtml]; });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el=>{ el.placeholder = d[el.dataset.i18nPh]; });
+  document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on", b.dataset.lang===lang));
+}
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{ lang=b.dataset.lang; localStorage.setItem("sb-lang",lang); applyLang(); }));
+applyLang();
+
+/* ===== WhatsApp ===== */
+const waBase = "https://wa.me/" + CONFIG.whatsapp;
+document.querySelectorAll(".wa-link").forEach(a=>a.href = waBase + "?text=" + encodeURIComponent(T[lang].wa_hi));
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>document.querySelectorAll(".wa-link").forEach(a=>a.href = waBase + "?text=" + encodeURIComponent(T[lang].wa_hi))));
+
+document.getElementById("qf").addEventListener("submit",e=>{
+  e.preventDefault();
+  const d = T[lang], v = id=>document.getElementById(id).value.trim();
+  const sel = document.getElementById("f-service");
+  if(!v("f-name")){ document.getElementById("f-name").focus(); alert(d.wa_need); return; }
+  const lines = [d.wa_hi, "",
+    `${d.wa_service}: ${sel.options[sel.selectedIndex].text}`,
+    `${d.wa_name}: ${v("f-name")}`,
+    v("f-phone") && `${d.wa_phone}: ${v("f-phone")}`,
+    v("f-date")  && `${d.wa_date}: ${v("f-date")}`,
+    v("f-pax")   && `${d.wa_pax}: ${v("f-pax")}`,
+    v("f-route") && `${d.wa_route}: ${v("f-route")}`,
+    v("f-msg")   && `${d.wa_msg}: ${v("f-msg")}`
+  ].filter(x=>x!==false && x!=="");
+  window.open(waBase + "?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
+});
+
+/* ===== Facebook (se muestra solo si hay enlace) ===== */
+if(CONFIG.facebookUrl){
+  document.querySelectorAll(".fb-link").forEach(a=>a.href = CONFIG.facebookUrl);
+  document.querySelectorAll(".fb-li").forEach(li=>li.hidden = false);
+}
+
+/* ===== Lightbox ===== */
+const lb = document.getElementById("lb"), lbImg = lb.querySelector("img");
+document.querySelectorAll(".thumbs img, .unit .main img").forEach(i=>{ i.style.cursor="zoom-in"; i.addEventListener("click",()=>{ lbImg.src=i.src; lbImg.alt=i.alt; lb.classList.add("on"); }); });
+lb.addEventListener("click",()=>lb.classList.remove("on"));
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") lb.classList.remove("on"); });
+
+/* ===== Reveal on scroll ===== */
+const io = new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } }),{threshold:.12});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+document.getElementById("yr").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
