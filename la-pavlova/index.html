@@ -139,6 +139,27 @@ footer a{color:#f8ecdf}
 .fab{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 24px -8px rgba(0,0,0,.4)}
 .fab svg{width:30px;height:30px;fill:#fff}
 
+.sizes{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:-12px 0 32px;color:var(--soft);font-size:15px}
+.sizes[hidden]{display:none}
+.sizes button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 18px "Cormorant Garamond",serif;cursor:pointer}
+.sizes button[aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:light-dark(#fff8ef,#1b0d12)}
+.sizes em{flex-basis:100%;text-align:center;font-style:normal;font-size:13px;color:var(--gold)}
+.card .ph{position:relative}
+.card .ph.photo{background:none;overflow:hidden}.card .ph.photo img{width:100%;height:100%;object-fit:cover;border-radius:14px}
+.badge{position:absolute;top:10px;left:10px;background:var(--wine);color:light-dark(#fff8ef,#1b0d12);font-size:12px;padding:4px 10px;border-radius:999px}
+.meta{color:var(--soft);font-size:14px;margin:6px 0 14px;flex:1}
+.card .sz{margin:8px 0 14px;min-height:44px;font-size:15px;padding:8px 10px}
+.card h3+.sz{flex:0}.card .row{margin-top:auto}
+.galgrid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.gal{margin:0;border-radius:20px;overflow:hidden;aspect-ratio:1;background:var(--card);border:1px solid var(--line)}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.gal:hover img{transform:scale(1.05)}
+.gal.ask{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:22px;background:var(--wineBg);color:#f8ecdf;border:0}
+.gal.ask .script{font-size:34px;line-height:1;color:#e2c08a}.gal.ask p{margin:0 0 6px;color:#e3cbbf;font-size:14px}
+.gal.ask .btn{background:#f8ecdf;color:#5c1424;border-color:#f8ecdf;width:100%;padding:0 12px;white-space:nowrap}
+.builderBand label.f>select{margin-top:2px}
+.ticket .total{display:flex;justify-content:space-between;align-items:baseline;margin:-6px 0 18px}
+.ticket .total b{font:600 34px "Cormorant Garamond",serif;color:#6e1a2b}
+.nw{white-space:nowrap}
 @media(max-width:900px){.builder{grid-template-columns:1fr}.ticket{position:static}.branches{grid-template-columns:1fr}}
 @media(max-width:760px){
  .hero .wrap{grid-template-columns:1fr;text-align:center;padding-top:28px}
@@ -162,7 +183,7 @@ footer a{color:#f8ecdf}
 
 <nav><div class="wrap">
  <a class="logo" href="#inicio"><svg><use href="#whisk"/></svg>La Pavlova</a>
- <ul><li><a href="#menu">Menú</a></li><li><a href="#arma">Arma tu torta</a></li><li><a href="#sucursales">Sucursales</a></li></ul>
+ <ul><li><a href="#menu">Menú</a></li><li><a href="#arma">Encarga tu torta</a></li><li><a href="#sucursales">Sucursales</a></li></ul>
  <a class="btn" href="#arma">Pedir ahora</a>
 </div></nav>
 
@@ -173,8 +194,8 @@ footer a{color:#f8ecdf}
   <div class="reveal in">
    <h1>La Pavlova</h1>
    <div class="sub">Tortas de merengue</div>
-   <p>Merengue crujiente por fuera y suave por dentro, crema batida y fruta fresca. Postres hechos a mano para tus celebraciones en Santa Cruz.</p>
-   <div class="cta"><a class="btn" href="#menu">Ver el menú</a><a class="btn ghost" href="#arma">Arma tu torta</a></div>
+   <p>Merengue crujiente por fuera y suave por dentro, crema batida y fruta fresca. Más de 15 sabores de pavlova para 10, 20 o 30 personas, hechos a mano en Santa Cruz.</p>
+   <div class="cta"><a class="btn" href="#menu">Ver sabores</a><a class="btn ghost" href="#arma">Encarga tu torta</a></div>
   </div>
   <div class="stage" aria-roledescription="carrusel" aria-label="Postres destacados">
    <div class="plate"></div>
@@ -190,34 +211,37 @@ footer a{color:#f8ecdf}
  <div class="wrap">
   <div class="head reveal"><span class="script">nuestra vitrina</span><h2>El menú</h2><svg class="flourish"><use href="#flour"/></svg>
    <p>Elige tu sucursal y pide con un toque: te abrimos WhatsApp con el mensaje listo.</p></div>
-  <div class="filters" id="filters" role="group" aria-label="Filtrar por categoría"></div>
+  <div class="filters" id="filters" role="tablist" aria-label="Categorías"></div>
   <div class="branch"><label for="suc">Pedir en</label><select id="suc"></select></div>
+  <div class="sizes" id="sizes" role="group" aria-label="Tamaño de las pavlovas">
+   <span>Para</span><button data-s="0" aria-pressed="true">10</button><button data-s="1" aria-pressed="false">20</button><button data-s="2" aria-pressed="false">30</button><span>personas</span>
+   <em>Sabores premium + Bs. 30</em></div>
   <div class="grid" id="grid"></div>
-  <p class="note">Demo: el precio del Latte Frío (Bs. 25) es el del letrero del local; los demás son referenciales hasta confirmarlos con La Pavlova.</p>
+  <p class="note" id="note"></p>
  </div>
 </section>
 
 <section class="band builderBand" id="arma">
  <div class="wrap">
-  <div class="head reveal"><span class="script">hecha a tu medida</span><h2>Arma tu torta de merengue</h2><svg class="flourish"><use href="#flour"/></svg>
-   <p>Elige tamaño, frutas y salsa. Te mostramos el resumen y lo envías por WhatsApp a la sucursal que prefieras.</p></div>
+  <div class="head reveal"><span class="script">para tu celebración</span><h2>Encarga tu torta</h2><svg class="flourish"><use href="#flour"/></svg>
+   <p>Elige el sabor, el tamaño y el día. Te mostramos el precio y envías el pedido por WhatsApp a la sucursal que prefieras.</p></div>
   <div class="builder">
    <form id="bf">
-    <fieldset><legend>Tamaño</legend><div class="chips" data-k="size"></div></fieldset>
-    <fieldset><legend>Base</legend><div class="chips" data-k="base"></div></fieldset>
-    <fieldset><legend>Frutas (elige las que quieras)</legend><div class="chips" data-k="fruit" data-multi></div></fieldset>
-    <fieldset><legend>Salsa</legend><div class="chips" data-k="sauce"></div></fieldset>
+    <label class="f">Sabor<select id="fprod"></select></label>
+    <fieldset><legend>Tamaño</legend><div class="chips" id="fsize"></div></fieldset>
     <div class="two">
      <label class="f">Fecha de entrega<input type="date" id="fdate"></label>
      <label class="f">Sucursal<select id="fsuc"></select></label>
     </div>
-    <label class="f">Mensaje en la torta (opcional)<input id="fmsg" maxlength="40" placeholder="Feliz cumple, Ana"></label>
+    <label class="f">Mensaje o decoración (opcional)<input id="fmsg" maxlength="60" placeholder="Feliz cumple, Ana"></label>
+    <label class="f">Tu nombre (opcional)<input id="fname" maxlength="40" autocomplete="given-name"></label>
    </form>
    <aside class="ticket reveal" aria-live="polite">
     <span class="script">tu pedido</span>
     <ul id="sum"></ul>
+    <div class="total"><span>Total</span><b id="tot"></b></div>
     <a class="btn" id="send" target="_blank" rel="noopener">Enviar por WhatsApp</a>
-    <small>El precio final lo confirma la sucursal según tamaño y decoración.</small>
+    <small>Precios del catálogo de tortas. La sucursal confirma disponibilidad para la fecha.</small>
    </aside>
   </div>
  </div>
@@ -234,7 +258,8 @@ footer a{color:#f8ecdf}
 <footer>
  <a class="logo" href="#inicio"><svg><use href="#whisk"/></svg>La Pavlova</a>
  <p>Tortas de merengue · Santa Cruz, Bolivia</p>
- <p><a href="https://www.instagram.com/lapavlova" target="_blank" rel="noopener">Instagram @lapavlova</a> · <a href="https://www.tiktok.com/@lapavlova" target="_blank" rel="noopener">TikTok @lapavlova</a></p>
+ <p><a href="https://www.instagram.com/lapavlovascz" target="_blank" rel="noopener">Instagram @lapavlovascz</a> · <a href="https://www.tiktok.com/@lapavlovascz" target="_blank" rel="noopener">TikTok @lapavlovascz</a> · Facebook: La Pavlova</p>
+ <p>Ventura Mall 7426 0762 · Las Brisas 7426 0761 · Megacenter 7702 0702</p>
  <p style="opacity:.7;margin-top:18px">Página demo de propuesta</p>
 </footer>
 
@@ -243,27 +268,42 @@ footer a{color:#f8ecdf}
 <script>
 {
 const SUC=[
- {n:"Ventura Mall",z:"Ventura Mall · Santa Cruz de la Sierra",q:"Ventura Mall Santa Cruz de la Sierra",tel:""},
- {n:"Megacenter",z:"Megacenter · Santa Cruz de la Sierra",q:"Megacenter Santa Cruz de la Sierra",tel:""},
- {n:"Las Brisas",z:"Las Brisas · Santa Cruz de la Sierra",q:"Las Brisas Santa Cruz de la Sierra",tel:""}];
+ {n:"Ventura Mall",tel:"59174260762",show:"7426 0762",q:"Ventura Mall Santa Cruz de la Sierra"},
+ {n:"Las Brisas",tel:"59174260761",show:"7426 0761",q:"Las Brisas Santa Cruz de la Sierra"},
+ {n:"Megacenter",tel:"59177020702",show:"7702 0702",q:"Megacenter Santa Cruz de la Sierra"}];
+const PV=[{l:"10 personas",p:180},{l:"20 personas",p:230},{l:"30 personas",p:340}];
+const pav=(n,img,prem)=>({n:"Pavlova "+n,c:"Pavlovas",img:"cat/"+img,photo:1,prem,o:PV});
 const P=[
- {n:"Pavlova Tower",c:"Tortas de merengue",img:"pavlova-torre",p:"Bs. 160",d:"Pisos de merengue, crema, ganache de chocolate y frutillas frescas."},
- {n:"Pavlova Dulce de Leche",c:"Tortas de merengue",img:"pavlova-caramelo",p:"Bs. 150",d:"Merengue crujiente, crema, dulce de leche, nueces y pistacho."},
- {n:"Torta de Frutilla",c:"Tortas de merengue",img:"torta",p:"Bs. 140",d:"Bizcocho con crema, besitos de merengue, frutillas y chocolate."},
- {n:"Tarta de Limón",c:"Tortas de merengue",img:"tarta-limon",p:"Bs. 120",d:"Masa sablée, crema de limón y merengue tostado con limón confitado."},
- {n:"Eton Mess",c:"Postres en vaso",img:"eton",p:"Bs. 30",d:"Merengue triturado, crema, frutillas y coulis de frutos rojos."},
- {n:"Brownie con Ganache",c:"Postres en vaso",img:"brownie",p:"Bs. 18",d:"Brownie húmedo con ganache brillante y galleta de chocolate."},
- {n:"Latte Frío",c:"Bebidas",img:"latte",p:"Bs. 25",d:"Café helado con leche, crema batida y hilos de caramelo."},
- {n:"Croissant J&Q",c:"Salados",img:"croissant",p:"Bs. 22",d:"Croissant de mantequilla con jamón y queso derretido."},
- {n:"Sandwich Mixto",c:"Salados",img:"sandwich",p:"Bs. 20",d:"Pan suave con jamón y queso, ideal con un café."},
- {n:"Empanada Integral",c:"Salados",img:"empanada",p:"Bs. 12",d:"Masa integral horneada, rellena y dorada."}];
+ pav("Tradicional","tradicional"),pav("Chocolate","chocolate"),pav("Frutos Rojos","frutosrojos"),pav("Kit Kat","kitkat"),
+ pav("Oreo","oreo"),pav("Banoffee","banoffee"),pav("Durazno","durazno"),pav("Mango y Maracuyá","mango"),
+ pav("Maracuyá","maracuya"),pav("Piña Colada","pina"),pav("Pie de Manzana","manzana"),
+ pav("Brigadeiro","brigadeiro",1),pav("Nutella","nutella",1),pav("Ferrero Rocher","ferrero",1),pav("Tiramisú","tiramisu",1),pav("Chirimoya","chirimoya",1),
+ {n:"Brownie Pavlova",c:"Pavlovas",img:"cat/brownie-pavlova",photo:1,o:[{l:"10 personas",p:200},{l:"20 personas",p:250}]},
+ {n:"Torta Brownie Nutella",c:"Tortas",img:"cat/brownie-nutella",photo:1,o:[{l:"Única",p:260}]},
+ {n:"Torta 3 Leches",c:"Tortas",img:"cat/3leches",photo:1,o:[{l:"Única",p:200}]},
+ {n:"Torta Helada",c:"Tortas",img:"cat/helada",photo:1,o:[{l:"10 personas",p:220},{l:"20 personas",p:270}]},
+ {n:"Torta Victoria",c:"Tortas",img:"cat/victoria",photo:1,o:[{l:"10 personas",p:200},{l:"20 personas",p:250}]},
+ {n:"Torta de Coco",c:"Tortas",img:"cat/coco",photo:1,o:[{l:"10 personas",p:180},{l:"20 personas",p:260}]},
+ {n:"Number Cake",c:"Tortas",img:"cat/number",photo:1,o:[{l:"Base merengue",p:230},{l:"Base brownie",p:250}]},
+ {n:"Pie de Limón",c:"Tortas",img:"cat/pie-limon",photo:1,o:[{l:"Único",p:170}]},
+ {n:"Cheesecake de Mora",c:"Tortas",img:"cat/cheesecake",photo:1,o:[{l:"Único",p:200}]},
+ {n:"Latte Frío",c:"Cafetería",img:"latte",o:[{l:"Vaso",p:25}]},
+ {n:"Eton Mess",c:"Cafetería",img:"eton",o:[]},
+ {n:"Brownie con Ganache",c:"Cafetería",img:"brownie",o:[]},
+ {n:"Croissant J&Q",c:"Cafetería",img:"croissant",o:[]},
+ {n:"Sandwich Mixto",c:"Cafetería",img:"sandwich",o:[]},
+ {n:"Empanada Integral",c:"Cafetería",img:"empanada",o:[]}];
+const WHEEL=[["pavlova-torre","Pavlova Chocolate","desde Bs. 180"],["pavlova-caramelo","Pavlova Tradicional","desde Bs. 180"],
+ ["tarta-limon","Pie de Limón","Bs. 170"],["eton","Eton Mess","en vaso, en tienda"],["torta","Torta Victoria","desde Bs. 200"],
+ ["latte","Latte Frío","Bs. 25"],["brownie","Brownie con Ganache","en tienda"]];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const wa=(tel,txt)=>`https://wa.me/${tel}?text=${encodeURIComponent(txt)}`;
-const $=id=>document.getElementById(id);
+const bs=n=>"Bs. "+n, $=id=>document.getElementById(id);
+const price=(x,i)=>x.o[i].p+(x.prem?30:0);
 
 /* ---- wheel ---- */
-const W=P.filter(x=>x.img&&x.c!=="Salados"), wheel=$("wheel"), N=W.length, step=Math.PI*2/N;
-wheel.innerHTML=W.map((x,i)=>`<button class="item" data-i="${i}" aria-label="${esc(x.n)}"><img src="img/${x.img}.webp" alt="${esc(x.n)}"></button>`).join("");
+const wheel=$("wheel"), N=WHEEL.length, step=Math.PI*2/N;
+wheel.innerHTML=WHEEL.map(([img,n],i)=>`<button class="item" data-i="${i}" aria-label="${esc(n)}"><img src="img/${img}.webp" alt="${esc(n)}"></button>`).join("");
 const els=[...wheel.children], reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let ang=0, target=null, hover=false, last=performance.now(), front=-1;
 function place(){
@@ -273,7 +313,7 @@ function place(){
   el.style.transform=`translate(-50%,-58%) translate(${Math.sin(a)*r}px,${Math.cos(a)*ry}px) scale(${s})`;
   el.style.zIndex=Math.round(d*40); el.style.opacity=.3+.7*d; el.style.filter=d<.5?`blur(${(.5-d)*4}px)`:"none";
   el.tabIndex=d>.95?0:-1; if(d>best){best=d;bi=i}});
- if(bi!==front){front=bi;$("capN").textContent=W[bi].n;$("capD").textContent=`${W[bi].d.split(",")[0]} · ${W[bi].p}`}
+ if(bi!==front){front=bi;$("capN").textContent=WHEEL[bi][1];$("capD").textContent=WHEEL[bi][2]}
 }
 function tick(t){const dt=Math.min(64,t-last);last=t;
  if(target!==null){const diff=target-ang; ang+=diff*.12; if(Math.abs(diff)<.002){ang=target;target=null}}
@@ -282,45 +322,67 @@ function tick(t){const dt=Math.min(64,t-last);last=t;
 const go=dir=>{const base=target??ang; target=Math.round((base+dir*step)/step)*step};
 $("prev").onclick=()=>go(1);$("next").onclick=()=>go(-1);
 wheel.addEventListener("pointerenter",()=>hover=true);wheel.addEventListener("pointerleave",()=>hover=false);
-els.forEach((el,i)=>el.onclick=()=>{target=Math.round((-i*step-ang)/(Math.PI*2))*Math.PI*2+(-i*step);
- if(i===front)location.hash="menu"});
+els.forEach((el,i)=>el.onclick=()=>{if(i===front){location.hash="menu";return}
+ const k=Math.round((ang+i*step)/(Math.PI*2)); target=k*Math.PI*2-i*step});
 document.addEventListener("keydown",e=>{if(!e.target.closest(".stage"))return;if(e.key==="ArrowLeft")go(1);if(e.key==="ArrowRight")go(-1)});
 new ResizeObserver(place).observe(wheel);requestAnimationFrame(tick);
 const v=$("bgv"); if(reduce){v.removeAttribute("autoplay");v.pause()} v.addEventListener("error",()=>v.remove(),true);
 
 /* ---- menu ---- */
-const cats=["Todo",...new Set(P.map(x=>x.c))]; let cat="Todo";
+const cats=["Pavlovas","Tortas","Personalizadas","Cafetería"]; let cat="Pavlovas", size=0;
 const sucOpts=SUC.map((s,i)=>`<option value="${i}">${esc(s.n)}</option>`).join("");
 $("suc").innerHTML=sucOpts;$("fsuc").innerHTML=sucOpts;
-try{const s=localStorage.getItem("lp-suc");if(s!==null){$("suc").value=s;$("fsuc").value=s}}catch(e){}
+try{const s=localStorage.getItem("lp-suc");if(s!==null&&SUC[+s]){$("suc").value=s;$("fsuc").value=s}}catch(e){}
 const suc=()=>SUC[+$("suc").value];
+const NOTES={Pavlovas:"Precios del catálogo de La Pavlova. La Brownie Pavlova viene para 10 o 20 personas.",
+ Tortas:"Precios del catálogo de La Pavlova.",Personalizadas:"Diseños hechos por La Pavlova. El precio depende del tamaño y la decoración.",
+ Cafetería:"Productos de la vitrina. El Latte Frío está a Bs. 25 según el letrero; el resto se consulta en tienda."};
+function card(x,i){
+ const k=Math.min(x.c==="Pavlovas"?size:0,Math.max(0,x.o.length-1)), has=x.o.length>0;
+ const sel=x.o.length>1&&x.o!==PV?`<select class="sz" data-i="${i}" aria-label="Tamaño de ${esc(x.n)}">${x.o.map((o,j)=>`<option value="${j}"${j===k?" selected":""}>${esc(o.l)} · ${bs(price(x,j))}</option>`).join("")}</select>`:"";
+ return `<article class="card reveal" data-i="${i}" data-k="${k}">
+  <div class="ph${x.photo?" photo":""}"><img src="img/${x.img}.webp" alt="${esc(x.n)}" loading="lazy">${x.prem?'<span class="badge">Premium</span>':""}</div>
+  <h3>${esc(x.n)}</h3>${sel||`<p class="meta">${has?esc(x.o[k].l):"Disponible en vitrina"}</p>`}
+  <div class="row"><span class="price">${has?bs(price(x,k)):"Consultar"}</span>
+  <a class="btn order" target="_blank" rel="noopener">Pedir</a></div></article>`}
+function link(el){const x=P[+el.dataset.i], s=el.querySelector(".sz"), k=s?+s.value:+el.dataset.k, o=x.o[k];
+ el.querySelector(".order").href=wa(suc().tel,`¡Hola La Pavlova ${suc().n}! Quisiera pedir: ${x.n}`+(o?` (${o.l}, ${bs(price(x,k))})`:"")+`. ¿Está disponible?`);
+ if(s)el.querySelector(".price").textContent=bs(price(x,k))}
 function renderMenu(){
- $("filters").innerHTML=cats.map(c=>`<button aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
- $("grid").innerHTML=P.filter(x=>cat==="Todo"||x.c===cat).map(x=>`<article class="card reveal">
-  <div class="ph${x.img?"":" txt"}">${x.img?`<img src="img/${x.img}.webp" alt="${esc(x.n)}" loading="lazy">`:"LP"}</div>
-  <h3>${esc(x.n)}</h3><p>${esc(x.d)}</p>
-  <div class="row"><span class="price">${esc(x.p)}</span>
-  <a class="btn" target="_blank" rel="noopener" href="${esc(wa(suc().tel,`¡Hola La Pavlova ${suc().n}! Quisiera pedir: ${x.n} (${x.p}). ¿Está disponible?`))}">Pedir</a></div></article>`).join("");
- observe()}
+ $("filters").innerHTML=cats.map(c=>`<button role="tab" aria-selected="${c===cat}" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join("");
+ $("sizes").hidden=cat!=="Pavlovas";
+ if(cat==="Personalizadas"){
+  $("grid").innerHTML=[0,1,2,3,4,5,6,7,8].map(i=>`<figure class="gal reveal"><img src="img/cat/perso${i}.webp" alt="Torta personalizada de La Pavlova" loading="lazy"></figure>`).join("")+
+  `<div class="gal ask reveal"><span class="script">tu idea</span><h3>Diseñamos la torta de tu fiesta</h3><p>Nombre, número, colores o temática: envíanos una foto de referencia.</p>
+   <a class="btn" target="_blank" rel="noopener" href="${esc(wa(suc().tel,`¡Hola La Pavlova ${suc().n}! Quiero cotizar una torta personalizada.`))}">Cotizar</a></div>`;
+ } else $("grid").innerHTML=P.map((x,i)=>x.c===cat?card(x,i):"").join("");
+ $("grid").classList.toggle("galgrid",cat==="Personalizadas");
+ $("grid").querySelectorAll(".card").forEach(link);
+ $("note").textContent=NOTES[cat];observe()}
 $("filters").onclick=e=>{const b=e.target.closest("button");if(b){cat=b.dataset.c;renderMenu()}};
+$("sizes").onclick=e=>{const b=e.target.closest("button");if(!b)return;size=+b.dataset.s;
+ $("sizes").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderMenu()};
+$("grid").addEventListener("change",e=>{if(e.target.matches(".sz"))link(e.target.closest(".card"))});
 $("suc").onchange=()=>{$("fsuc").value=$("suc").value;try{localStorage.setItem("lp-suc",$("suc").value)}catch(e){}renderMenu();renderSum()};
 
-/* ---- builder ---- */
-const OPT={size:["Mini · 6 porciones","Mediana · 10 porciones","Grande · 15 porciones","Evento · 25 porciones"],
- base:["Merengue clásico","Merengue de chocolate","Merengue de café"],
- fruit:["Frutilla","Frambuesa","Arándanos","Kiwi","Durazno","Maracuyá"],
- sauce:["Frutos rojos","Dulce de leche","Chocolate","Sin salsa"]};
-document.querySelectorAll(".chips").forEach(box=>{const k=box.dataset.k,m=box.hasAttribute("data-multi");
- box.innerHTML=OPT[k].map((o,i)=>`<label><input type="${m?"checkbox":"radio"}" name="${k}" value="${esc(o)}" ${(m?i<2:i===1)?"checked":""}><span>${esc(o)}</span></label>`).join("")});
+/* ---- order builder ---- */
+const ORD=P.map((x,i)=>[x,i]).filter(([x])=>x.o.length&&x.c!=="Cafetería");
+$("fprod").innerHTML=["Pavlovas","Tortas"].map(c=>`<optgroup label="${c}">${ORD.filter(([x])=>x.c===c).map(([x,i])=>`<option value="${i}">${esc(x.n)}${x.prem?" (premium)":""}</option>`).join("")}</optgroup>`).join("");
+function sizes(){const x=P[+$("fprod").value];
+ $("fsize").innerHTML=x.o.map((o,j)=>`<label><input type="radio" name="fs" value="${j}"${j===Math.min(1,x.o.length-1)?" checked":""}><span>${esc(o.l)} · ${bs(price(x,j))}</span></label>`).join("")}
 const d=new Date();d.setDate(d.getDate()+2);
 $("fdate").value=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-const val=k=>[...document.querySelectorAll(`input[name=${k}]:checked`)].map(i=>i.value);
+$("fdate").min=`${new Date().getFullYear()}-${String(new Date().getMonth()+1).padStart(2,"0")}-${String(new Date().getDate()).padStart(2,"0")}`;
 function renderSum(){
- const s=SUC[+$("fsuc").value], [y,mo,da]=($("fdate").value||"").split("-"), date=da?`${da}/${mo}/${y}`:"Por definir";
- const rows=[["Tamaño",val("size")[0]],["Base",val("base")[0]],["Frutas",val("fruit").join(", ")||"Sin fruta"],["Salsa",val("sauce")[0]],["Mensaje",$("fmsg").value.trim()||"Sin mensaje"],["Entrega",date],["Sucursal",s.n]];
+ const x=P[+$("fprod").value], k=+(document.querySelector("input[name=fs]:checked")?.value||0), s=SUC[+$("fsuc").value];
+ const [y,mo,da]=($("fdate").value||"").split("-"), date=da?`${da}/${mo}/${y}`:"Por definir";
+ const rows=[["Sabor",x.n+(x.prem?" (premium)":"")],["Tamaño",x.o[k].l],["Mensaje",$("fmsg").value.trim()||"Sin mensaje"],["Entrega",date],["Sucursal",s.n]];
+ const nm=$("fname").value.trim();
  $("sum").innerHTML=rows.map(([a,b])=>`<li><span>${a}</span><b>${esc(b)}</b></li>`).join("");
- $("send").href=wa(s.tel,`¡Hola La Pavlova ${s.n}! Quiero encargar una torta de merengue:\n`+rows.map(([a,b])=>`• ${a}: ${b}`).join("\n")+`\n¿Me confirman precio y disponibilidad? Gracias.`)}
-$("bf").addEventListener("input",renderSum);$("bf").addEventListener("submit",e=>e.preventDefault());
+ $("tot").textContent=bs(price(x,k));
+ $("send").href=wa(s.tel,`¡Hola La Pavlova ${s.n}!${nm?` Soy ${nm}.`:""} Quiero encargar:\n`+rows.map(([a,b])=>`• ${a}: ${b}`).join("\n")+`\n• Total: ${bs(price(x,k))}\n¿Me confirman disponibilidad? Gracias.`)}
+$("fprod").onchange=()=>{sizes();renderSum()};
+$("bf").addEventListener("input",e=>{if(e.target.id!=="fprod")renderSum()});$("bf").addEventListener("submit",e=>e.preventDefault());
 
 /* ---- branches ---- */
 const mini=i=>`<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -329,15 +391,15 @@ const mini=i=>`<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" a
  <g stroke="var(--line)" stroke-width="6"><path d="M0 ${40+i*20}L400 ${70-i*10}"/><path d="M${90+i*60} 0L${150+i*40} 150"/></g>
  <g transform="translate(${170+i*25} ${50+i*6})"><ellipse cx="14" cy="58" rx="12" ry="4" fill="rgba(0,0,0,.18)"/>
  <path d="M14 56C4 40 0 32 0 22a14 14 0 0 1 28 0c0 10-4 18-14 34z" fill="#6e1a2b"/><circle cx="14" cy="22" r="6" fill="#f8f1e7"/></g></svg>`;
-$("branches").innerHTML=SUC.map((s,i)=>`<article class="bcard reveal">${mini(i)}<div class="in"><h3>${esc(s.n)}</h3><p>${esc(s.z)}<br>Horarios: consultar por WhatsApp</p>
+$("branches").innerHTML=SUC.map((s,i)=>`<article class="bcard reveal">${mini(i)}<div class="in"><h3>${esc(s.n)}</h3><p>Santa Cruz de la Sierra<br>WhatsApp <span class="nw">${esc(s.show)}</span></p>
  <div class="cta"><a class="btn" target="_blank" rel="noopener" href="${esc(wa(s.tel,`¡Hola La Pavlova ${s.n}! Quisiera hacer una consulta.`))}">WhatsApp</a>
  <a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.q)}">Cómo llegar</a></div></div></article>`).join("");
-$("fab").href=wa("","¡Hola La Pavlova! Quisiera hacer un pedido.");
+$("fab").href=wa(SUC[0].tel,"¡Hola La Pavlova! Quisiera hacer un pedido.");
 
 /* ---- scroll reveal ---- */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
 function observe(){document.querySelectorAll(".reveal:not(.in),.flourish:not(.in)").forEach(el=>io.observe(el))}
-renderMenu();renderSum();observe();
+renderMenu();sizes();renderSum();observe();
 }
 </script>
 </body>
