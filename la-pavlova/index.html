@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Pavlova · Tortas de Merengue</title>
+<meta name="claude:search" content="Página web demo para una pastelería de tortas de merengue y pavlovas. Tiene un banner animado con una rueda giratoria de postres sobre un video de fondo, un menú con filtros y pedidos por WhatsApp, un formulario para armar una torta y tarjetas de sucursales. Estilo elegante en crema, vino y dorado, con tipografía cursiva y serif.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tierno y elegante, una pastelería boutique que atiende con cariño.
+   IDEA: un plato giratorio de vitrina: los postres desfilan y el del frente se luce.
+   PICTURE: rueda de 8 postres recortados girando sobre un video de azúcar glas y bokeh dorado.
+   COLOUR and TYPE: crema marfil dominante, vino de sus rosas como apoyo, dorado como acento; Allura + Cormorant Garamond + Jost.
+   LAYOUT: banner a sangre, luego menú, "arma tu torta" y sucursales en bandas alternas crema / vino. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f8f1e7,#1b0d12);--bg2:light-dark(#efe3d2,#26121a);--card:light-dark(#fffaf3,#2c1720);
+--ink:light-dark(#2a1418,#f4e8da);--soft:light-dark(#6b5457,#c9b3a6);
+--wine:light-dark(#6e1a2b,#e3a0ac);--wineBg:#5c1424;--gold:light-dark(#a8814a,#d9b67c);--line:light-dark(#e2d2bc,#3d2430)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(34px,4.6vw,52px)}h3{font-size:26px}
+.script{font-family:Allura,cursive;font-weight:400;color:var(--gold)}
+a{color:inherit}
+img{display:block;max-width:100%}
+.band{padding:clamp(56px,7vw,104px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 24px;border-radius:999px;border:1px solid var(--wine);background:var(--wine);color:light-dark(#fff8ef,#1b0d12);font:500 15px Jost,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px var(--wine)}
+.btn.ghost{background:transparent;color:var(--wine)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{font-family:Allura,cursive;font-size:36px;color:var(--ink);text-decoration:none;line-height:1;display:flex;align-items:center;gap:6px}
+.logo svg{width:26px;height:26px;color:var(--wine)}
+nav ul{display:flex;gap:clamp(12px,2.4vw,28px);list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav ul a{text-decoration:none;font-size:15px;color:var(--soft);padding:10px 0;display:inline-block}
+nav ul a:hover{color:var(--wine)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;min-height:min(92vh,820px);display:grid;align-items:center;isolation:isolate}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
+ linear-gradient(90deg,color-mix(in srgb,var(--bg) 92%,transparent) 0 30%,color-mix(in srgb,var(--bg) 35%,transparent) 70%),
+ linear-gradient(0deg,var(--bg) 0,transparent 22%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:center;width:100%;padding:40px max(5vw,16px)}
+.hero h1{font-family:Allura,cursive;font-weight:400;font-size:clamp(76px,10vw,140px);line-height:.9;color:var(--ink)}
+.hero .sub{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(22px,2.4vw,30px);color:var(--wine);margin:8px 0 18px;display:flex;align-items:center;gap:12px}
+.hero .sub::before,.hero .sub::after{content:"";height:1px;width:36px;background:var(--gold)}
+.hero p{max-width:42ch;color:var(--soft);font-size:17px;margin:0 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+
+.stage{position:relative;aspect-ratio:1.15/1;width:100%}
+.wheel{position:absolute;inset:0}
+.plate{position:absolute;left:50%;top:76%;width:78%;height:16%;transform:translate(-50%,-50%);border-radius:50%;
+ background:radial-gradient(closest-side,color-mix(in srgb,var(--gold) 38%,transparent),transparent);filter:blur(4px)}
+.item{position:absolute;left:50%;top:48%;width:34%;aspect-ratio:1;will-change:transform;cursor:pointer;background:none;border:0;padding:0}
+.item img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 18px rgba(60,20,25,.28));pointer-events:none}
+.caption{position:absolute;left:50%;bottom:0;transform:translateX(-50%);text-align:center;width:max-content;max-width:100%}
+.caption b{display:block;font:600 clamp(24px,2.6vw,32px)/1.1 "Cormorant Garamond",serif}
+.caption span{color:var(--soft);font-size:15px}
+.spin{position:absolute;top:44%;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--wine);font-size:20px;cursor:pointer;z-index:50}
+.spin.l{left:0}.spin.r{right:0}
+
+/* section heads + gold line */
+.head{display:grid;gap:10px;justify-items:center;text-align:center;margin-bottom:40px}
+.head .script{font-size:40px;line-height:1}
+.head p{color:var(--soft);max-width:56ch;margin:0}
+.flourish{width:220px;height:22px;color:var(--gold)}
+.flourish path{stroke-dasharray:260;stroke-dashoffset:260;transition:stroke-dashoffset 1.6s ease .2s}
+.in .flourish path,.flourish.in path{stroke-dashoffset:0}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* menu */
+.filters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+.filters button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:15px Jost,sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.branch{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin-bottom:36px;color:var(--soft);font-size:15px}
+select,input,textarea{font:16px Jost,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;min-height:46px;padding:10px 14px;width:100%}
+.branch select{width:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 18px 20px;display:flex;flex-direction:column;transition:transform .35s,box-shadow .35s}
+.card:hover{transform:translateY(-4px);box-shadow:0 24px 40px -28px rgba(80,20,30,.5)}
+.card .ph{aspect-ratio:1.15;border-radius:16px;background:radial-gradient(circle at 50% 60%,var(--bg2),transparent 70%);display:grid;place-items:center;margin-bottom:14px}
+.card .ph img{width:82%;transition:transform .5s}
+.card:hover .ph img{transform:scale(1.06) rotate(-2deg)}
+.card .ph.txt{font:500 56px/1 "Cormorant Garamond",serif;color:var(--gold)}
+.card h3{font-size:24px}
+.card p{color:var(--soft);font-size:15px;margin:6px 0 14px;flex:1}
+.card .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.price{font:600 22px "Cormorant Garamond",serif;white-space:nowrap}
+.card .btn{min-height:44px;padding:0 18px;font-size:14px}
+.note{text-align:center;color:var(--soft);font-size:13px;margin-top:28px}
+
+/* builder */
+.builderBand{background:var(--wineBg);color:#f8ecdf}
+.builderBand .head p{color:#e3cbbf}.builderBand .script{color:#e2c08a}
+.builder{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:start}
+form{display:grid;gap:22px}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}
+legend{font:600 22px "Cormorant Garamond",serif;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(248,236,223,.35);cursor:pointer;font-size:15px;transition:background .2s}
+.chips input:checked+span{background:#f8ecdf;color:#5c1424;border-color:#f8ecdf}
+.chips input:focus-visible+span{outline:2px solid #e2c08a;outline-offset:3px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.builderBand label.f{display:grid;gap:6px;font-size:14px;color:#e3cbbf}
+.builderBand select,.builderBand input,.builderBand textarea{background:rgba(255,255,255,.08);border-color:rgba(248,236,223,.3);color:#f8ecdf}
+.builderBand option{color:#2a1418}
+.ticket{position:sticky;top:90px;background:#f8f1e7;color:#2a1418;border-radius:24px;padding:28px;box-shadow:0 30px 60px -30px #000}
+.ticket .script{font-size:42px;color:#a8814a;line-height:1}
+.ticket ul{list-style:none;padding:0;margin:16px 0 20px;display:grid;gap:8px}
+.ticket li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed #e2d2bc;padding-bottom:8px;font-size:15px}
+.ticket li b{font-weight:500;text-align:right}
+.ticket .btn{width:100%;background:#6e1a2b;border-color:#6e1a2b;color:#fff8ef}
+.ticket small{display:block;margin-top:10px;color:#6b5457;font-size:13px}
+
+/* branches */
+.branches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.bcard{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.bcard svg{display:block;width:100%;height:150px}
+.bcard .in{padding:20px}
+.bcard p{color:var(--soft);margin:6px 0 16px;font-size:15px}
+.bcard .cta .btn{min-height:44px;font-size:14px;padding:0 18px}
+
+footer{background:var(--wineBg);color:#e3cbbf;text-align:center;padding:48px 16px 40px;font-size:14px}
+footer .logo{color:#f8ecdf;justify-content:center;font-size:48px}
+footer .logo svg{color:#e2c08a}
+footer a{color:#f8ecdf}
+.fab{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 24px -8px rgba(0,0,0,.4)}
+.fab svg{width:30px;height:30px;fill:#fff}
+
+@media(max-width:900px){.builder{grid-template-columns:1fr}.ticket{position:static}.branches{grid-template-columns:1fr}}
+@media(max-width:760px){
+ .hero .wrap{grid-template-columns:1fr;text-align:center;padding-top:28px}
+ .hero::before{background:linear-gradient(0deg,var(--bg) 0,color-mix(in srgb,var(--bg) 70%,transparent) 60%)}
+ .hero p{margin-inline:auto}.cta{justify-content:center}.hero .sub{justify-content:center}
+ nav ul{display:none}.two{grid-template-columns:1fr}
+ .stage{aspect-ratio:1/1;max-width:440px;margin:0 auto}.item{width:40%}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{padding:12px 12px 14px;border-radius:18px}.card h3{font-size:20px}.card p{font-size:13.5px}
+ .card .row{flex-direction:column;align-items:stretch;gap:8px}.card .btn{min-height:44px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.reveal{opacity:1;transform:none}.flourish path{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="whisk" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+  <path d="M6 3c-3 4 1 10 6 12M6 3c3 -1 9 4 9 10M10 2c-2 3 0 8 4 11"/><path d="M26 3c3 4-1 10-6 12M26 3c-3-1-9 4-9 10M22 2c2 3 0 8-4 11"/>
+  <path d="M14 15l-8 14M18 15l8 14" stroke-width="2.6"/></symbol>
+ <symbol id="flour" viewBox="0 0 220 22" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+  <path d="M2 11h80c8 0 12-8 20-8s10 8 8 8-6-8-2-8 8 16 4 16-14-8-2-8h108"/></symbol>
+</svg>
+
+<nav><div class="wrap">
+ <a class="logo" href="#inicio"><svg><use href="#whisk"/></svg>La Pavlova</a>
+ <ul><li><a href="#menu">Menú</a></li><li><a href="#arma">Arma tu torta</a></li><li><a href="#sucursales">Sucursales</a></li></ul>
+ <a class="btn" href="#arma">Pedir ahora</a>
+</div></nav>
+
+<header class="hero" id="inicio">
+ <img class="poster" src="img/hero-bg.jpg" alt="">
+ <video id="bgv" autoplay muted loop playsinline poster="img/hero-bg.jpg"><source src="img/hero.mp4" type="video/mp4"></video>
+ <div class="wrap">
+  <div class="reveal in">
+   <h1>La Pavlova</h1>
+   <div class="sub">Tortas de merengue</div>
+   <p>Merengue crujiente por fuera y suave por dentro, crema batida y fruta fresca. Postres hechos a mano para tus celebraciones en Santa Cruz.</p>
+   <div class="cta"><a class="btn" href="#menu">Ver el menú</a><a class="btn ghost" href="#arma">Arma tu torta</a></div>
+  </div>
+  <div class="stage" aria-roledescription="carrusel" aria-label="Postres destacados">
+   <div class="plate"></div>
+   <div class="wheel" id="wheel"></div>
+   <button class="spin l" id="prev" aria-label="Postre anterior">‹</button>
+   <button class="spin r" id="next" aria-label="Postre siguiente">›</button>
+   <div class="caption" aria-live="polite"><b id="capN"></b><span id="capD"></span></div>
+  </div>
+ </div>
+</header>
+
+<section class="band" id="menu">
+ <div class="wrap">
+  <div class="head reveal"><span class="script">nuestra vitrina</span><h2>El menú</h2><svg class="flourish"><use href="#flour"/></svg>
+   <p>Elige tu sucursal y pide con un toque: te abrimos WhatsApp con el mensaje listo.</p></div>
+  <div class="filters" id="filters" role="group" aria-label="Filtrar por categoría"></div>
+  <div class="branch"><label for="suc">Pedir en</label><select id="suc"></select></div>
+  <div class="grid" id="grid"></div>
+  <p class="note">Demo: el precio del Latte Frío (Bs. 25) es el del letrero del local; los demás son referenciales hasta confirmarlos con La Pavlova.</p>
+ </div>
+</section>
+
+<section class="band builderBand" id="arma">
+ <div class="wrap">
+  <div class="head reveal"><span class="script">hecha a tu medida</span><h2>Arma tu torta de merengue</h2><svg class="flourish"><use href="#flour"/></svg>
+   <p>Elige tamaño, frutas y salsa. Te mostramos el resumen y lo envías por WhatsApp a la sucursal que prefieras.</p></div>
+  <div class="builder">
+   <form id="bf">
+    <fieldset><legend>Tamaño</legend><div class="chips" data-k="size"></div></fieldset>
+    <fieldset><legend>Base</legend><div class="chips" data-k="base"></div></fieldset>
+    <fieldset><legend>Frutas (elige las que quieras)</legend><div class="chips" data-k="fruit" data-multi></div></fieldset>
+    <fieldset><legend>Salsa</legend><div class="chips" data-k="sauce"></div></fieldset>
+    <div class="two">
+     <label class="f">Fecha de entrega<input type="date" id="fdate"></label>
+     <label class="f">Sucursal<select id="fsuc"></select></label>
+    </div>
+    <label class="f">Mensaje en la torta (opcional)<input id="fmsg" maxlength="40" placeholder="Feliz cumple, Ana"></label>
+   </form>
+   <aside class="ticket reveal" aria-live="polite">
+    <span class="script">tu pedido</span>
+    <ul id="sum"></ul>
+    <a class="btn" id="send" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+    <small>El precio final lo confirma la sucursal según tamaño y decoración.</small>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="sucursales">
+ <div class="wrap">
+  <div class="head reveal"><span class="script">te esperamos</span><h2>Nuestras sucursales</h2><svg class="flourish"><use href="#flour"/></svg>
+   <p>Tres puntos en Santa Cruz de la Sierra para recoger tu pedido o quedarte a disfrutar un postre.</p></div>
+  <div class="branches" id="branches"></div>
+ </div>
+</section>
+
+<footer>
+ <a class="logo" href="#inicio"><svg><use href="#whisk"/></svg>La Pavlova</a>
+ <p>Tortas de merengue · Santa Cruz, Bolivia</p>
+ <p><a href="https://www.instagram.com/lapavlova" target="_blank" rel="noopener">Instagram @lapavlova</a> · <a href="https://www.tiktok.com/@lapavlova" target="_blank" rel="noopener">TikTok @lapavlova</a></p>
+ <p style="opacity:.7;margin-top:18px">Página demo de propuesta</p>
+</footer>
+
+<a class="fab" id="fab" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 2.1.9 2.9 1 4 .8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z"/></svg></a>
+
+<script>
+{
+const SUC=[
+ {n:"Ventura Mall",z:"Ventura Mall · Santa Cruz de la Sierra",q:"Ventura Mall Santa Cruz de la Sierra",tel:""},
+ {n:"Megacenter",z:"Megacenter · Santa Cruz de la Sierra",q:"Megacenter Santa Cruz de la Sierra",tel:""},
+ {n:"Las Brisas",z:"Las Brisas · Santa Cruz de la Sierra",q:"Las Brisas Santa Cruz de la Sierra",tel:""}];
+const P=[
+ {n:"Pavlova Tower",c:"Tortas de merengue",img:"pavlova-torre",p:"Bs. 160",d:"Pisos de merengue, crema, ganache de chocolate y frutillas frescas."},
+ {n:"Pavlova Dulce de Leche",c:"Tortas de merengue",img:"pavlova-caramelo",p:"Bs. 150",d:"Merengue crujiente, crema, dulce de leche, nueces y pistacho."},
+ {n:"Torta de Frutilla",c:"Tortas de merengue",img:"torta",p:"Bs. 140",d:"Bizcocho con crema, besitos de merengue, frutillas y chocolate."},
+ {n:"Tarta de Limón",c:"Tortas de merengue",img:"tarta-limon",p:"Bs. 120",d:"Masa sablée, crema de limón y merengue tostado con limón confitado."},
+ {n:"Eton Mess",c:"Postres en vaso",img:"eton",p:"Bs. 30",d:"Merengue triturado, crema, frutillas y coulis de frutos rojos."},
+ {n:"Brownie con Ganache",c:"Postres en vaso",img:"brownie",p:"Bs. 18",d:"Brownie húmedo con ganache brillante y galleta de chocolate."},
+ {n:"Latte Frío",c:"Bebidas",img:"latte",p:"Bs. 25",d:"Café helado con leche, crema batida y hilos de caramelo."},
+ {n:"Croissant J&Q",c:"Salados",img:"croissant",p:"Bs. 22",d:"Croissant de mantequilla con jamón y queso derretido."},
+ {n:"Sandwich Mixto",c:"Salados",img:"sandwich",p:"Bs. 20",d:"Pan suave con jamón y queso, ideal con un café."},
+ {n:"Empanada Integral",c:"Salados",img:"empanada",p:"Bs. 12",d:"Masa integral horneada, rellena y dorada."}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const wa=(tel,txt)=>`https://wa.me/${tel}?text=${encodeURIComponent(txt)}`;
+const $=id=>document.getElementById(id);
+
+/* ---- wheel ---- */
+const W=P.filter(x=>x.img&&x.c!=="Salados"), wheel=$("wheel"), N=W.length, step=Math.PI*2/N;
+wheel.innerHTML=W.map((x,i)=>`<button class="item" data-i="${i}" aria-label="${esc(x.n)}"><img src="img/${x.img}.webp" alt="${esc(x.n)}"></button>`).join("");
+const els=[...wheel.children], reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let ang=0, target=null, hover=false, last=performance.now(), front=-1;
+function place(){
+ const r=wheel.clientWidth*.40, ry=wheel.clientHeight*.15;
+ let best=-2,bi=0;
+ els.forEach((el,i)=>{const a=ang+i*step, d=(Math.cos(a)+1)/2, s=.42+.68*d;
+  el.style.transform=`translate(-50%,-58%) translate(${Math.sin(a)*r}px,${Math.cos(a)*ry}px) scale(${s})`;
+  el.style.zIndex=Math.round(d*40); el.style.opacity=.3+.7*d; el.style.filter=d<.5?`blur(${(.5-d)*4}px)`:"none";
+  el.tabIndex=d>.95?0:-1; if(d>best){best=d;bi=i}});
+ if(bi!==front){front=bi;$("capN").textContent=W[bi].n;$("capD").textContent=`${W[bi].d.split(",")[0]} · ${W[bi].p}`}
+}
+function tick(t){const dt=Math.min(64,t-last);last=t;
+ if(target!==null){const diff=target-ang; ang+=diff*.12; if(Math.abs(diff)<.002){ang=target;target=null}}
+ else if(!hover&&!reduce&&!document.hidden) ang-=dt*.00028;
+ place();requestAnimationFrame(tick)}
+const go=dir=>{const base=target??ang; target=Math.round((base+dir*step)/step)*step};
+$("prev").onclick=()=>go(1);$("next").onclick=()=>go(-1);
+wheel.addEventListener("pointerenter",()=>hover=true);wheel.addEventListener("pointerleave",()=>hover=false);
+els.forEach((el,i)=>el.onclick=()=>{target=Math.round((-i*step-ang)/(Math.PI*2))*Math.PI*2+(-i*step);
+ if(i===front)location.hash="menu"});
+document.addEventListener("keydown",e=>{if(!e.target.closest(".stage"))return;if(e.key==="ArrowLeft")go(1);if(e.key==="ArrowRight")go(-1)});
+new ResizeObserver(place).observe(wheel);requestAnimationFrame(tick);
+const v=$("bgv"); if(reduce){v.removeAttribute("autoplay");v.pause()} v.addEventListener("error",()=>v.remove(),true);
+
+/* ---- menu ---- */
+const cats=["Todo",...new Set(P.map(x=>x.c))]; let cat="Todo";
+const sucOpts=SUC.map((s,i)=>`<option value="${i}">${esc(s.n)}</option>`).join("");
+$("suc").innerHTML=sucOpts;$("fsuc").innerHTML=sucOpts;
+try{const s=localStorage.getItem("lp-suc");if(s!==null){$("suc").value=s;$("fsuc").value=s}}catch(e){}
+const suc=()=>SUC[+$("suc").value];
+function renderMenu(){
+ $("filters").innerHTML=cats.map(c=>`<button aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+ $("grid").innerHTML=P.filter(x=>cat==="Todo"||x.c===cat).map(x=>`<article class="card reveal">
+  <div class="ph${x.img?"":" txt"}">${x.img?`<img src="img/${x.img}.webp" alt="${esc(x.n)}" loading="lazy">`:"LP"}</div>
+  <h3>${esc(x.n)}</h3><p>${esc(x.d)}</p>
+  <div class="row"><span class="price">${esc(x.p)}</span>
+  <a class="btn" target="_blank" rel="noopener" href="${esc(wa(suc().tel,`¡Hola La Pavlova ${suc().n}! Quisiera pedir: ${x.n} (${x.p}). ¿Está disponible?`))}">Pedir</a></div></article>`).join("");
+ observe()}
+$("filters").onclick=e=>{const b=e.target.closest("button");if(b){cat=b.dataset.c;renderMenu()}};
+$("suc").onchange=()=>{$("fsuc").value=$("suc").value;try{localStorage.setItem("lp-suc",$("suc").value)}catch(e){}renderMenu();renderSum()};
+
+/* ---- builder ---- */
+const OPT={size:["Mini · 6 porciones","Mediana · 10 porciones","Grande · 15 porciones","Evento · 25 porciones"],
+ base:["Merengue clásico","Merengue de chocolate","Merengue de café"],
+ fruit:["Frutilla","Frambuesa","Arándanos","Kiwi","Durazno","Maracuyá"],
+ sauce:["Frutos rojos","Dulce de leche","Chocolate","Sin salsa"]};
+document.querySelectorAll(".chips").forEach(box=>{const k=box.dataset.k,m=box.hasAttribute("data-multi");
+ box.innerHTML=OPT[k].map((o,i)=>`<label><input type="${m?"checkbox":"radio"}" name="${k}" value="${esc(o)}" ${(m?i<2:i===1)?"checked":""}><span>${esc(o)}</span></label>`).join("")});
+const d=new Date();d.setDate(d.getDate()+2);
+$("fdate").value=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const val=k=>[...document.querySelectorAll(`input[name=${k}]:checked`)].map(i=>i.value);
+function renderSum(){
+ const s=SUC[+$("fsuc").value], [y,mo,da]=($("fdate").value||"").split("-"), date=da?`${da}/${mo}/${y}`:"Por definir";
+ const rows=[["Tamaño",val("size")[0]],["Base",val("base")[0]],["Frutas",val("fruit").join(", ")||"Sin fruta"],["Salsa",val("sauce")[0]],["Mensaje",$("fmsg").value.trim()||"Sin mensaje"],["Entrega",date],["Sucursal",s.n]];
+ $("sum").innerHTML=rows.map(([a,b])=>`<li><span>${a}</span><b>${esc(b)}</b></li>`).join("");
+ $("send").href=wa(s.tel,`¡Hola La Pavlova ${s.n}! Quiero encargar una torta de merengue:\n`+rows.map(([a,b])=>`• ${a}: ${b}`).join("\n")+`\n¿Me confirman precio y disponibilidad? Gracias.`)}
+$("bf").addEventListener("input",renderSum);$("bf").addEventListener("submit",e=>e.preventDefault());
+
+/* ---- branches ---- */
+const mini=i=>`<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+ <rect width="400" height="150" fill="var(--bg2)"/>
+ <g fill="none" stroke="var(--line)" stroke-width="10"><circle cx="${200+i*30}" cy="160" r="120"/><circle cx="${200+i*30}" cy="160" r="70"/></g>
+ <g stroke="var(--line)" stroke-width="6"><path d="M0 ${40+i*20}L400 ${70-i*10}"/><path d="M${90+i*60} 0L${150+i*40} 150"/></g>
+ <g transform="translate(${170+i*25} ${50+i*6})"><ellipse cx="14" cy="58" rx="12" ry="4" fill="rgba(0,0,0,.18)"/>
+ <path d="M14 56C4 40 0 32 0 22a14 14 0 0 1 28 0c0 10-4 18-14 34z" fill="#6e1a2b"/><circle cx="14" cy="22" r="6" fill="#f8f1e7"/></g></svg>`;
+$("branches").innerHTML=SUC.map((s,i)=>`<article class="bcard reveal">${mini(i)}<div class="in"><h3>${esc(s.n)}</h3><p>${esc(s.z)}<br>Horarios: consultar por WhatsApp</p>
+ <div class="cta"><a class="btn" target="_blank" rel="noopener" href="${esc(wa(s.tel,`¡Hola La Pavlova ${s.n}! Quisiera hacer una consulta.`))}">WhatsApp</a>
+ <a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.q)}">Cómo llegar</a></div></div></article>`).join("");
+$("fab").href=wa("","¡Hola La Pavlova! Quisiera hacer un pedido.");
+
+/* ---- scroll reveal ---- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
+function observe(){document.querySelectorAll(".reveal:not(.in),.flourish:not(.in)").forEach(el=>io.observe(el))}
+renderMenu();renderSum();observe();
+}
+</script>
+</body>
+</html>
