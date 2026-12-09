@@ -1,0 +1,16 @@
+GUION · La Pavlova (37 s, para grabar tu voz encima)
+
+[0:00 – 0:07] Local de Las Brisas
+Ayer, mientras le hacía la página a Maison Obscure, estaba en Las Brisas y vi La Pavlova. Y me fijé en algo: no tienen página web.
+
+[0:07 – 0:14] Marca, sucursales y sabores
+La Pavlova hace tortas de merengue en Santa Cruz. Tienen tres sucursales y más de quince sabores de pavlova.
+
+[0:14 – 0:22] El problema (PDF, precio, WhatsApp)
+Pero para pedir una torta, tenés que abrir un catálogo en PDF, buscar el precio en otra página y escribir todo a mano por WhatsApp.
+
+[0:22 – 0:35] La página nueva
+Así que me puse a programar y les hice esta. Sus postres girando apenas entrás. Elegís el sabor, para cuántas personas, y el precio sale solo. Tocás pedir y te abre el WhatsApp de tu sucursal con el pedido ya escrito.
+
+[0:35 – 0:38] Cierre
+La Pavlova, ¿qué dicen? ¿Les gustaría tener su página?
