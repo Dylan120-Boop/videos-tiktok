@@ -37,7 +37,7 @@
         <div id="p-pages"><img src="assets/pdf-2.jpg"><img src="assets/pdf-3.jpg"><img src="assets/pdf-4.jpg"></div>
         <div id="p-pdfbar"><span class="ic">PDF</span>Catalogo_La_Pavlova.pdf</div>
       </div>
-      <video id="p-web" class="clip" src="assets/rec-beacons.mp4" muted data-start="4.27" data-duration="2.2" data-media-start="1.2" data-track-index="1"></video>
+      <video id="p-web" class="clip" src="assets/rec-beacons.mp4" muted data-start="3.55" data-duration="1.8" data-media-start="1.2" data-track-index="1"></video>
       <div id="p-wa">
         <div id="p-wahead"><div class="av"><img src="assets/logo-dark-c.png"></div><div><div class="nm">La Pavlova</div><div class="st">en línea</div></div></div>
         <div id="p-hand"><span>Escribí tu pedido…</span></div>
@@ -51,16 +51,16 @@
     tl.fromTo(".p-st", { opacity:0, y:-30 }, { opacity:1, y:0, duration:0.3, stagger:0.08, ease:"back.out(2)" }, 0);
     tl.fromTo("#p-phone", { y:900 }, { y:0, duration:0.55, ease:"power3.out" }, 0.1);
     tl.set("#p-wa", { opacity:0 }, 0);
-    tl.fromTo("#p-on1", { opacity:0, scale:0.8 }, { opacity:1, scale:1, duration:0.25, ease:"back.out(3)" }, 1.8);
-    tl.fromTo("#p-pages", { y:0 }, { y:-1100, duration:2.4, ease:"power1.inOut" }, 1.7);
-    tl.fromTo("#p-pages", { scale:1 }, { scale:1.5, transformOrigin:"30% 0%", duration:0.4, ease:"power2.out" }, 3.6);
-    tl.fromTo("#p-on2", { opacity:0, scale:0.8 }, { opacity:1, scale:1, duration:0.25, ease:"back.out(3)" }, 4.27);
-    tl.set("#p-pdf", { opacity:0 }, 4.27);
-    tl.set("#p-wa", { opacity:1 }, 6.46);
-    tl.fromTo("#p-on3", { opacity:0, scale:0.8 }, { opacity:1, scale:1, duration:0.25, ease:"back.out(3)" }, 6.46);
-    tl.fromTo("#p-typed", { clipPath:"inset(0 0 100% 0)" }, { clipPath:"inset(0 0 0% 0)", duration:1.5, ease:"steps(5)" }, 6.6);
-    tl.fromTo("#p-sigh", { opacity:0, scale:0.2, rotation:-40 }, { opacity:1, scale:1, rotation:-8, duration:0.4, ease:"back.out(2.5)" }, 7.4);
-    tl.fromTo("#p-phone", { x:0 }, { x:10, duration:0.05, repeat:5, yoyo:true, ease:"none" }, 7.8);
+    tl.fromTo("#p-on1", { opacity:0, scale:0.8 }, { opacity:1, scale:1, duration:0.25, ease:"back.out(3)" }, 1.7);
+    tl.fromTo("#p-pages", { y:0 }, { y:-1100, duration:1.8, ease:"power1.inOut" }, 1.5);
+    tl.fromTo("#p-pages", { scale:1 }, { scale:1.5, transformOrigin:"30% 0%", duration:0.4, ease:"power2.out" }, 3.0);
+    tl.fromTo("#p-on2", { opacity:0, scale:0.8 }, { opacity:1, scale:1, duration:0.25, ease:"back.out(3)" }, 3.55);
+    tl.set("#p-pdf", { opacity:0 }, 3.55);
+    tl.set("#p-wa", { opacity:1 }, 5.3);
+    tl.fromTo("#p-on3", { opacity:0, scale:0.8 }, { opacity:1, scale:1, duration:0.25, ease:"back.out(3)" }, 5.3);
+    tl.fromTo("#p-typed", { clipPath:"inset(0 0 100% 0)" }, { clipPath:"inset(0 0 0% 0)", duration:1.2, ease:"steps(5)" }, 5.45);
+    tl.fromTo("#p-sigh", { opacity:0, scale:0.2, rotation:-40 }, { opacity:1, scale:1, rotation:-8, duration:0.4, ease:"back.out(2.5)" }, 6.3);
+    tl.fromTo("#p-phone", { x:0 }, { x:10, duration:0.05, repeat:5, yoyo:true, ease:"none" }, 6.7);
     window.__timelines["problem"] = tl;
   </script>
 </template>
