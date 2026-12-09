@@ -1,0 +1,53 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; background:radial-gradient(circle at 50% 35%,#fff5f8 0%,#fbe6ee 55%,#f4cfdc 100%); overflow:hidden; font-family:'Montserrat',sans-serif; }
+    #b-logo { position:absolute; left:215px; top:170px; width:650px; }
+    #b-sub { position:absolute; top:395px; left:0; right:0; text-align:center; font-family:'Playfair Display'; font-style:italic; font-size:46px; color:#7a1f33; }
+    #b-hero { position:absolute; left:250px; top:500px; width:580px; height:580px; border-radius:50%; overflow:hidden; border:12px solid #fff; box-shadow:0 0 0 6px #c9a35a, 0 30px 60px rgba(122,31,51,.3); }
+    #b-hero img { width:100%; height:100%; object-fit:cover; }
+    #b-pin { position:absolute; left:0; right:0; top:1100px; text-align:center; }
+    #b-pin span { display:inline-block; background:#7a1f33; color:#fff; font-weight:800; font-size:38px; padding:14px 34px; border-radius:50px; letter-spacing:1px; }
+    .b-br { position:absolute; left:170px; width:740px; height:150px; background:#fff; border-radius:28px; box-shadow:0 16px 40px rgba(122,31,51,.18); display:flex; align-items:center; gap:30px; padding:0 40px; }
+    .b-br .p { width:70px; height:70px; border-radius:50% 50% 50% 0; background:#7a1f33; transform:rotate(-45deg); flex:none; position:relative; }
+    .b-br .p:after { content:""; position:absolute; left:22px; top:22px; width:26px; height:26px; border-radius:50%; background:#fff; }
+    .b-br .t { font-size:46px; font-weight:800; color:#3a1018; }
+    .b-br .n { margin-left:auto; font-family:'Playfair Display'; font-size:60px; color:#c9a35a; font-weight:700; }
+    #b-grid { position:absolute; left:90px; top:520px; width:900px; display:grid; grid-template-columns:repeat(4,210px); gap:20px; }
+    .b-cell { width:210px; height:210px; border-radius:26px; overflow:hidden; background:#fff; border:6px solid #fff; box-shadow:0 10px 26px rgba(122,31,51,.2); }
+    .b-cell img { width:100%; height:100%; object-fit:cover; }
+    #b-badge { position:absolute; left:380px; top:640px; width:320px; height:320px; border-radius:50%; background:#7a1f33; border:8px solid #c9a35a; color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; box-shadow:0 30px 60px rgba(0,0,0,.35); }
+    #b-num { font-family:'Archivo Black'; font-size:130px; line-height:1; }
+    #b-sab { font-family:'Playfair Display'; font-style:italic; font-size:46px; color:#f3d9a0; }
+  </style>
+  <div id="root" data-composition-id="brand" data-width="1080" data-height="1920">
+    <img id="b-logo" src="assets/logo-dark-c.png">
+    <div id="b-sub">Tortas de merengue</div>
+    <div id="b-hero"><img id="b-heroimg" src="assets/f-tradicional.webp"></div>
+    <div id="b-pin"><span id="b-pinin">SANTA CRUZ · BOLIVIA</span></div>
+    <div class="b-br" id="b-br1" style="top:540px"><div class="p"></div><div class="t">Ventura Mall</div><div class="n">1</div></div>
+    <div class="b-br" id="b-br2" style="top:720px"><div class="p"></div><div class="t">Las Brisas</div><div class="n">2</div></div>
+    <div class="b-br" id="b-br3" style="top:900px"><div class="p"></div><div class="t">Megacenter</div><div class="n">3</div></div>
+    <div id="b-grid"><div class="b-cell" id="b-c0"><img src="assets/f-tradicional.webp"></div><div class="b-cell" id="b-c1"><img src="assets/f-chocolate.webp"></div><div class="b-cell" id="b-c2"><img src="assets/f-frutosrojos.webp"></div><div class="b-cell" id="b-c3"><img src="assets/f-kitkat.webp"></div><div class="b-cell" id="b-c4"><img src="assets/f-ferrero.webp"></div><div class="b-cell" id="b-c5"><img src="assets/f-oreo.webp"></div><div class="b-cell" id="b-c6"><img src="assets/f-maracuya.webp"></div><div class="b-cell" id="b-c7"><img src="assets/f-mango.webp"></div><div class="b-cell" id="b-c8"><img src="assets/f-brownie-pavlova.webp"></div><div class="b-cell" id="b-c9"><img src="assets/f-nutella.webp"></div><div class="b-cell" id="b-c10"><img src="assets/f-tiramisu.webp"></div><div class="b-cell" id="b-c11"><img src="assets/f-banoffee.webp"></div></div>
+    <div id="b-badge"><div id="b-num">+15</div><div id="b-sab">sabores</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#b-logo", { opacity:0, scale:0.8 }, { opacity:1, scale:1, duration:0.5, ease:"back.out(1.7)" }, 0);
+    tl.fromTo("#b-sub", { opacity:0, y:20 }, { opacity:1, y:0, duration:0.4 }, 0.6);
+    tl.fromTo("#b-hero", { opacity:0, scale:0.6, rotation:-20 }, { opacity:1, scale:1, rotation:0, duration:0.6, ease:"back.out(1.5)" }, 0.35);
+    tl.fromTo("#b-heroimg", { scale:1.0 }, { scale:1.18, duration:2.6, ease:"none" }, 0.35);
+    tl.fromTo("#b-pinin", { opacity:0, y:30, scale:0.8 }, { opacity:1, y:0, scale:1, duration:0.35, ease:"back.out(2)" }, 2.1);
+    tl.to("#b-hero", { opacity:0, scale:0.5, duration:0.3, ease:"power2.in" }, 2.8);
+    tl.to("#b-pinin", { opacity:0, duration:0.25 }, 4.2);
+    ["#b-br1","#b-br2","#b-br3"].forEach((s,i)=>{
+      tl.fromTo(s, { opacity:0, x:-300 }, { opacity:1, x:0, duration:0.35, ease:"back.out(1.6)" }, 3.1 + i*0.22);
+      tl.to(s, { opacity:0, x:300, duration:0.25, ease:"power2.in" }, 4.25 + i*0.05);
+    });
+    tl.fromTo(".b-cell", { opacity:0, scale:0.3 }, { opacity:1, scale:1, duration:0.3, ease:"back.out(2)", stagger:{ each:0.06, from:"center" } }, 4.4);
+    tl.fromTo("#b-badge", { opacity:0, scale:0.2, rotation:-30 }, { opacity:1, scale:1, rotation:0, duration:0.45, ease:"back.out(2)" }, 4.75);
+    const c = { v:0 };
+    tl.fromTo(c, { v:0 }, { v:15, duration:0.8, ease:"power2.out", onUpdate:()=>{ document.querySelector("#b-num").textContent = "+" + Math.round(c.v); } }, 4.8);
+    tl.fromTo("#b-badge", { y:0 }, { y:-12, duration:0.5, yoyo:true, repeat:1, ease:"sine.inOut" }, 5.3);
+    window.__timelines["brand"] = tl;
+  </script>
+</template>

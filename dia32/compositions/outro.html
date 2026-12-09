@@ -1,0 +1,41 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; background:#000; overflow:hidden; font-family:'Montserrat',sans-serif; }
+    #o-daybox { position:absolute; top:200px; left:0; right:0; height:170px; overflow:hidden; }
+    .o-day { position:absolute; left:0; right:0; text-align:center; font-family:'Archivo Black'; font-size:150px; line-height:170px; color:#fff; letter-spacing:4px; }
+    #o-d33 { color:#ffd400; }
+    #o-stripes { position:absolute; left:0; top:860px; width:1080px; }
+    #o-stripes div { height:18px; margin-bottom:12px; transform-origin:left center; }
+    #o-pw { position:absolute; left:280px; top:470px; width:520px; height:660px; }
+    #o-pol { position:absolute; inset:0; background:#fbf7f0; box-shadow:0 40px 80px rgba(0,0,0,.7); }
+    #o-face { position:absolute; left:26px; top:26px; right:26px; bottom:120px; background:#111; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+    #o-pm { font-family:'Archivo Black'; color:#fff; font-size:86px; line-height:.92; text-align:center; letter-spacing:2px; }
+    #o-typing { margin-top:40px; background:#2a2a2e; border-radius:40px; padding:22px 34px; display:flex; gap:14px; }
+    .o-dot { width:22px; height:22px; border-radius:50%; background:#bbb; }
+    #o-lab { position:absolute; left:0; right:0; bottom:28px; text-align:center; font-family:'Playfair Display'; font-style:italic; font-size:44px; color:#222; }
+    #o-foot { position:absolute; bottom:330px; left:0; right:0; text-align:center; color:#8a8a8a; font-size:28px; letter-spacing:8px; font-weight:600; }
+  </style>
+  <div id="root" data-composition-id="outro" data-width="1080" data-height="1920">
+    <div id="o-daybox"><div class="o-day" id="o-d32">DÍA 32</div><div class="o-day" id="o-d33">DÍA 33</div></div>
+    <div id="o-stripes"><div id="o-s1" style="background:#d52b1e"></div><div id="o-s2" style="background:#f9e300"></div><div id="o-s3" style="background:#007934"></div></div>
+    <div id="o-pw" style="transform:rotate(-4deg)"><div id="o-pol">
+      <div id="o-face"><div id="o-pm">PAPINGO<br>MAMINGA</div><div id="o-typing"><div class="o-dot" id="o-a"></div><div class="o-dot" id="o-b"></div><div class="o-dot" id="o-c"></div></div></div>
+      <div id="o-lab">sigo esperando…</div>
+    </div></div>
+    <div id="o-foot">SANTA CRUZ · BOLIVIA</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#o-d32", { y:-170 }, { y:0, duration:0.35, ease:"power3.out" }, 0);
+    tl.set("#o-d33", { y:170 }, 0);
+    tl.fromTo(["#o-s1","#o-s2","#o-s3"], { scaleX:0 }, { scaleX:1, duration:0.6, ease:"power3.inOut", stagger:0.08 }, 0.05);
+    tl.fromTo("#o-pol", { opacity:0, scale:1.25, y:40 }, { opacity:1, scale:1, y:0, duration:0.45, ease:"back.out(1.6)" }, 0.15);
+    ["#o-a","#o-b","#o-c"].forEach((s,i)=>{
+      tl.fromTo(s, { y:0, opacity:0.4 }, { y:-12, opacity:1, duration:0.25, yoyo:true, repeat:13, repeatDelay:0.1, ease:"sine.inOut" }, 0.6 + i*0.15);
+    });
+    tl.to("#o-d32", { y:-170, duration:0.35, ease:"power3.in" }, 3.3);
+    tl.to("#o-d33", { y:0, duration:0.4, ease:"back.out(1.8)" }, 3.45);
+    tl.to("#o-pol", { scale:1.04, duration:1.6, ease:"sine.out" }, 3.8);
+    window.__timelines["outro"] = tl;
+  </script>
+</template>

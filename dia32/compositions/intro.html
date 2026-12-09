@@ -1,0 +1,50 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; background:#000; overflow:hidden; font-family:'Montserrat',sans-serif; }
+    #i-day { position:absolute; top:200px; left:0; right:0; text-align:center; font-family:'Archivo Black'; font-size:150px; color:#fff; letter-spacing:4px; }
+    #i-stripes { position:absolute; left:0; top:860px; width:1080px; }
+    #i-stripes div { height:18px; margin-bottom:12px; transform-origin:left center; }
+    .i-pw { position:absolute; left:280px; top:470px; width:520px; height:660px; }
+    .i-pol { position:absolute; inset:0; background:#fbf7f0; box-shadow:0 40px 80px rgba(0,0,0,.7); }
+    .i-face { position:absolute; left:26px; top:26px; right:26px; bottom:120px; overflow:hidden; }
+    .i-lab { position:absolute; left:0; right:0; bottom:28px; text-align:center; }
+    #i-faceA { background:#111; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+    #i-pm { font-family:'Archivo Black'; color:#fff; font-size:86px; line-height:.92; text-align:center; letter-spacing:2px; }
+    #i-seen { margin-top:36px; font-weight:700; font-size:28px; color:#9aa0a6; letter-spacing:1px; }
+    #i-seen b { color:#4fc3f7; }
+    #i-labA { font-family:'Playfair Display'; font-style:italic; font-size:44px; color:#222; }
+    #i-faceB img { width:100%; height:100%; object-fit:cover; }
+    #i-labB img { height:74px; }
+    #i-foot { position:absolute; bottom:330px; left:0; right:0; text-align:center; color:#8a8a8a; font-size:28px; letter-spacing:8px; font-weight:600; }
+  </style>
+  <div id="root" data-composition-id="intro" data-width="1080" data-height="1920">
+    <div id="i-day">DÍA 32</div>
+    <div id="i-stripes"><div id="i-s1" style="background:#d52b1e"></div><div id="i-s2" style="background:#f9e300"></div><div id="i-s3" style="background:#007934"></div></div>
+    <div class="i-pw" id="i-pwA" style="transform:rotate(-5deg)">
+      <div class="i-pol" id="i-polA">
+        <div class="i-face" id="i-faceA"><div id="i-pm">PAPINGO<br>MAMINGA</div><div id="i-seen">Visto <b>✓✓</b> · sin respuesta</div></div>
+        <div class="i-lab" id="i-labA">día 32 esperando…</div>
+      </div>
+    </div>
+    <div class="i-pw" id="i-pwB" style="transform:rotate(4deg)">
+      <div class="i-pol" id="i-polB">
+        <div class="i-face" id="i-faceB"><img id="i-imgB" src="assets/pavlova-torre.webp"></div>
+        <div class="i-lab" id="i-labB"><img src="assets/logo-dark-c.png"></div>
+      </div>
+    </div>
+    <div id="i-foot">SANTA CRUZ · BOLIVIA</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#i-day", { opacity:1, scale:1.15 }, { opacity:1, scale:1, duration:0.35, ease:"power3.out" }, 0);
+    tl.fromTo(["#i-s1","#i-s2","#i-s3"], { scaleX:0.15 }, { scaleX:1, duration:0.6, ease:"power3.inOut", stagger:0.08 }, 0.05);
+    tl.fromTo("#i-polA", { opacity:1, scale:1.12, y:20 }, { opacity:1, scale:1, y:0, duration:0.45, ease:"back.out(1.6)" }, 0.15);
+    tl.fromTo("#i-seen", { opacity:0 }, { opacity:1, duration:0.3 }, 2.2);
+    tl.fromTo("#i-polA", { x:0, rotation:0 }, { x:-950, rotation:-25, duration:0.5, ease:"power3.in" }, 3.35);
+    tl.fromTo("#i-polB", { x:950, rotation:20, opacity:1 }, { x:0, rotation:0, opacity:1, duration:0.55, ease:"power3.out" }, 3.55);
+    tl.fromTo("#i-imgB", { scale:1.05 }, { scale:1.2, duration:3.8, ease:"none" }, 3.55);
+    tl.fromTo("#i-polB", { scale:1 }, { scale:1.08, duration:0.15, ease:"power2.out", yoyo:true, repeat:1 }, 6.4);
+    tl.fromTo("#i-foot", { opacity:0.4 }, { opacity:1, duration:0.5 }, 0.4);
+    window.__timelines["intro"] = tl;
+  </script>
+</template>
