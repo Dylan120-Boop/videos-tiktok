@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:10.5pt/1.55 Jost,sans-serif;color:#2a1418;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg{width:210mm;height:297mm;position:relative;overflow:hidden;background:#fbf6ef;padding:16mm 17mm}
+.pg+.pg{page-break-before:always}
+.bar{position:absolute;left:0;right:0;top:0;height:5mm;background:#6e1a2b}
+.bar:after{content:"";position:absolute;left:0;right:0;bottom:-1.2mm;height:1.2mm;background:#a8814a}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:600;color:#2a1418}
+.script{font-family:Allura,cursive;color:#a8814a;font-size:24pt;line-height:1}
+.top{display:flex;justify-content:space-between;align-items:flex-start;margin-top:4mm}
+.top img{width:62mm}
+.meta{text-align:right;font-size:9pt;color:#6b5457;line-height:1.7}
+.meta b{color:#6e1a2b;font-weight:600}
+.hero{display:flex;gap:9mm;align-items:center;margin:7mm 0 6mm}
+.hero h1{font-size:30pt;line-height:1.05;margin:2mm 0 4mm}
+.hero p{color:#6b5457;font-size:10.5pt}
+.phone{flex:none;width:46mm;border-radius:7mm;background:#16161a;padding:2mm;box-shadow:0 6mm 12mm -6mm rgba(92,20,36,.5)}
+.phone img{width:100%;display:block;border-radius:5.4mm}
+.box{background:#fff;border:1px solid #e2d2bc;border-radius:4mm;padding:5mm 6mm}
+.prob{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin-bottom:6mm}
+.prob h3{font-size:14pt;margin-bottom:2mm}
+.prob li{list-style:none;padding-left:5mm;position:relative;margin:1.2mm 0;font-size:9.8pt}
+.prob li:before{position:absolute;left:0;font-weight:600}
+.no li:before{content:"✕";color:#b3261e}
+.si li:before{content:"✓";color:#2e7d32}
+.si{border-color:#a8814a;background:#fffaf2}
+.shots{display:flex;gap:5mm;justify-content:center}
+.shots figure{width:44mm;text-align:center;font-size:8.5pt;color:#6b5457}
+.shots img{width:100%;height:64mm;object-fit:cover;object-position:top;border-radius:4mm;border:1.5mm solid #16161a;margin-bottom:1.5mm}
+.foot{position:absolute;left:17mm;right:17mm;bottom:10mm;display:flex;justify-content:space-between;font-size:8.5pt;color:#6b5457;border-top:1px solid #e2d2bc;padding-top:3mm}
+.foot a{color:#6e1a2b;text-decoration:none;font-weight:500}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin:5mm 0}
+.plan{position:relative;background:#fff;border:1px solid #e2d2bc;border-radius:4mm;padding:6mm}
+.plan.star{background:#6e1a2b;border-color:#6e1a2b;color:#fff8ef}
+.plan.star h2,.plan.star .price{color:#fff8ef}
+.tag{position:absolute;top:-3mm;right:6mm;background:#a8814a;color:#fff;font-size:8pt;font-weight:600;letter-spacing:.08em;padding:1mm 3mm;border-radius:10mm}
+.plan h2{font-size:18pt}
+.price{font-family:'Cormorant Garamond',serif;font-size:30pt;font-weight:700;color:#6e1a2b;line-height:1.1;margin:1mm 0 .5mm}
+.price small{font:500 9pt Jost,sans-serif;opacity:.75}
+.plan ul{margin-top:3mm}
+.plan li{list-style:none;padding-left:5mm;position:relative;margin:1.3mm 0;font-size:9.6pt}
+.plan li:before{content:"✓";position:absolute;left:0;color:#a8814a;font-weight:600}
+.plan.star li:before{color:#f3d9a0}
+.plus{font-style:italic;opacity:.85;margin-top:2mm;font-size:9.3pt}
+.mant{display:flex;justify-content:space-between;align-items:center;gap:6mm}
+.mant .price{font-size:22pt;white-space:nowrap}
+.cond{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:5mm 0}
+.cond div{background:#fff;border:1px solid #e2d2bc;border-radius:3mm;padding:3.5mm 4mm;font-size:9.2pt}
+.cond b{display:block;font-family:'Cormorant Garamond',serif;font-size:13pt;color:#6e1a2b}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin-top:3mm}
+.steps div{counter-increment:s;font-size:9pt;color:#6b5457;padding-top:9mm;position:relative}
+.steps div:before{content:counter(s);position:absolute;top:0;left:0;width:7mm;height:7mm;border-radius:50%;background:#6e1a2b;color:#fff;font-weight:600;display:flex;align-items:center;justify-content:center;font-size:9pt}
+.steps b{color:#2a1418;display:block}
+.notes{font-size:8.5pt;color:#6b5457;margin-top:5mm;line-height:1.6}
+</style></head><body>
+
+<section class="pg">
+  <div class="bar"></div>
+  <div class="top"><img src="logo.png" alt="La Pavlova">
+    <div class="meta"><b>COTIZACIÓN N.º 001</b><br>Fecha: 10 de diciembre de 2026<br>Válida hasta: 24 de diciembre de 2026<br>Para: Daniela · La Pavlova<br>De: Dylan</div></div>
+
+  <div class="hero">
+    <div>
+      <div class="script">su página web</div>
+      <h1>Que sus clientes pidan una pavlova en un minuto</h1>
+      <p>Una página propia, con la elegancia de La Pavlova, donde el cliente ve todo el menú con precios, elige sabor y tamaño, y el pedido le llega listo al WhatsApp de la sucursal que prefiera.</p>
+    </div>
+    <div class="phone"><img src="s-hero.png" alt=""></div>
+  </div>
+
+  <div class="prob">
+    <div class="box no"><h3>Hoy, para pedir una torta…</h3><ul>
+      <li>Hay que abrir un catálogo en PDF</li>
+      <li>Buscar el precio en otra página</li>
+      <li>Escribir todo a mano por WhatsApp</li>
+      <li>En Google no aparece una página propia</li></ul></div>
+    <div class="box si"><h3>Con su página</h3><ul>
+      <li>Menú completo con fotos y precios</li>
+      <li>Elige sabor y personas: el precio sale solo</li>
+      <li>Pedido ya escrito al WhatsApp de la sucursal</li>
+      <li>Su propio dominio, listo para Instagram y TikTok</li></ul></div>
+  </div>
+
+  <div class="shots">
+    <figure><img src="s-hero.png" alt="">Portada con sus postres</figure>
+    <figure><img src="s-menu.png" alt="">Menú con precios por tamaño</figure>
+    <figure><img src="s-pedido.png" alt="">Arma tu pedido</figure>
+  </div>
+
+  <div class="foot"><span>Véanla funcionando: <a href="https://la-pavlova-demo.netlify.app">la-pavlova-demo.netlify.app</a></span><span>1 / 2</span></div>
+</section>
+
+<section class="pg">
+  <div class="bar"></div>
+  <div class="script" style="margin-top:4mm">la propuesta</div>
+  <h2 style="font-size:26pt">Planes</h2>
+
+  <div class="plans">
+    <div class="plan">
+      <h2>Plan Página</h2>
+      <div class="price">Bs. 1.800 <small>pago único</small></div>
+      <ul>
+        <li>La página con sus datos y precios reales</li>
+        <li>Menú: pavlovas, tortas, personalizadas y cafetería</li>
+        <li>Pedido directo al WhatsApp de Ventura Mall, Las Brisas y Megacenter</li>
+        <li>Dominio propio por 1 año (ej. lapavlova.com.bo)</li>
+        <li>Alta en Google con sus sucursales en el mapa</li>
+        <li>Diseño pensado para celular</li>
+      </ul>
+    </div>
+    <div class="plan star"><span class="tag">RECOMENDADO</span>
+      <h2>Plan Completo</h2>
+      <div class="price">Bs. 2.800 <small>pago único</small></div>
+      <div class="plus">Todo el Plan Página, más:</div>
+      <ul>
+        <li>Fotos profesionales mejoradas de todo el catálogo</li>
+        <li>Galería de tortas personalizadas</li>
+        <li>Link listo para la bio de Instagram y TikTok</li>
+        <li>1 mes de cambios sin costo (precios, sabores, fotos)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box mant">
+    <div><h3 style="font-size:15pt">Mantenimiento mensual <span style="font:500 9pt Jost;color:#6b5457">(opcional)</span></h3>
+    <div style="font-size:9.6pt;color:#6b5457">Actualizo precios, sabores nuevos, promociones de temporada y fotos cuando lo necesiten.</div></div>
+    <div class="price">Bs. 250 <small>/ mes</small></div>
+  </div>
+
+  <div class="cond">
+    <div><b>Entrega</b>5 a 7 días hábiles desde la confirmación y el envío de sus datos.</div>
+    <div><b>Forma de pago</b>50% para empezar y 50% al entregar. QR o transferencia.</div>
+    <div><b>Alojamiento</b>Sin costo mensual de servidor. La página y el dominio quedan a su nombre.</div>
+  </div>
+
+  <h3 style="font-size:15pt;margin-top:6mm">Cómo seguimos</h3>
+  <div class="steps">
+    <div><b>Eligen el plan</b>y confirman con el adelanto.</div>
+    <div><b>Me envían sus datos</b>precios, horarios y WhatsApp de cada sucursal.</div>
+    <div><b>Ajustamos</b>revisan la página y pido sus cambios.</div>
+    <div><b>Publicamos</b>con su dominio, en Google y en sus redes.</div>
+  </div>
+
+  <p class="notes">La renovación del dominio desde el segundo año corre por cuenta de La Pavlova (aprox. Bs. 100–300 al año, según la extensión). Cualquier cambio de diseño antes de publicar está incluido. Cotización válida por 15 días.</p>
+
+  <div class="foot"><span>Gracias por la confianza · Dylan</span><span>2 / 2</span></div>
+</section>
+</body></html>
