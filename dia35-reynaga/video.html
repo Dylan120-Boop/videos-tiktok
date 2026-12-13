@@ -264,7 +264,7 @@ window.render=function(t){
   $('tags').innerHTML=tagHTML(tags.filter(x=>x[4]>0));
   // subtítulos palabra por palabra
   // tragamonedas
-  $('clip').style.opacity=inClip?ease(prog(t,C0-.1,.25)):0;if(inClip)$('clip').src=CLIP[cl(Math.floor((t-C0)*30),0,449)].src;
+  $('clip').style.opacity=inClip?ease(prog(t,C0-.1,.25)):0;if(inClip)$('clip').src=CLIP[cl(Math.floor(clipT(t)*30),0,449)].src;
   $('brand').style.opacity=inClip?0:1;$('cap').style.top=inClip?'1640px':'1470px';
   const L=SEG.length,R=i=>SEG[i]||[0,0];
   const li=(()=>{for(let i=L-1;i>=0;i--)if(t>=R(i)[0]-.05)return i;return 0})();
@@ -273,6 +273,9 @@ window.render=function(t){
   $('cap').innerHTML=t>b+.6&&li<L-1?'':words.map((w,i)=>`<span class="${i<n?'on':''} ${K.some(k=>w.toLowerCase().includes(k))?'k':''}">${w}</span>`).join(' ');
   return END;
 };
+// tiempo del clip: acelerado por tramos para que «¡Le tocó a Reynaga!» caiga con la voz
+function clipKnots(){const C0=SEG[1][0]-.3,w=SEG[3][0]+.2;return [[C0,0],[SEG[2][0]-.1,6.8],[w,12.85],[w+2.15,15]]}
+function clipT(t){const K=clipKnots();if(t<=K[0][0])return 0;for(let i=1;i<K.length;i++)if(t<=K[i][0])return K[i-1][1]+(t-K[i-1][0])/(K[i][0]-K[i-1][0])*(K[i][1]-K[i-1][1]);return 15}
 window.applyCfg=()=>{CFG=window.CFG;SEG=window.SEG};
 </script>
 </body></html>

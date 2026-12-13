@@ -5,7 +5,10 @@ M=lambda i:i if i<1 else i+3
 A=lambda i:seg[M(i)][0];E=lambda i:seg[M(i)][1]
 C0=seg[1][0]-.3
 ev=[["whoosh",A(i)-.25,.4] for i in range(1,len(seg)-3)]+[["whoosh",C0-.25,.4]]
-ev+=[["click",C0+.4+k*.1,.18] for k in range(70)]+[["click",C0+8.6+k*.07,.3] for k in range(45)]+[["thump",C0+12.85,.9],["ding",C0+12.9,.6]]
+import numpy as _n
+KN=[[C0,0],[seg[2][0]-.1,6.8],[seg[3][0]+.2,12.85],[seg[3][0]+.2+2.15,15]]
+RT=lambda c:float(_n.interp(c,[k[1] for k in KN],[k[0] for k in KN]))
+ev+=[["click",RT(.4+k*.1),.18] for k in range(70)]+[["click",RT(8.6+k*.07),.3] for k in range(45)]+[["thump",RT(12.85),.9],["ding",RT(12.9),.6]]
 ev+=[["thump",A(0)+.55,.7],["pop",A(0)+1.15,.35,900]]
 ev+=[["pop",A(1)+.4,.3,1000],["pop",A(1)+2.2,.3,800]]
 ev+=[["thump",A(2)+.5,.6],["pop",A(2)+1.2,.3,900]]
