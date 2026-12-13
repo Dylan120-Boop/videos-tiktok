@@ -1,8 +1,11 @@
 # Genera sfx.wav (efectos sincronizados con seg.json) y ev.json
 import json,numpy as np,wave,sys
 SR=44100;seg=json.load(open('seg.json'));dur=float(open(sys.argv[1]).read())
-A=lambda i:seg[i][0];E=lambda i:seg[i][1]
-ev=[["whoosh",A(i)-.25,.4] for i in range(1,len(seg))]
+M=lambda i:i if i<1 else i+3
+A=lambda i:seg[M(i)][0];E=lambda i:seg[M(i)][1]
+C0=seg[1][0]-.3
+ev=[["whoosh",A(i)-.25,.4] for i in range(1,len(seg)-3)]+[["whoosh",C0-.25,.4]]
+ev+=[["click",C0+.4+k*.1,.18] for k in range(70)]+[["click",C0+8.6+k*.07,.3] for k in range(45)]+[["thump",C0+12.85,.9],["ding",C0+12.9,.6]]
 ev+=[["thump",A(0)+.55,.7],["pop",A(0)+1.15,.35,900]]
 ev+=[["pop",A(1)+.4,.3,1000],["pop",A(1)+2.2,.3,800]]
 ev+=[["thump",A(2)+.5,.6],["pop",A(2)+1.2,.3,900]]

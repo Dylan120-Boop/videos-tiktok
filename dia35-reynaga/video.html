@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="UTF-8">
 <!-- Video «Día 35 · Reynaga». 1080x1920. render(t) dibuja el fotograma del segundo t.
-     SEG: 13 segmentos [inicio, fin], uno por frase de la voz.
-     Escenas: 0 intro · 1 graduación · 2 Reynaga · 3 sin página · 4 WhatsApp/QR · 5 variedad · 6 panorámica
+     SEG: 16 segmentos (frases 1-3 van sobre el clip; S(i) salta esas tres) [inicio, fin], uno por frase de la voz.
+     Escenas: 0 intro · frases 1-3 tragamonedas (clip encima) · 1 graduación · 2 Reynaga · 3 sin página · 4 WhatsApp/QR · 5 variedad · 6 panorámica
      · 7-9 demo en el celular · 10 me encantó · 11 pregunta · 12 cierre. -->
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -128,7 +128,7 @@ body{font-family:Inter,system-ui,sans-serif;color:#fff;-webkit-font-smoothing:an
 
 <div id="s3" class="sc">
   <div id="nf" class="abs"><div class="q"><span id="qtxt"></span><span>🔍</span></div><div class="r" id="res">Sin página web<small>0 resultados</small></div></div>
-  <div id="nada" class="abs">…y nada.</div>
+  <div id="nada" class="abs">Ni rastro.</div>
 </div>
 
 <div id="s4" class="sc">
@@ -151,6 +151,7 @@ body{font-family:Inter,system-ui,sans-serif;color:#fff;-webkit-font-smoothing:an
 <div id="s12" class="sc"><h2>¿Tu negocio tampoco tiene página?</h2><div class="wa">7611 3430</div><p>Escribime y te muestro cómo quedaría la tuya</p></div>
 
 <div id="phone" class="abs"><div id="screen"><iframe id="fr" src="demo/index.html"></iframe><div id="notch"></div></div></div>
+<img id="clip" class="abs" alt="" style="inset:0;width:1080px;height:1920px;object-fit:cover;z-index:45;opacity:0">
 <div id="tap" class="abs"></div>
 <div id="tags"></div>
 <div id="cap" class="abs"></div>
@@ -163,6 +164,7 @@ const back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1
 const prog=(t,a,d)=>cl((t-a)/d);
 let CFG={lines:[],keys:[]},SEG=[];
 const N=13, SC=508/390, fr=$('fr');fr.style.transform=`scale(${SC})`;
+const CLIP=[];for(let i=1;i<=450;i++){const im=new Image();im.src=`clip/${String(i).padStart(4,'0')}.jpg`;CLIP.push(im)}
 const PRE=[];for(let i=1;i<=203;i++){const im=new Image();im.src=`tienda/${String(i).padStart(4,'0')}.jpg`;PRE.push(im)}
 
 // QR decorativo
@@ -178,7 +180,7 @@ $('strip').innerHTML=['polo-cafe','short-rojo','pulsera-cuero','zip-beige','polo
 
 function fd(){return fr.contentDocument}
 function fwin(){return fr.contentWindow}
-window.ready=()=>{try{const d=fd();return d&&d.querySelectorAll('.card').length>10&&PRE.every(i=>i.complete)&&d.getElementById('pano').complete}catch(e){return false}};
+window.ready=()=>{try{const d=fd();return d&&d.querySelectorAll('.card').length>10&&PRE.every(i=>i.complete)&&CLIP.every(i=>i.complete)&&d.getElementById('pano').complete}catch(e){return false}};
 let prepped=false;
 function prep(){if(prepped)return;const d=fd();if(!d||!d.body)return;prepped=true;
   const st=d.createElement('style');st.textContent='#loader{display:none!important}.wa{display:none!important}html{scroll-behavior:auto!important}.rv,.card{opacity:1!important;transform:none!important}.split .ln>span{transform:none!important}';
@@ -196,7 +198,8 @@ const pop=(t,a)=>[prog(t,a,.25),back(prog(t,a,.35))];
 
 window.render=function(t){
   prep();
-  const S=i=>SEG[i]||[0,0];
+  const S=i=>SEG[i>=1?i+3:i]||[0,0];
+  const C0=(SEG[1]||[0])[0]-.3, inClip=t>=C0-.1&&t<(SEG[4]||[0])[0]-.15;
   const END=S(N-1)[1]+1.2;
   const sc=(()=>{for(let i=N-1;i>=0;i--)if(t>=S(i)[0]-.15)return i;return 0})();
   ['s0','s2','s3','s4','s5','s6','s10','s11','s12'].forEach(id=>show(id,0));
@@ -260,10 +263,14 @@ window.render=function(t){
   $('tap').style.opacity=tapO;
   $('tags').innerHTML=tagHTML(tags.filter(x=>x[4]>0));
   // subtítulos palabra por palabra
-  const li=(()=>{for(let i=N-1;i>=0;i--)if(t>=S(i)[0]-.05)return i;return 0})();
-  const words=(CFG.lines[li]||'').split(' ');const a=S(li)[0],b=S(li)[1];const n=Math.floor(cl((t-a)/(b-a))*words.length+.999);
+  // tragamonedas
+  $('clip').style.opacity=inClip?ease(prog(t,C0-.1,.25)):0;if(inClip)$('clip').src=CLIP[cl(Math.floor((t-C0)*30),0,449)].src;
+  $('brand').style.opacity=inClip?0:1;$('cap').style.top=inClip?'1640px':'1470px';
+  const L=SEG.length,R=i=>SEG[i]||[0,0];
+  const li=(()=>{for(let i=L-1;i>=0;i--)if(t>=R(i)[0]-.05)return i;return 0})();
+  const words=(CFG.lines[li]||'').split(' ');const a=R(li)[0],b=R(li)[1];const n=Math.floor(cl((t-a)/(b-a))*words.length+.999);
   const K=CFG.keys||[];
-  $('cap').innerHTML=t>b+.6&&li<N-1?'':words.map((w,i)=>`<span class="${i<n?'on':''} ${K.some(k=>w.toLowerCase().includes(k))?'k':''}">${w}</span>`).join(' ');
+  $('cap').innerHTML=t>b+.6&&li<L-1?'':words.map((w,i)=>`<span class="${i<n?'on':''} ${K.some(k=>w.toLowerCase().includes(k))?'k':''}">${w}</span>`).join(' ');
   return END;
 };
 window.applyCfg=()=>{CFG=window.CFG;SEG=window.SEG};
