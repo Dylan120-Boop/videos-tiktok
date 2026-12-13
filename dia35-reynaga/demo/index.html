@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reynaga Shop — Viste con carácter · Santa Cruz, Bolivia</title>
+<meta name="claude:search" content="Sitio web de una tienda de ropa masculina en Santa Cruz, Bolivia, en negro y blanco. Recorrido animado por una foto panorámica del local, muro animado de prendas, probador virtual para armar un look con total en bolivianos, catálogo filtrable con precios desde Bs 250, videos de la tienda y guía de tallas interactiva. Estilo landing page de moda urbana con tipografía condensada grande.">
+<meta name="description" content="Reynaga Shop: ropa, accesorios y joyería para hombre en Santa Cruz de la Sierra. Desde Bs 250. Av. Busch entre 2do y 1er anillo.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a0a'/%3E%3Ctext x='32' y='46' font-family='Georgia' font-size='40' fill='white' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --k:#0a0a0a; --k2:#141414; --k3:#1e1e1e; --w:#f4f3ef; --g:#8a8883; --line:rgba(244,243,239,.14);
+  --display:"Anton", Impact, sans-serif;
+  --serif:"Instrument Serif", Georgia, serif;
+  --sans:"Inter", system-ui, sans-serif;
+  --ease:cubic-bezier(.2,.75,.15,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--k);color:var(--w);font-family:var(--sans);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+.tag{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--g);font-weight:500;display:inline-flex;align-items:center;gap:12px}
+.tag::before{content:"";width:28px;height:1px;background:currentColor}
+.big{font-family:var(--display);text-transform:uppercase;line-height:.88;letter-spacing:.005em;font-weight:400}
+.it{font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:0}
+
+/* ---------- LOADER ---------- */
+#loader{position:fixed;inset:0;z-index:100;background:var(--k);display:grid;place-items:center;transition:transform 1s var(--ease) .2s}
+#loader.done{transform:translateY(-100%)}
+#loader .lg{display:flex;flex-direction:column;align-items:center;gap:18px}
+#loader svg{width:84px;height:84px}
+#loader svg rect{stroke-dasharray:320;stroke-dashoffset:320;animation:draw 1.1s var(--ease) forwards}
+#loader svg text{opacity:0;animation:fade .6s ease .6s forwards}
+#loader .word{font-family:var(--display);letter-spacing:.5em;font-size:14px;overflow:hidden}
+#loader .word span{display:inline-block;transform:translateY(110%);animation:up .7s var(--ease) .8s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{to{opacity:1}}
+@keyframes up{to{transform:none}}
+
+/* ---------- HEADER ---------- */
+header{position:fixed;inset:0 0 auto;z-index:50;mix-blend-mode:difference;color:#fff}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo svg{width:38px;height:38px}
+.logo b{font-family:var(--display);font-weight:400;font-size:20px;letter-spacing:.32em}
+.logo small{display:block;font-size:9px;letter-spacing:.45em;margin-top:-2px;opacity:.7}
+nav{display:flex;gap:30px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:500}
+nav a{position:relative}
+nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-4px;height:1px;background:currentColor;transition:right .4s var(--ease)}
+nav a:hover::after{right:0}
+@media (max-width:760px){nav{display:none}}
+
+/* ---------- HERO / PANORAMA TOUR ---------- */
+.tour{height:420vh;position:relative}
+.tour .stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.tour .pano{position:absolute;top:0;left:0;height:100%;width:auto;max-width:none;will-change:transform;filter:grayscale(.15) contrast(1.05)}
+.tour .shade{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.15),rgba(0,0,0,.7) 85%),linear-gradient(180deg,rgba(0,0,0,.5),transparent 30%,transparent 60%,rgba(0,0,0,.85))}
+.hero-title{position:absolute;left:0;right:0;bottom:clamp(28px,7vh,72px);z-index:3}
+.hero-title h1{font-size:clamp(64px,15.5vw,250px);white-space:nowrap}
+.hero-title h1 .it{font-size:.5em;display:block;margin-bottom:.02em;padding-left:.04em;line-height:1}
+.hero-title .row{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-top:20px;flex-wrap:wrap}
+.hero-title p{max-width:360px;font-size:15px;color:rgba(244,243,239,.8)}
+.scroll-hint{font-size:11px;letter-spacing:.3em;text-transform:uppercase;display:flex;align-items:center;gap:12px}
+.scroll-hint i{width:1px;height:46px;background:var(--w);transform-origin:top;animation:hint 2s var(--ease) infinite}
+@keyframes hint{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.hero-title{transition:opacity .5s, transform .5s}
+.tour.moving .hero-title{opacity:0;transform:translateY(30px)}
+
+/* stops */
+.stops{position:absolute;z-index:4;top:50%;left:clamp(20px,4vw,56px);transform:translateY(-50%);pointer-events:none}
+.stop{position:absolute;top:0;left:0;width:min(420px,80vw);opacity:0;transform:translateY(-30%);transition:opacity .2s, transform .2s}
+.stop.on{opacity:1;transform:translateY(-50%);transition:opacity .5s .2s, transform .6s var(--ease) .2s}
+.stop .n{font-family:var(--display);font-size:clamp(70px,9vw,130px);line-height:.8;-webkit-text-stroke:1px var(--w);color:transparent}
+.stop h3{font-family:var(--display);font-weight:400;font-size:clamp(34px,4vw,56px);text-transform:uppercase;line-height:.95;margin:10px 0}
+.stop p{font-size:15px;color:rgba(244,243,239,.85);max-width:340px}
+.stop .price{display:inline-block;margin-top:14px;padding:6px 12px;background:var(--w);color:var(--k);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.progress{position:absolute;z-index:4;left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px);bottom:24px;display:flex;gap:8px;opacity:0;transition:opacity .4s}
+.tour.moving .progress{opacity:1}
+.progress span{flex:1;height:2px;background:rgba(255,255,255,.2);position:relative;overflow:hidden}
+.progress span i{position:absolute;inset:0;background:var(--w);transform:scaleX(0);transform-origin:left}
+.progress small{position:absolute;bottom:10px;font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+
+/* ---------- MURO DE PRENDAS ---------- */
+section{position:relative}
+.muro{height:min(110vh,1000px);overflow:hidden;background:var(--k);display:grid;place-items:center}
+.muro .cols{position:absolute;inset:-20% -10%;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;transform:rotate(-8deg) scale(1.1)}
+.muro .col{display:flex;flex-direction:column;gap:14px;animation:colup 40s linear infinite}
+.muro .col:nth-child(even){animation-name:coldown;animation-duration:48s}
+.muro .col img{aspect-ratio:4/5;height:auto;filter:grayscale(1) brightness(.55);transition:filter .5s}
+.muro .col img:hover{filter:grayscale(0) brightness(1)}
+@keyframes colup{to{transform:translateY(-50%)}}
+@keyframes coldown{from{transform:translateY(-50%)}to{transform:none}}
+.muro::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(10,10,10,.92) 0,rgba(10,10,10,.55) 45%,rgba(10,10,10,.1) 75%);pointer-events:none}
+.muro .center{position:relative;z-index:2;text-align:center;padding:0 20px;pointer-events:none}
+.muro .center a{pointer-events:auto}
+.muro .count{font-family:var(--display);font-size:clamp(120px,22vw,340px);line-height:.8;color:var(--w)}
+.muro .center h2{font-size:clamp(40px,6vw,96px);margin-top:10px}
+.muro .center p{color:rgba(244,243,239,.75);margin:18px auto 30px;max-width:380px}
+.pill{display:inline-flex;align-items:center;gap:12px;background:var(--w);color:var(--k);padding:18px 30px;border-radius:999px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;transition:transform .3s var(--ease),gap .3s}
+.pill:hover{transform:scale(1.05);gap:20px}
+
+/* ---------- ARMÁ TU LOOK ---------- */
+.look{padding:clamp(90px,12vw,160px) 0;background:var(--k2)}
+.look .head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:50px}
+.look h2{font-size:clamp(56px,9vw,150px);margin-top:16px}
+.look .head p{max-width:360px;color:var(--g)}
+.look .grid{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(24px,4vw,60px);align-items:start}
+.slots{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:12px}
+.slot{position:relative;overflow:hidden;background:var(--k3)}
+.slot.top{grid-column:1/3;aspect-ratio:16/10}
+.slot.bot,.slot.det{aspect-ratio:1}
+.slot img{transition:opacity .35s,transform .6s var(--ease)}
+.slot.swap img{opacity:0;transform:scale(1.08)}
+.slot .lb{position:absolute;top:12px;left:12px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;background:var(--k);padding:6px 10px}
+.slot .nav{position:absolute;inset:auto 12px 12px auto;display:flex;gap:6px}
+.slot .nav button{width:46px;height:46px;border-radius:50%;background:var(--w);color:var(--k);font-size:18px;display:grid;place-items:center;transition:transform .25s}
+.slot .nav button:hover{transform:scale(1.1)}
+.slot .nav button:focus-visible{outline:2px solid var(--w);outline-offset:3px}
+.ticket{background:var(--w);color:var(--k);padding:clamp(24px,3vw,40px);position:sticky;top:100px}
+.ticket .tt{font-family:var(--display);font-size:28px;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--k);padding-bottom:14px}
+.ticket .tt button{font-family:var(--sans);font-size:11px;letter-spacing:.18em;font-weight:600;border:1.5px solid var(--k);padding:10px 14px;border-radius:999px;transition:all .3s}
+.ticket .tt button:hover{background:var(--k);color:var(--w)}
+.ticket ul{list-style:none;margin:10px 0}
+.ticket li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px dashed rgba(0,0,0,.25);font-size:15px}
+.ticket li span{color:#777;font-size:11px;letter-spacing:.16em;text-transform:uppercase;display:block}
+.ticket li b{font-family:var(--display);font-weight:400;font-size:22px;white-space:nowrap}
+.ticket .tot{display:flex;justify-content:space-between;align-items:end;margin:22px 0 26px}
+.ticket .tot>span{font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:600}
+.ticket .tot b{font-family:var(--display);font-weight:400;font-size:clamp(54px,6vw,84px);line-height:.85}
+.ticket .tot b small{font-size:.4em;margin-right:6px}
+.ticket .go{display:block;text-align:center;background:var(--k);color:var(--w);padding:20px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;transition:letter-spacing .3s}
+.ticket .go:hover{letter-spacing:.3em}
+.ticket .hint{font-size:12px;color:#777;margin-top:14px}
+@media (max-width:860px){.look .grid{grid-template-columns:1fr}.ticket{position:static}}
+
+/* ---------- STEPS (didáctico) ---------- */
+.steps{background:var(--w);color:var(--k);padding:clamp(90px,12vw,160px) 0}
+.steps .tag{color:#666}
+.steps h2{font-size:clamp(48px,8vw,128px);margin:20px 0 60px}
+.steps .grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--k)}
+.step{padding:32px 28px 40px 0;border-right:1px solid rgba(0,0,0,.15);position:relative;overflow:hidden}
+.step+.step{padding-left:28px}
+.step:last-child{border-right:0}
+.step .num{font-family:var(--display);font-size:clamp(90px,10vw,150px);line-height:.8;color:transparent;-webkit-text-stroke:1.5px var(--k);transition:color .5s}
+.step:hover .num{color:var(--k)}
+.step h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:30px;margin:22px 0 10px}
+.step p{font-size:15px;color:#3a3a3a;max-width:320px}
+.step .ico{position:absolute;top:32px;right:24px;width:44px;height:44px;border:1.5px solid var(--k);border-radius:50%;display:grid;place-items:center;transition:transform .5s var(--ease),background .3s,color .3s}
+.step:hover .ico{transform:rotate(-45deg);background:var(--k);color:var(--w)}
+@media (max-width:820px){.steps .grid{grid-template-columns:1fr}.step,.step+.step{padding:32px 0;border-right:0;border-bottom:1px solid rgba(0,0,0,.15)}}
+
+/* ---------- PRICE BANNER (panorama dentro del texto) ---------- */
+.pricebanner{padding:clamp(80px,10vw,140px) 0;overflow:hidden;text-align:center}
+.pricebanner .small{font-size:12px;letter-spacing:.35em;text-transform:uppercase;color:var(--g)}
+.pricebanner .huge{font-family:var(--display);text-transform:uppercase;font-size:clamp(110px,25vw,400px);line-height:.85;
+  background:url(assets/panoramica.jpg) 0 50%/auto 140% repeat-x;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:panbg 30s linear infinite;margin:10px 0}
+@keyframes panbg{to{background-position:-2576px 50%}}
+.pricebanner .sub{font-family:var(--serif);font-style:italic;font-size:clamp(24px,3vw,40px)}
+
+/* ---------- CATALOG ---------- */
+.catalog{padding:clamp(60px,8vw,120px) 0 clamp(90px,12vw,160px)}
+.cat-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:40px}
+.cat-head h2{font-size:clamp(56px,9vw,150px);margin-top:16px}
+.cat-head p{max-width:340px;color:var(--g);font-size:14px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:36px;position:sticky;top:76px;z-index:20;padding:12px 0;background:linear-gradient(var(--k) 70%,transparent)}
+.chip{padding:10px 18px;border:1px solid var(--line);border-radius:999px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;transition:all .3s}
+.chip:hover{border-color:var(--w)}
+.chip.on{background:var(--w);color:var(--k);border-color:var(--w)}
+.chip sup{font-size:9px;margin-left:4px;opacity:.6}
+.grid-p{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 18px}
+@media (max-width:1000px){.grid-p{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:700px){.grid-p{grid-template-columns:repeat(2,1fr);gap:22px 12px}}
+.card{opacity:0;transform:translateY(30px);transition:opacity .6s, transform .6s var(--ease)}
+.card.in{opacity:1;transform:none}
+.card.hide{display:none}
+.card .img{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--k3)}
+.card img{transition:transform 1.2s var(--ease),filter .6s;filter:grayscale(.2)}
+.card:hover img{transform:scale(1.07);filter:none}
+.card .badge{position:absolute;top:10px;left:10px;background:var(--w);color:var(--k);font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:5px 9px}
+.card .ask{position:absolute;left:10px;right:10px;bottom:10px;background:var(--k);color:var(--w);text-align:center;padding:12px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;transform:translateY(130%);transition:transform .45s var(--ease)}
+.card:hover .ask,.card:focus-within .ask{transform:none}
+.card .info{display:flex;justify-content:space-between;gap:10px;margin-top:12px;align-items:baseline}
+.card h3{font-size:14px;font-weight:500}
+.card .cat{font-size:11px;color:var(--g);letter-spacing:.1em;text-transform:uppercase}
+.card .pr{font-family:var(--display);font-size:22px;white-space:nowrap}
+.card .pr small{font-family:var(--sans);font-size:11px;color:var(--g);margin-right:3px}
+@media (hover:none){.card .ask{transform:none;position:static;margin-top:8px;background:var(--k3)}}
+.note{margin-top:40px;font-size:12px;color:var(--g)}
+
+/* ---------- FILM ---------- */
+.film{padding:clamp(90px,12vw,160px) 0;background:var(--k2);overflow:hidden}
+.film .top{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:56px}
+.film h2{font-size:clamp(56px,8vw,130px)}
+.film .top p{color:var(--g);max-width:380px;justify-self:end}
+.film .vids{display:grid;grid-template-columns:1.1fr .9fr 1fr;gap:16px;align-items:start}
+.film .v{position:relative;overflow:hidden;aspect-ratio:9/16;background:#000}
+.film .v:nth-child(2){margin-top:90px}
+.film .v:nth-child(3){aspect-ratio:4/5;margin-top:30px}
+.film .v figcaption{position:absolute;left:14px;bottom:14px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;background:rgba(0,0,0,.6);padding:6px 10px;backdrop-filter:blur(6px)}
+.film .v .rec{position:absolute;top:14px;left:14px;font-size:10px;letter-spacing:.2em;display:flex;align-items:center;gap:6px;font-weight:600}
+.film .v .rec::before{content:"";width:7px;height:7px;border-radius:50%;background:#e33;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:0}}
+.strip{display:flex;gap:16px;margin-top:70px;width:max-content;animation:mq 50s linear infinite}
+.strip img{width:clamp(180px,20vw,280px);height:auto;aspect-ratio:3/4;filter:grayscale(1) contrast(1.1);transition:filter .5s}
+.strip img:hover{filter:none}
+@media (max-width:820px){.film .top{grid-template-columns:1fr}.film .top p{justify-self:start}.film .vids{grid-template-columns:1fr 1fr}.film .v:nth-child(3){display:none}.film .v:nth-child(2){margin-top:60px}}
+
+/* ---------- SIZE GUIDE (didáctico) ---------- */
+.guide{padding:clamp(90px,12vw,160px) 0}
+.guide .grid{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(40px,6vw,100px);align-items:center}
+.guide h2{font-size:clamp(48px,7vw,110px);margin:18px 0 24px}
+.guide p{color:var(--g);max-width:420px}
+.sizes{display:flex;gap:8px;margin:34px 0 24px}
+.sizes button{width:62px;height:62px;border:1px solid var(--line);font-family:var(--display);font-size:22px;transition:all .3s}
+.sizes button.on,.sizes button:hover{background:var(--w);color:var(--k)}
+.meas{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.meas div{padding:20px 0}
+.meas b{font-family:var(--display);font-weight:400;font-size:48px;display:block;line-height:1}
+.meas span{font-size:12px;color:var(--g);letter-spacing:.1em;text-transform:uppercase}
+.shirt{position:relative;aspect-ratio:1;max-width:520px;width:100%;margin-left:auto}
+.shirt svg{width:100%;height:100%}
+.shirt .lbl{font-family:var(--sans);font-size:13px;fill:var(--w);letter-spacing:.1em}
+.shirt line{stroke:var(--w);stroke-width:1.5;stroke-dasharray:5 5;animation:dash 1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-10}}
+@media (max-width:820px){.guide .grid{grid-template-columns:1fr}}
+
+/* ---------- VISIT ---------- */
+.visit{background:var(--w);color:var(--k);padding:clamp(90px,12vw,160px) 0}
+.visit .tag{color:#666}
+.visit .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,100px)}
+.visit h2{font-size:clamp(60px,10vw,170px);margin:18px 0 30px}
+.visit dl div{display:grid;grid-template-columns:130px 1fr;padding:18px 0;border-bottom:1px solid rgba(0,0,0,.15)}
+.visit dt{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#777;padding-top:4px;font-weight:500}
+.visit dd{font-size:17px;font-weight:400}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:18px 28px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;border:1.5px solid var(--k);transition:all .3s}
+.btn.fill{background:var(--k);color:var(--w)}
+.btn:hover{background:var(--k);color:var(--w);gap:20px}
+.btn.fill:hover{background:transparent;color:var(--k)}
+.map{min-height:460px;background:#ddd;overflow:hidden;position:relative}
+.map{display:block}.map img{position:absolute;inset:0;filter:grayscale(1) contrast(1.1) brightness(.55);transition:transform 1.2s var(--ease)}.map:hover img{transform:scale(1.05)}.map .pin{position:absolute;left:24px;right:24px;bottom:24px;color:var(--w);font-size:14px}.map .pin b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(44px,6vw,80px);line-height:.9;text-transform:uppercase}.map .pin em{display:inline-block;margin-top:14px;font-style:normal;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;border-bottom:1px solid}
+@media (max-width:820px){.visit .grid{grid-template-columns:1fr}.map{min-height:320px}}
+
+/* ---------- FOOTER ---------- */
+footer{padding:80px 0 30px;overflow:hidden}
+footer .giant{font-family:var(--display);text-transform:uppercase;font-size:23.5vw;line-height:.8;text-align:center;letter-spacing:-.01em;white-space:nowrap;
+  background:linear-gradient(180deg,var(--w) 40%,#333);-webkit-background-clip:text;background-clip:text;color:transparent}
+footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--g);margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+
+/* ---------- WHATSAPP FLOAT ---------- */
+.wa{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:10px;background:var(--w);color:var(--k);padding:14px 18px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:transform .3s var(--ease)}
+.wa:hover{transform:translateY(-3px)}
+.wa svg{width:20px;height:20px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s, transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.split .ln{display:block;overflow:hidden;padding-top:.12em;margin-top:-.12em}
+.split .ln>span{display:block;transform:translateY(105%);transition:transform 1s var(--ease)}
+.split.in .ln>span{transform:none}
+.split.in .ln:nth-child(2)>span{transition-delay:.1s}
+.split.in .ln:nth-child(3)>span{transition-delay:.2s}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rv,.card,.split .ln>span{opacity:1!important;transform:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader" aria-hidden="true">
+  <div class="lg">
+    <svg viewBox="0 0 84 84"><rect x="2" y="2" width="80" height="80" fill="none" stroke="#f4f3ef" stroke-width="2"/><text x="42" y="60" text-anchor="middle" font-family="Instrument Serif, Georgia" font-style="italic" font-size="54" fill="#f4f3ef">R</text></svg>
+    <div class="word"><span>REYNAGA</span></div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="wrap">
+    <a href="#" class="logo" aria-label="Reynaga Shop, inicio">
+      <svg viewBox="0 0 84 84"><rect x="2" y="2" width="80" height="80" fill="none" stroke="currentColor" stroke-width="4"/><text x="42" y="60" text-anchor="middle" font-family="Instrument Serif, Georgia" font-style="italic" font-size="54" fill="currentColor">R</text></svg>
+      <div><b>REYNAGA</b><small>SHOP · SCZ</small></div>
+    </a>
+    <nav>
+      <a href="#recorrido">Recorrido</a>
+      <a href="#look">Armá tu look</a>
+      <a href="#como">Cómo comprar</a>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#tallas">Tallas</a>
+      <a href="#visitanos">Visítanos</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO + RECORRIDO PANORÁMICO -->
+<section class="tour" id="recorrido">
+  <div class="stick">
+    <img class="pano" id="pano" src="assets/panoramica.jpg" alt="Vista panorámica del interior de Reynaga Shop">
+    <div class="shade"></div>
+
+    <div class="stops" aria-live="polite">
+      <div class="stop" data-at="0.08"><div class="n">01</div><h3>Entrá y<br>mirá todo</h3><p>Cada pared es una sección. Te mostramos la tienda de punta a punta, seguí bajando.</p></div>
+      <div class="stop" data-at="0.3"><div class="n">02</div><h3>Poleras<br>& polos</h3><p>Más de cien colores colgados por tono. Piqué, algodón peinado y tejidos de punto.</p><span class="price">Desde Bs 250</span></div>
+      <div class="stop" data-at="0.55"><div class="n">03</div><h3>Jeans<br>& shorts</h3><p>Arriba, en percha: denim claro, oscuro y rasgado. Shorts de gabardina en todos los colores.</p><span class="price">Desde Bs 250</span></div>
+      <div class="stop" data-at="0.78"><div class="n">04</div><h3>Bolsos, lentes<br>& cinturones</h3><p>La pared de accesorios: bandoleras, lentes de sol y cinturones con hebilla metálica.</p><span class="price">Desde Bs 250</span></div>
+    </div>
+
+    <div class="hero-title">
+      <div class="wrap">
+        <h1 class="big"><span class="it">Viste con</span>Carácter</h1>
+        <div class="row">
+          <p>Moda masculina, accesorios y joyería en Santa Cruz de la Sierra. Bajá para recorrer la tienda.</p>
+          <div class="scroll-hint"><i></i>Recorrer la tienda</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="progress" id="prog">
+      <span><i></i><small>Entrada</small></span><span><i></i><small>Polos</small></span><span><i></i><small>Denim</small></span><span><i></i><small>Accesorios</small></span>
+    </div>
+  </div>
+</section>
+
+<!-- MURO -->
+<section class="muro" aria-label="Colección">
+  <div class="cols" id="cols" aria-hidden="true"></div>
+  <div class="center">
+    <div class="count" id="count">0</div>
+    <h2 class="big">Prendas<span class="it"> para elegir.</span></h2>
+    <p>Polos, shorts, joyería y accesorios. Combinalos y armá tu propio look acá mismo.</p>
+    <a class="pill" href="#look">Armá tu look ↓</a>
+  </div>
+</section>
+
+<!-- ARMÁ TU LOOK -->
+<section class="look" id="look">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="tag rv">Probador virtual</div>
+        <h2 class="big split" data-split>Armá<br><span class="it">tu look.</span></h2>
+      </div>
+      <p class="rv">Usá las flechas para cambiar cada prenda. El total se calcula solo y lo pedís por WhatsApp con un toque.</p>
+    </div>
+    <div class="grid">
+      <div class="slots" id="slots"></div>
+      <aside class="ticket rv">
+        <div class="tt">Tu look <button id="shuffle" type="button">Sorpréndeme ⟳</button></div>
+        <ul id="lines"></ul>
+        <div class="tot"><span>Total</span><b><small>Bs</small><span id="total">0</span></b></div>
+        <a class="go" id="go" href="#" target="_blank" rel="noopener">Pedir este look →</a>
+        <p class="hint">Precios por prenda. Confirmamos talla y stock por WhatsApp.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section class="steps" id="como">
+  <div class="wrap">
+    <div class="tag rv">Cómo comprar</div>
+    <h2 class="big split" data-split>Tres pasos.<br><span class="it">Así de simple.</span></h2>
+    <div class="grid">
+      <div class="step rv">
+        <div class="ico">↓</div>
+        <div class="num">01</div>
+        <h3>Elegí</h3>
+        <p>Mirá el catálogo de abajo o los videos de nuestro TikTok. Cada prenda tiene su precio a la vista.</p>
+      </div>
+      <div class="step rv">
+        <div class="ico">↗</div>
+        <div class="num">02</div>
+        <h3>Escribinos</h3>
+        <p>Tocá “Consultar” en la prenda y se abre WhatsApp con el mensaje listo. Te confirmamos talla y color.</p>
+      </div>
+      <div class="step rv">
+        <div class="ico">→</div>
+        <div class="num">03</div>
+        <h3>Probátelo</h3>
+        <p>Pasá por la tienda en la Av. Busch, probátelo con calma y salí con el look puesto.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICE BANNER -->
+<section class="pricebanner">
+  <div class="small rv">Toda la tienda</div>
+  <div class="huge" aria-label="Desde 250 bolivianos">Bs 250</div>
+  <div class="sub rv">desde. Y para arriba, según la prenda.</div>
+</section>
+
+<!-- CATALOG -->
+<section class="catalog" id="catalogo">
+  <div class="wrap">
+    <div class="cat-head">
+      <div>
+        <div class="tag rv">Catálogo</div>
+        <h2 class="big split" data-split>Prenda por<br><span class="it">prenda.</span></h2>
+      </div>
+      <p class="rv">Fotos sacadas directamente de la tienda y de nuestros videos. Tocá cualquier prenda para consultar por WhatsApp.</p>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="grid-p" id="grid"></div>
+    <p class="note">Precios en bolivianos. Stock y tallas sujetos a disponibilidad: consultá antes de venir.</p>
+  </div>
+</section>
+
+<!-- FILM -->
+<section class="film">
+  <div class="wrap">
+    <div class="top">
+      <h2 class="big split" data-split>Mirala<br><span class="it">en movimiento.</span></h2>
+      <p class="rv">Grabado dentro de la tienda. Así se ve un día cualquiera en Reynaga: luz blanca, paredes llenas y todo a la vista.</p>
+    </div>
+    <div class="vids">
+      <figure class="v rv"><video src="assets/tienda.mp4" poster="assets/tienda-poster.jpg" autoplay muted loop playsinline></video><span class="rec">EN TIENDA</span><figcaption>Pared de accesorios</figcaption></figure>
+      <figure class="v rv"><video src="assets/lentes.mp4" poster="assets/lentes-poster.jpg" autoplay muted loop playsinline></video><span class="rec">EN TIENDA</span><figcaption>Lentes & cinturones</figcaption></figure>
+      <figure class="v rv"><img src="assets/vitrina.jpg" alt="Vitrina de joyería" loading="lazy"><figcaption>Mostrador de joyería</figcaption></figure>
+    </div>
+  </div>
+  <div class="strip" aria-hidden="true" data-dup>
+    <img src="assets/stills/s02.jpg" alt=""><img src="assets/stills/s05.jpg" alt=""><img src="assets/stills/s07.jpg" alt=""><img src="assets/stills/s09.jpg" alt=""><img src="assets/stills/s10.jpg" alt=""><img src="assets/p/pulsera-cubana.jpg" alt=""><img src="assets/p/lentes.jpg" alt="">
+  </div>
+</section>
+
+<!-- SIZE GUIDE -->
+<section class="guide" id="tallas">
+  <div class="wrap grid">
+    <div>
+      <div class="tag rv">Guía de tallas</div>
+      <h2 class="big split" data-split>¿Cuál es<br><span class="it">tu talla?</span></h2>
+      <p class="rv">Elegí una talla y mirá las medidas de una polera o polo estándar. Medí una prenda tuya que te quede bien, de axila a axila, y compará.</p>
+      <div class="sizes" id="sizes"></div>
+      <div class="meas">
+        <div><b id="m-pecho">52</b><span>Pecho (cm)</span></div>
+        <div><b id="m-largo">71</b><span>Largo (cm)</span></div>
+        <div><b id="m-hombro">45</b><span>Hombro (cm)</span></div>
+      </div>
+    </div>
+    <div class="shirt rv">
+      <svg viewBox="0 0 400 400" aria-hidden="true">
+        <path d="M140 60 L100 72 L40 130 L78 172 L110 146 L110 350 L290 350 L290 146 L322 172 L360 130 L300 72 L260 60 Q200 100 140 60 Z" fill="none" stroke="#f4f3ef" stroke-width="2"/>
+        <line x1="110" y1="190" x2="290" y2="190"/>
+        <line x1="320" y1="66" x2="320" y2="350" />
+        <line x1="140" y1="45" x2="260" y2="45"/>
+        <text class="lbl" x="200" y="215" text-anchor="middle" id="t-pecho">PECHO 52</text>
+        <text class="lbl" x="335" y="260" id="t-largo" transform="rotate(90 335 260)">LARGO 71</text>
+        <text class="lbl" x="200" y="35" text-anchor="middle" id="t-hombro">HOMBRO 45</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="visit" id="visitanos">
+  <div class="wrap grid">
+    <div>
+      <div class="tag rv">Visítanos</div>
+      <h2 class="big split" data-split>Te<br><span class="it">esperamos.</span></h2>
+      <dl class="rv">
+        <div><dt>Dirección</dt><dd>Av. Busch, entre 2do y 1er anillo<br>Santa Cruz de la Sierra, Bolivia</dd></div>
+        <div><dt>WhatsApp</dt><dd><a href="https://wa.me/59173379886" target="_blank" rel="noopener">+591 733 79886</a></dd></div>
+        <div><dt>TikTok</dt><dd><a href="https://www.tiktok.com/@reynaga.bolivia" target="_blank" rel="noopener">@reynaga.bolivia</a></dd></div>
+      </dl>
+      <div class="btns rv">
+        <a class="btn fill" href="https://wa.me/59173379886?text=Hola%20Reynaga%2C%20quiero%20consultar%20por%20una%20prenda" target="_blank" rel="noopener">Escribir por WhatsApp →</a>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Av.+Busch+Santa+Cruz+de+la+Sierra+Bolivia" target="_blank" rel="noopener">Cómo llegar</a>
+      </div>
+    </div>
+    <a class="map rv" href="https://www.google.com/maps/search/?api=1&query=Av.+Busch+Santa+Cruz+de+la+Sierra+Bolivia" target="_blank" rel="noopener" aria-label="Abrir ubicación en Google Maps">
+      <img src="assets/stills/s02.jpg" alt="Interior de la tienda" loading="lazy">
+      <span class="pin"><b>Av. Busch</b>entre 2do y 1er anillo · Santa Cruz<em>Abrir en Google Maps →</em></span>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="giant" aria-hidden="true">Reynaga</div>
+  <div class="wrap row">
+    <span>© 2026 Reynaga Shop · Santa Cruz de la Sierra, Bolivia</span>
+    <span>Viste con carácter, destaca entre la multitud.</span>
+    <a href="#">Volver arriba ↑</a>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/59173379886" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+  WhatsApp
+</a>
+
+<script>
+/* ======== DATOS DEL CATÁLOGO — editá precios y nombres aquí ======== */
+const PRODUCTS = [
+  {n:"Polo tejido texturado",   c:"Polos",      p:350, img:"polo-tejido",   b:"Nuevo"},
+  {n:"Polo cuello zip beige",   c:"Polos",      p:380, img:"zip-beige"},
+  {n:"Polo cuello zip oliva",   c:"Polos",      p:380, img:"zip-oliva"},
+  {n:"Polo cuello zip blanco",  c:"Polos",      p:380, img:"zip-blanco"},
+  {n:"Polo piqué oliva",        c:"Polos",      p:290, img:"polo-oliva"},
+  {n:"Polo piqué rosa",         c:"Polos",      p:290, img:"polo-rosa"},
+  {n:"Polo piqué amarillo",     c:"Polos",      p:290, img:"polo-amarillo"},
+  {n:"Polo piqué negro",        c:"Polos",      p:290, img:"polo-negro"},
+  {n:"Polo stretch café",       c:"Polos",      p:320, img:"polo-cafe",     b:"Top"},
+  {n:"Polo stretch blanco",     c:"Polos",      p:320, img:"polo-blanco"},
+  {n:"Polera oversize celeste", c:"Poleras",    p:250, img:"polera-celeste"},
+  {n:"Short de lino rojo",      c:"Shorts",     p:250, img:"short-rojo"},
+  {n:"Short gabardina negro",   c:"Shorts",     p:260, img:"short-negro"},
+  {n:"Short gabardina rosa",    c:"Shorts",     p:260, img:"short-rosa"},
+  {n:"Short denim blanco",      c:"Shorts",     p:280, img:"short-blanco"},
+  {n:"Short denim rasgado",     c:"Shorts",     p:280, img:"short-jean"},
+  {n:"Pulsera cubana dorada",   c:"Joyería",    p:250, img:"pulsera-cubana"},
+  {n:"Pulsera cubana plateada", c:"Joyería",    p:250, img:"pulsera-plata"},
+  {n:"Pulsera cuero trenzado",  c:"Joyería",    p:250, img:"pulsera-cuero"},
+  {n:"Pulsera acero & oro",     c:"Joyería",    p:270, img:"pulsera-dorada"},
+  {n:"Cadenas finas doradas",   c:"Joyería",    p:300, img:"cadenas-doradas"},
+  {n:"Bandolera verde",         c:"Accesorios", p:450, img:"bolso-verde",   b:"Top"},
+  {n:"Lentes de sol",           c:"Accesorios", p:250, img:"lentes"},
+];
+const WA = "59173379886";
+
+/* loader */
+addEventListener('load',()=>setTimeout(()=>document.getElementById('loader').classList.add('done'),1500));
+setTimeout(()=>document.getElementById('loader').classList.add('done'),4000);
+
+/* duplicate marquee tracks for seamless loop */
+document.querySelectorAll('[data-dup]').forEach(t=>t.innerHTML+=t.innerHTML);
+
+/* split headings into lines */
+document.querySelectorAll('[data-split]').forEach(h=>{
+  h.innerHTML=h.innerHTML.split(/<br\s*\/?>/i).map(l=>`<span class="ln"><span>${l}</span></span>`).join('');
+});
+
+/* catalog */
+const grid=document.getElementById('grid'), filters=document.getElementById('filters');
+const cats=["Todo",...new Set(PRODUCTS.map(p=>p.c))];
+filters.innerHTML=cats.map((c,i)=>`<button class="chip${i?'':' on'}" data-c="${c}">${c}<sup>${c==='Todo'?PRODUCTS.length:PRODUCTS.filter(p=>p.c===c).length}</sup></button>`).join('');
+grid.innerHTML=PRODUCTS.map(p=>{
+  const msg=encodeURIComponent(`Hola Reynaga, me interesa: ${p.n} (Bs ${p.p}). ¿Qué tallas y colores tienen?`);
+  return `<article class="card" data-c="${p.c}">
+    <a class="img" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">
+      <img src="assets/p/${p.img}.jpg" alt="${p.n}" loading="lazy">
+      ${p.b?`<span class="badge">${p.b}</span>`:''}
+      <span class="ask">Consultar →</span>
+    </a>
+    <div class="info"><div><h3>${p.n}</h3><div class="cat">${p.c}</div></div><div class="pr"><small>Bs</small>${p.p}</div></div>
+  </article>`}).join('');
+filters.addEventListener('click',e=>{
+  const b=e.target.closest('.chip'); if(!b) return;
+  filters.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));
+  grid.querySelectorAll('.card').forEach(card=>{
+    const show=b.dataset.c==='Todo'||card.dataset.c===b.dataset.c;
+    card.classList.toggle('hide',!show);
+    if(show){card.classList.remove('in');requestAnimationFrame(()=>requestAnimationFrame(()=>card.classList.add('in')));}
+  });
+});
+
+/* muro de prendas */
+const cols=document.getElementById('cols');
+cols.innerHTML=[0,1,2,3,4].map(c=>{
+  const imgs=PRODUCTS.filter((_,i)=>i%5===c).map(p=>`<img src="assets/p/${p.img}.jpg" alt="" loading="lazy">`).join('');
+  return `<div class="col">${imgs}${imgs}${imgs}${imgs}</div>`;
+}).join('');
+const countEl=document.getElementById('count');
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(!e.isIntersecting)return;o.disconnect();
+  const t0=performance.now();(function t(n){const q=Math.min(1,(n-t0)/1400);countEl.textContent=Math.round(PRODUCTS.length*(1-(1-q)**3));if(q<1)requestAnimationFrame(t)})(t0);
+}),{threshold:.4}).observe(countEl);
+
+/* armá tu look */
+const SLOTS=[
+  {k:"top",lb:"Arriba",items:PRODUCTS.filter(p=>p.c==="Polos"||p.c==="Poleras")},
+  {k:"bot",lb:"Abajo",items:PRODUCTS.filter(p=>p.c==="Shorts")},
+  {k:"det",lb:"El detalle",items:PRODUCTS.filter(p=>p.c==="Joyería"||p.c==="Accesorios")},
+];
+const pick=[0,0,0], slotsEl=document.getElementById('slots');
+slotsEl.innerHTML=SLOTS.map((s,i)=>`<div class="slot ${s.k}" data-i="${i}">
+  <img alt=""><span class="lb">${s.lb}</span>
+  <div class="nav"><button type="button" data-d="-1" aria-label="${s.lb}: anterior">‹</button><button type="button" data-d="1" aria-label="${s.lb}: siguiente">›</button></div></div>`).join('');
+const totalEl=document.getElementById('total');let shown=0;
+function renderLook(changed){
+  SLOTS.forEach((s,i)=>{
+    const el=slotsEl.children[i], img=el.querySelector('img'), p=s.items[pick[i]];
+    if(changed===undefined||changed===i){
+      el.classList.add('swap');
+      setTimeout(()=>{img.src=`assets/p/${p.img}.jpg`;img.alt=p.n;el.classList.remove('swap')},changed===undefined?0:220);
+    }
+  });
+  const sel=SLOTS.map((s,i)=>s.items[pick[i]]);
+  document.getElementById('lines').innerHTML=sel.map((p,i)=>`<li><div><span>${SLOTS[i].lb}</span>${p.n}</div><b>Bs ${p.p}</b></li>`).join('');
+  const total=sel.reduce((a,p)=>a+p.p,0), from=shown, t0=performance.now();
+  (function t(n){const q=Math.min(1,(n-t0)/500);totalEl.textContent=Math.round(from+(total-from)*q);if(q<1)requestAnimationFrame(t)})(t0);
+  shown=total;
+  const msg=`Hola Reynaga, quiero este look:\n${sel.map(p=>`• ${p.n} (Bs ${p.p})`).join('\n')}\nTotal: Bs ${total}. ¿Tienen en mi talla?`;
+  document.getElementById('go').href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+}
+slotsEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  const i=+b.closest('.slot').dataset.i, n=SLOTS[i].items.length;pick[i]=(pick[i]+ +b.dataset.d+n)%n;renderLook(i)});
+document.getElementById('shuffle').addEventListener('click',()=>{SLOTS.forEach((s,i)=>pick[i]=Math.floor(Math.random()*s.items.length));renderLook()});
+renderLook();
+
+/* size guide */
+const SZ={S:[50,69,43],M:[53,71,45],L:[56,73,47],XL:[59,75,49],XXL:[62,77,51]};
+const sizes=document.getElementById('sizes');
+sizes.innerHTML=Object.keys(SZ).map(k=>`<button data-k="${k}" class="${k==='M'?'on':''}">${k}</button>`).join('');
+function setSize(k){const [a,b,c]=SZ[k];
+  [['pecho',a],['largo',b],['hombro',c]].forEach(([id,v])=>{
+    const el=document.getElementById('m-'+id), from=+el.textContent, t0=performance.now();
+    (function tick(t){const q=Math.min(1,(t-t0)/400);el.textContent=Math.round(from+(v-from)*q);if(q<1)requestAnimationFrame(tick)})(t0);
+    document.getElementById('t-'+id).textContent=id.toUpperCase()+' '+v;
+  });
+  sizes.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+}
+sizes.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setSize(b.dataset.k)});
+setSize('M');
+
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv,[data-split],.card').forEach(el=>io.observe(el));
+
+/* panorama scroll tour */
+const tour=document.querySelector('.tour'), pano=document.getElementById('pano');
+const stops=[...document.querySelectorAll('.stop')], bars=[...document.querySelectorAll('#prog i')];
+function frame(){
+  const r=tour.getBoundingClientRect(), total=tour.offsetHeight-innerHeight;
+  const p=Math.min(1,Math.max(0,-r.top/total));
+  const maxX=Math.max(0,pano.offsetWidth-innerWidth);
+  pano.style.transform=`translate3d(${-p*maxX}px,0,0) scale(${1.08-p*.08})`;
+  pano.style.transformOrigin=`${p*100}% 50%`;
+  tour.classList.toggle('moving',p>0.03);
+  let cur=-1; stops.forEach((s,i)=>{if(p>=+s.dataset.at)cur=i});
+  stops.forEach((s,i)=>s.classList.toggle('on',i===cur&&p<.98));
+  const seg=[0,.3,.55,.78,1];
+  bars.forEach((b,i)=>b.style.transform=`scaleX(${Math.min(1,Math.max(0,(p-seg[i])/(seg[i+1]-seg[i])))})`);
+}
+let ticking=false;
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{frame();ticking=false})}},{passive:true});
+addEventListener('resize',frame); pano.complete?frame():pano.addEventListener('load',frame);
+</script>
+</body>
+</html>
