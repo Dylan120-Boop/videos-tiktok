@@ -1,6 +1,6 @@
 # Día 37: le rediseñé la página a VIBES
 
-Guion para ElevenLabs. El video actual usa una voz temporal generada con la voz clonada; se reemplaza por el audio final.
+Guion para ElevenLabs (versión final con la voz de Dylan).
 
 Día treinta y siete hasta que Papingo Maminga me responda.
 
