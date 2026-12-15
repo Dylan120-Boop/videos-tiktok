@@ -1,0 +1,59 @@
+<template>
+  <style>
+@font-face{font-family:'League Spartan';font-weight:500;src:url('assets/fonts/league-spartan-500.woff2') format('woff2')}
+@font-face{font-family:'League Spartan';font-weight:700;src:url('assets/fonts/league-spartan-700.woff2') format('woff2')}
+@font-face{font-family:'League Spartan';font-weight:900;src:url('assets/fonts/league-spartan-900.woff2') format('woff2')}
+@font-face{font-family:'Bebas Neue';font-weight:400;src:url('assets/fonts/bebas-neue-400.woff2') format('woff2')}
+@font-face{font-family:'Gochi Hand';font-weight:400;src:url('assets/fonts/gochi-hand-400.woff2') format('woff2')}
+#root{position:absolute;inset:0;overflow:hidden;font-family:'League Spartan',sans-serif;color:#121212}
+#root *{box-sizing:border-box}
+.bg{position:absolute;inset:0}
+.bg-cream{background:#F4EBDD}
+.bg-cream::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008' numOctaves='5' seed='11'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='3'%3E%3CfeDistantLight azimuth='60' elevation='42'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");background-size:520px;opacity:.22;mix-blend-mode:multiply}
+.bg-red{background:#D3121C}
+.bg-red::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008' numOctaves='5' seed='11'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='3'%3E%3CfeDistantLight azimuth='60' elevation='42'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");background-size:520px;opacity:.2;mix-blend-mode:multiply}
+.bg-night{background:#141312}
+.bg-night::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008' numOctaves='5' seed='11'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='3'%3E%3CfeDistantLight azimuth='60' elevation='42'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");background-size:520px;opacity:.17;mix-blend-mode:screen}
+.bg-night::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 38%,transparent 25%,rgba(0,0,0,.65) 100%)}
+.ls{font-family:'League Spartan',sans-serif;font-weight:900;letter-spacing:-.045em;text-transform:uppercase;line-height:.9}
+.bebas{font-family:'Bebas Neue',sans-serif;font-weight:400;text-transform:uppercase;line-height:.88}
+.gochi{font-family:'Gochi Hand',cursive;font-weight:400}
+.worn{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -9 6.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -9 6.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");-webkit-mask-size:240px;mask-size:240px}
+.checker{position:absolute;left:0;right:0;height:96px;background:conic-gradient(#D3121C 25%,#F4EBDD 0 50%,#D3121C 0 75%,#F4EBDD 0) 0 0/96px 96px;-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -9 6.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -9 6.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");-webkit-mask-size:300px;mask-size:300px}
+.neon{color:#FFF3DA;text-shadow:0 0 8px rgba(255,240,210,.9),0 0 30px rgba(255,214,160,.5),0 0 80px rgba(255,190,120,.3)}
+.neon-red{color:#FF3B3B;text-shadow:0 0 6px #ff2a2a,0 0 24px rgba(255,30,30,.7)}
+.post{position:absolute;border-radius:22px;overflow:hidden;box-shadow:0 40px 60px -30px rgba(0,0,0,.6)}
+.post img{width:100%;height:100%;object-fit:cover;display:block}
+.chip{position:absolute;font-family:'Bebas Neue',sans-serif;font-size:58px;line-height:1;padding:14px 26px 8px;border-radius:999px;background:#D3121C;color:#FAF1E2;white-space:nowrap;box-shadow:0 18px 30px -16px rgba(0,0,0,.6)}
+.chip.ink{background:#121212;color:#F4EBDD}
+.tablet{position:absolute;background:#121212;border-radius:44px;padding:20px;box-shadow:0 50px 80px -40px rgba(0,0,0,.8)}
+.tablet .scr{position:relative;width:100%;height:100%;border-radius:26px;overflow:hidden;background:#141312}
+.tablet video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+.hand-arrow path{fill:none;stroke:currentColor;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+</style>
+  <div id="root" data-composition-id="amor" data-width="1080" data-height="1920">
+    <div class="bg bg-red"></div>
+    <div id="amor-p1" class="post" style="left:-30px;top:230px;width:330px;height:412px"><img src="assets/posts/p16.jpg"></div>
+    <div id="amor-p2" class="post" style="left:780px;top:210px;width:330px;height:412px"><img src="assets/posts/p08.jpg"></div>
+    <div id="amor-p3" class="post" style="left:-40px;top:780px;width:330px;height:412px"><img src="assets/posts/p17.jpg"></div>
+    <div id="amor-p4" class="post" style="left:790px;top:760px;width:330px;height:412px"><img src="assets/posts/p15.jpg"></div>
+    <svg viewBox="0 0 600 560" width="760" height="709" style="position:absolute;left:160px;top:330px;overflow:visible"><path id="amor-heart" d="M300 520 C 120 400 20 300 40 170 C 60 60 200 20 300 140 C 400 20 540 60 560 170 C 580 300 480 400 300 520 Z" fill="none" stroke="#FAF1E2" stroke-width="14" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+    <div id="amor-1955" class="ls" style="position:absolute;left:0;right:0;top:520px;text-align:center;font-size:210px;color:#FAF1E2">1955</div>
+    <div id="amor-route" class="bebas" style="position:absolute;left:0;right:0;top:730px;text-align:center;font-size:76px;color:#121212">EE.UU. ✈ Santa Cruz</div>
+    <div id="amor-dif" class="bebas worn" style="position:absolute;left:150px;top:860px;font-size:136px;color:#121212;background:#F4EBDD;padding:16px 34px 0;border-radius:12px">Tan diferente</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#amor-p1",{scale:0,rotation:-30},{scale:1,rotation:-10,duration:.45,ease:"back.out(1.7)"},.05);
+    tl.fromTo("#amor-p2",{scale:0,rotation:30},{scale:1,rotation:9,duration:.45,ease:"back.out(1.7)"},.15);
+    tl.fromTo("#amor-p3",{scale:0,rotation:-30},{scale:1,rotation:7,duration:.45,ease:"back.out(1.7)"},.25);
+    tl.fromTo("#amor-p4",{scale:0,rotation:30},{scale:1,rotation:-8,duration:.45,ease:"back.out(1.7)"},.35);
+    tl.fromTo("#amor-heart",{strokeDashoffset:1},{strokeDashoffset:0,duration:1.1,ease:"power2.inOut"},.2);
+    tl.fromTo("#amor-1955",{scale:.5,opacity:0},{scale:1,opacity:1,duration:.5,ease:"expo.out"},.35);
+    tl.fromTo("#amor-route",{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:.7,ease:"power2.inOut"},2.218);
+    tl.fromTo("#amor-dif",{scale:2.2,rotation:-16,opacity:0},{scale:1,rotation:-5,opacity:1,duration:.26,ease:"power4.in"},4.746);
+
+    window.__timelines["amor"] = tl;
+  </script>
+</template>

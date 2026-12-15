@@ -1,0 +1,1015 @@
+{
+ "fin": 67.09,
+ "escenas": [
+  [
+   "hook",
+   0,
+   6.401
+  ],
+  [
+   "nombre",
+   6.401,
+   3.576
+  ],
+  [
+   "viaje",
+   9.977,
+   6.571
+  ],
+  [
+   "lema",
+   16.548,
+   2.55
+  ],
+  [
+   "identidad",
+   19.098,
+   8.964
+  ],
+  [
+   "demo",
+   28.062,
+   4.457
+  ],
+  [
+   "disenos",
+   32.519,
+   5.705
+  ],
+  [
+   "features",
+   38.224,
+   8.119
+  ],
+  [
+   "whatsapp",
+   46.343,
+   3.318
+  ],
+  [
+   "amor",
+   49.661,
+   6.285
+  ],
+  [
+   "ustedes",
+   55.946,
+   5.882
+  ],
+  [
+   "cta",
+   61.828,
+   5.262
+  ]
+ ],
+ "palabras": [
+  {
+   "line": 0,
+   "text": "Encontramos",
+   "start": 0.3,
+   "end": 1.019
+  },
+  {
+   "line": 0,
+   "text": "una",
+   "start": 1.019,
+   "end": 1.259
+  },
+  {
+   "line": 0,
+   "text": "hamburguesería",
+   "start": 1.259,
+   "end": 2.157
+  },
+  {
+   "line": 0,
+   "text": "en",
+   "start": 2.157,
+   "end": 2.337
+  },
+  {
+   "line": 0,
+   "text": "Santa",
+   "start": 2.337,
+   "end": 2.696
+  },
+  {
+   "line": 0,
+   "text": "Cruz",
+   "start": 2.696,
+   "end": 2.996
+  },
+  {
+   "line": 0,
+   "text": "con",
+   "start": 2.996,
+   "end": 3.235
+  },
+  {
+   "line": 0,
+   "text": "uno",
+   "start": 3.235,
+   "end": 3.475
+  },
+  {
+   "line": 0,
+   "text": "de",
+   "start": 3.475,
+   "end": 3.655
+  },
+  {
+   "line": 0,
+   "text": "los",
+   "start": 3.655,
+   "end": 3.894
+  },
+  {
+   "line": 0,
+   "text": "Instagram",
+   "start": 3.894,
+   "end": 4.494
+  },
+  {
+   "line": 0,
+   "text": "más",
+   "start": 4.494,
+   "end": 4.733
+  },
+  {
+   "line": 0,
+   "text": "lindos",
+   "start": 4.733,
+   "end": 5.153
+  },
+  {
+   "line": 0,
+   "text": "que",
+   "start": 5.153,
+   "end": 5.392
+  },
+  {
+   "line": 0,
+   "text": "vimos.",
+   "start": 5.392,
+   "end": 5.812
+  },
+  {
+   "line": 1,
+   "text": "Se",
+   "start": 6.521,
+   "end": 6.691
+  },
+  {
+   "line": 1,
+   "text": "llama",
+   "start": 6.691,
+   "end": 7.03
+  },
+  {
+   "line": 1,
+   "text": "1955",
+   "start": 7.03,
+   "end": 8.954
+  },
+  {
+   "line": 1,
+   "text": "Burger.",
+   "start": 8.954,
+   "end": 9.407
+  },
+  {
+   "line": 2,
+   "text": "Sus",
+   "start": 10.097,
+   "end": 10.336
+  },
+  {
+   "line": 2,
+   "text": "dueños",
+   "start": 10.336,
+   "end": 10.755
+  },
+  {
+   "line": 2,
+   "text": "fueron",
+   "start": 10.755,
+   "end": 11.173
+  },
+  {
+   "line": 2,
+   "text": "hasta",
+   "start": 11.173,
+   "end": 11.532
+  },
+  {
+   "line": 2,
+   "text": "Estados",
+   "start": 11.532,
+   "end": 12.011
+  },
+  {
+   "line": 2,
+   "text": "Unidos",
+   "start": 12.011,
+   "end": 12.43
+  },
+  {
+   "line": 2,
+   "text": "a",
+   "start": 12.43,
+   "end": 12.549
+  },
+  {
+   "line": 2,
+   "text": "buscar",
+   "start": 12.549,
+   "end": 12.968
+  },
+  {
+   "line": 2,
+   "text": "el",
+   "start": 12.968,
+   "end": 13.147
+  },
+  {
+   "line": 2,
+   "text": "sabor",
+   "start": 13.147,
+   "end": 13.506
+  },
+  {
+   "line": 2,
+   "text": "original…",
+   "start": 13.506,
+   "end": 14.105
+  },
+  {
+   "line": 2,
+   "text": "y",
+   "start": 14.463,
+   "end": 14.583
+  },
+  {
+   "line": 2,
+   "text": "lo",
+   "start": 14.583,
+   "end": 14.762
+  },
+  {
+   "line": 2,
+   "text": "trajeron",
+   "start": 14.762,
+   "end": 15.301
+  },
+  {
+   "line": 2,
+   "text": "hasta",
+   "start": 15.301,
+   "end": 15.66
+  },
+  {
+   "line": 2,
+   "text": "acá.",
+   "start": 15.66,
+   "end": 15.959
+  },
+  {
+   "line": 3,
+   "text": "Su",
+   "start": 16.668,
+   "end": 16.818
+  },
+  {
+   "line": 3,
+   "text": "lema",
+   "start": 16.818,
+   "end": 17.068
+  },
+  {
+   "line": 3,
+   "text": "es:",
+   "start": 17.068,
+   "end": 17.268
+  },
+  {
+   "line": 3,
+   "text": "Volvimos",
+   "start": 17.568,
+   "end": 18.018
+  },
+  {
+   "line": 3,
+   "text": "al",
+   "start": 18.018,
+   "end": 18.168
+  },
+  {
+   "line": 3,
+   "text": "origen.",
+   "start": 18.168,
+   "end": 18.568
+  },
+  {
+   "line": 4,
+   "text": "Y",
+   "start": 19.218,
+   "end": 19.337
+  },
+  {
+   "line": 4,
+   "text": "se",
+   "start": 19.337,
+   "end": 19.517
+  },
+  {
+   "line": 4,
+   "text": "nota",
+   "start": 19.517,
+   "end": 19.816
+  },
+  {
+   "line": 4,
+   "text": "en",
+   "start": 19.816,
+   "end": 19.995
+  },
+  {
+   "line": 4,
+   "text": "todo:",
+   "start": 19.995,
+   "end": 20.354
+  },
+  {
+   "line": 4,
+   "text": "el",
+   "start": 20.713,
+   "end": 20.893
+  },
+  {
+   "line": 4,
+   "text": "rojo,",
+   "start": 20.893,
+   "end": 21.252
+  },
+  {
+   "line": 4,
+   "text": "los",
+   "start": 21.252,
+   "end": 21.491
+  },
+  {
+   "line": 4,
+   "text": "cuadritos",
+   "start": 21.491,
+   "end": 22.089
+  },
+  {
+   "line": 4,
+   "text": "de",
+   "start": 22.089,
+   "end": 22.269
+  },
+  {
+   "line": 4,
+   "text": "diner,",
+   "start": 22.269,
+   "end": 22.687
+  },
+  {
+   "line": 4,
+   "text": "las",
+   "start": 22.687,
+   "end": 22.927
+  },
+  {
+   "line": 4,
+   "text": "flechitas",
+   "start": 22.927,
+   "end": 23.525
+  },
+  {
+   "line": 4,
+   "text": "a",
+   "start": 23.525,
+   "end": 23.645
+  },
+  {
+   "line": 4,
+   "text": "mano…",
+   "start": 23.645,
+   "end": 24.004
+  },
+  {
+   "line": 4,
+   "text": "y",
+   "start": 24.363,
+   "end": 24.482
+  },
+  {
+   "line": 4,
+   "text": "un",
+   "start": 24.482,
+   "end": 24.662
+  },
+  {
+   "line": 4,
+   "text": "humor",
+   "start": 24.662,
+   "end": 25.021
+  },
+  {
+   "line": 4,
+   "text": "que",
+   "start": 25.021,
+   "end": 25.26
+  },
+  {
+   "line": 4,
+   "text": "te",
+   "start": 25.26,
+   "end": 25.439
+  },
+  {
+   "line": 4,
+   "text": "da",
+   "start": 25.439,
+   "end": 25.619
+  },
+  {
+   "line": 4,
+   "text": "risa",
+   "start": 25.619,
+   "end": 25.918
+  },
+  {
+   "line": 4,
+   "text": "y",
+   "start": 25.918,
+   "end": 26.038
+  },
+  {
+   "line": 4,
+   "text": "hambre",
+   "start": 26.038,
+   "end": 26.456
+  },
+  {
+   "line": 4,
+   "text": "al",
+   "start": 26.456,
+   "end": 26.636
+  },
+  {
+   "line": 4,
+   "text": "mismo",
+   "start": 26.636,
+   "end": 26.995
+  },
+  {
+   "line": 4,
+   "text": "tiempo.",
+   "start": 26.995,
+   "end": 27.473
+  },
+  {
+   "line": 5,
+   "text": "Un",
+   "start": 28.182,
+   "end": 28.353
+  },
+  {
+   "line": 5,
+   "text": "marketing",
+   "start": 28.353,
+   "end": 28.924
+  },
+  {
+   "line": 5,
+   "text": "precioso.",
+   "start": 28.924,
+   "end": 29.494
+  },
+  {
+   "line": 5,
+   "text": "Así",
+   "start": 29.836,
+   "end": 30.064
+  },
+  {
+   "line": 5,
+   "text": "que",
+   "start": 30.064,
+   "end": 30.293
+  },
+  {
+   "line": 5,
+   "text": "les",
+   "start": 30.293,
+   "end": 30.521
+  },
+  {
+   "line": 5,
+   "text": "hicimos",
+   "start": 30.521,
+   "end": 30.977
+  },
+  {
+   "line": 5,
+   "text": "una",
+   "start": 30.977,
+   "end": 31.205
+  },
+  {
+   "line": 5,
+   "text": "página",
+   "start": 31.205,
+   "end": 31.604
+  },
+  {
+   "line": 5,
+   "text": "demo.",
+   "start": 31.604,
+   "end": 31.947
+  },
+  {
+   "line": 6,
+   "text": "Usamos",
+   "start": 32.639,
+   "end": 33.055
+  },
+  {
+   "line": 6,
+   "text": "sus",
+   "start": 33.055,
+   "end": 33.293
+  },
+  {
+   "line": 6,
+   "text": "colores,",
+   "start": 33.293,
+   "end": 33.829
+  },
+  {
+   "line": 6,
+   "text": "sus",
+   "start": 33.829,
+   "end": 34.067
+  },
+  {
+   "line": 6,
+   "text": "frases",
+   "start": 34.067,
+   "end": 34.483
+  },
+  {
+   "line": 6,
+   "text": "y",
+   "start": 34.483,
+   "end": 34.602
+  },
+  {
+   "line": 6,
+   "text": "sus",
+   "start": 34.602,
+   "end": 34.84
+  },
+  {
+   "line": 6,
+   "text": "diseños,",
+   "start": 34.84,
+   "end": 35.376
+  },
+  {
+   "line": 6,
+   "text": "para",
+   "start": 35.376,
+   "end": 35.673
+  },
+  {
+   "line": 6,
+   "text": "que",
+   "start": 35.673,
+   "end": 35.911
+  },
+  {
+   "line": 6,
+   "text": "se",
+   "start": 35.911,
+   "end": 36.09
+  },
+  {
+   "line": 6,
+   "text": "sienta",
+   "start": 36.09,
+   "end": 36.506
+  },
+  {
+   "line": 6,
+   "text": "como",
+   "start": 36.506,
+   "end": 36.804
+  },
+  {
+   "line": 6,
+   "text": "su",
+   "start": 36.804,
+   "end": 36.982
+  },
+  {
+   "line": 6,
+   "text": "Instagram.",
+   "start": 36.982,
+   "end": 37.637
+  },
+  {
+   "line": 7,
+   "text": "Tiene",
+   "start": 38.344,
+   "end": 38.708
+  },
+  {
+   "line": 7,
+   "text": "la",
+   "start": 38.708,
+   "end": 38.89
+  },
+  {
+   "line": 7,
+   "text": "carta,",
+   "start": 38.89,
+   "end": 39.315
+  },
+  {
+   "line": 7,
+   "text": "una",
+   "start": 39.315,
+   "end": 39.558
+  },
+  {
+   "line": 7,
+   "text": "burger",
+   "start": 39.558,
+   "end": 39.982
+  },
+  {
+   "line": 7,
+   "text": "que",
+   "start": 39.982,
+   "end": 40.225
+  },
+  {
+   "line": 7,
+   "text": "se",
+   "start": 40.225,
+   "end": 40.407
+  },
+  {
+   "line": 7,
+   "text": "abre",
+   "start": 40.407,
+   "end": 40.711
+  },
+  {
+   "line": 7,
+   "text": "capa",
+   "start": 40.711,
+   "end": 41.014
+  },
+  {
+   "line": 7,
+   "text": "por",
+   "start": 41.014,
+   "end": 41.257
+  },
+  {
+   "line": 7,
+   "text": "capa,",
+   "start": 41.257,
+   "end": 41.621
+  },
+  {
+   "line": 7,
+   "text": "sus",
+   "start": 41.621,
+   "end": 41.864
+  },
+  {
+   "line": 7,
+   "text": "reseñas…",
+   "start": 41.864,
+   "end": 42.41
+  },
+  {
+   "line": 7,
+   "text": "y",
+   "start": 42.775,
+   "end": 42.896
+  },
+  {
+   "line": 7,
+   "text": "una",
+   "start": 42.896,
+   "end": 43.139
+  },
+  {
+   "line": 7,
+   "text": "ruleta",
+   "start": 43.139,
+   "end": 43.564
+  },
+  {
+   "line": 7,
+   "text": "para",
+   "start": 43.564,
+   "end": 43.867
+  },
+  {
+   "line": 7,
+   "text": "los",
+   "start": 43.867,
+   "end": 44.11
+  },
+  {
+   "line": 7,
+   "text": "que",
+   "start": 44.11,
+   "end": 44.353
+  },
+  {
+   "line": 7,
+   "text": "nunca",
+   "start": 44.353,
+   "end": 44.717
+  },
+  {
+   "line": 7,
+   "text": "saben",
+   "start": 44.717,
+   "end": 45.081
+  },
+  {
+   "line": 7,
+   "text": "qué",
+   "start": 45.081,
+   "end": 45.324
+  },
+  {
+   "line": 7,
+   "text": "pedir.",
+   "start": 45.324,
+   "end": 45.749
+  },
+  {
+   "line": 8,
+   "text": "Armás",
+   "start": 46.463,
+   "end": 46.799
+  },
+  {
+   "line": 8,
+   "text": "tu",
+   "start": 46.799,
+   "end": 46.967
+  },
+  {
+   "line": 8,
+   "text": "pedido",
+   "start": 46.967,
+   "end": 47.359
+  },
+  {
+   "line": 8,
+   "text": "y",
+   "start": 47.359,
+   "end": 47.471
+  },
+  {
+   "line": 8,
+   "text": "llega",
+   "start": 47.471,
+   "end": 47.807
+  },
+  {
+   "line": 8,
+   "text": "directo",
+   "start": 47.807,
+   "end": 48.255
+  },
+  {
+   "line": 8,
+   "text": "a",
+   "start": 48.255,
+   "end": 48.367
+  },
+  {
+   "line": 8,
+   "text": "su",
+   "start": 48.367,
+   "end": 48.535
+  },
+  {
+   "line": 8,
+   "text": "WhatsApp.",
+   "start": 48.535,
+   "end": 49.095
+  },
+  {
+   "line": 9,
+   "text": "Amamos",
+   "start": 49.781,
+   "end": 50.2
+  },
+  {
+   "line": 9,
+   "text": "que",
+   "start": 50.2,
+   "end": 50.44
+  },
+  {
+   "line": 9,
+   "text": "una",
+   "start": 50.44,
+   "end": 50.68
+  },
+  {
+   "line": 9,
+   "text": "marca",
+   "start": 50.68,
+   "end": 51.04
+  },
+  {
+   "line": 9,
+   "text": "que",
+   "start": 51.04,
+   "end": 51.28
+  },
+  {
+   "line": 9,
+   "text": "fue",
+   "start": 51.28,
+   "end": 51.519
+  },
+  {
+   "line": 9,
+   "text": "hasta",
+   "start": 51.519,
+   "end": 51.879
+  },
+  {
+   "line": 9,
+   "text": "Estados",
+   "start": 51.879,
+   "end": 52.359
+  },
+  {
+   "line": 9,
+   "text": "Unidos",
+   "start": 52.359,
+   "end": 52.778
+  },
+  {
+   "line": 9,
+   "text": "a",
+   "start": 52.778,
+   "end": 52.898
+  },
+  {
+   "line": 9,
+   "text": "buscar",
+   "start": 52.898,
+   "end": 53.318
+  },
+  {
+   "line": 9,
+   "text": "el",
+   "start": 53.318,
+   "end": 53.498
+  },
+  {
+   "line": 9,
+   "text": "origen,",
+   "start": 53.498,
+   "end": 53.977
+  },
+  {
+   "line": 9,
+   "text": "sea",
+   "start": 53.977,
+   "end": 54.217
+  },
+  {
+   "line": 9,
+   "text": "tan",
+   "start": 54.217,
+   "end": 54.457
+  },
+  {
+   "line": 9,
+   "text": "diferente",
+   "start": 54.457,
+   "end": 55.057
+  },
+  {
+   "line": 9,
+   "text": "acá.",
+   "start": 55.057,
+   "end": 55.356
+  },
+  {
+   "line": 10,
+   "text": "1955:",
+   "start": 56.066,
+   "end": 58.062
+  },
+  {
+   "line": 10,
+   "text": "esta",
+   "start": 58.405,
+   "end": 58.69
+  },
+  {
+   "line": 10,
+   "text": "página",
+   "start": 58.69,
+   "end": 59.089
+  },
+  {
+   "line": 10,
+   "text": "es",
+   "start": 59.089,
+   "end": 59.26
+  },
+  {
+   "line": 10,
+   "text": "para",
+   "start": 59.26,
+   "end": 59.545
+  },
+  {
+   "line": 10,
+   "text": "ustedes.",
+   "start": 59.545,
+   "end": 60.058
+  },
+  {
+   "line": 10,
+   "text": "Ojalá",
+   "start": 60.401,
+   "end": 60.743
+  },
+  {
+   "line": 10,
+   "text": "la",
+   "start": 60.743,
+   "end": 60.914
+  },
+  {
+   "line": 10,
+   "text": "vean.",
+   "start": 60.914,
+   "end": 61.256
+  },
+  {
+   "line": 11,
+   "text": "¿Querés",
+   "start": 61.948,
+   "end": 62.347
+  },
+  {
+   "line": 11,
+   "text": "una",
+   "start": 62.347,
+   "end": 62.546
+  },
+  {
+   "line": 11,
+   "text": "así",
+   "start": 62.546,
+   "end": 62.745
+  },
+  {
+   "line": 11,
+   "text": "para",
+   "start": 62.745,
+   "end": 62.994
+  },
+  {
+   "line": 11,
+   "text": "tu",
+   "start": 62.994,
+   "end": 63.144
+  },
+  {
+   "line": 11,
+   "text": "negocio?",
+   "start": 63.144,
+   "end": 63.592
+  },
+  {
+   "line": 11,
+   "text": "Escribinos.",
+   "start": 63.891,
+   "end": 64.488
+  }
+ ]
+}

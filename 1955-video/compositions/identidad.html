@@ -1,0 +1,77 @@
+<template>
+  <style>
+@font-face{font-family:'League Spartan';font-weight:500;src:url('assets/fonts/league-spartan-500.woff2') format('woff2')}
+@font-face{font-family:'League Spartan';font-weight:700;src:url('assets/fonts/league-spartan-700.woff2') format('woff2')}
+@font-face{font-family:'League Spartan';font-weight:900;src:url('assets/fonts/league-spartan-900.woff2') format('woff2')}
+@font-face{font-family:'Bebas Neue';font-weight:400;src:url('assets/fonts/bebas-neue-400.woff2') format('woff2')}
+@font-face{font-family:'Gochi Hand';font-weight:400;src:url('assets/fonts/gochi-hand-400.woff2') format('woff2')}
+#root{position:absolute;inset:0;overflow:hidden;font-family:'League Spartan',sans-serif;color:#121212}
+#root *{box-sizing:border-box}
+.bg{position:absolute;inset:0}
+.bg-cream{background:#F4EBDD}
+.bg-cream::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008' numOctaves='5' seed='11'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='3'%3E%3CfeDistantLight azimuth='60' elevation='42'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");background-size:520px;opacity:.22;mix-blend-mode:multiply}
+.bg-red{background:#D3121C}
+.bg-red::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008' numOctaves='5' seed='11'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='3'%3E%3CfeDistantLight azimuth='60' elevation='42'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");background-size:520px;opacity:.2;mix-blend-mode:multiply}
+.bg-night{background:#141312}
+.bg-night::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008' numOctaves='5' seed='11'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='3'%3E%3CfeDistantLight azimuth='60' elevation='42'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");background-size:520px;opacity:.17;mix-blend-mode:screen}
+.bg-night::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 38%,transparent 25%,rgba(0,0,0,.65) 100%)}
+.ls{font-family:'League Spartan',sans-serif;font-weight:900;letter-spacing:-.045em;text-transform:uppercase;line-height:.9}
+.bebas{font-family:'Bebas Neue',sans-serif;font-weight:400;text-transform:uppercase;line-height:.88}
+.gochi{font-family:'Gochi Hand',cursive;font-weight:400}
+.worn{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -9 6.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -9 6.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");-webkit-mask-size:240px;mask-size:240px}
+.checker{position:absolute;left:0;right:0;height:96px;background:conic-gradient(#D3121C 25%,#F4EBDD 0 50%,#D3121C 0 75%,#F4EBDD 0) 0 0/96px 96px;-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -9 6.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -9 6.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");-webkit-mask-size:300px;mask-size:300px}
+.neon{color:#FFF3DA;text-shadow:0 0 8px rgba(255,240,210,.9),0 0 30px rgba(255,214,160,.5),0 0 80px rgba(255,190,120,.3)}
+.neon-red{color:#FF3B3B;text-shadow:0 0 6px #ff2a2a,0 0 24px rgba(255,30,30,.7)}
+.post{position:absolute;border-radius:22px;overflow:hidden;box-shadow:0 40px 60px -30px rgba(0,0,0,.6)}
+.post img{width:100%;height:100%;object-fit:cover;display:block}
+.chip{position:absolute;font-family:'Bebas Neue',sans-serif;font-size:58px;line-height:1;padding:14px 26px 8px;border-radius:999px;background:#D3121C;color:#FAF1E2;white-space:nowrap;box-shadow:0 18px 30px -16px rgba(0,0,0,.6)}
+.chip.ink{background:#121212;color:#F4EBDD}
+.tablet{position:absolute;background:#121212;border-radius:44px;padding:20px;box-shadow:0 50px 80px -40px rgba(0,0,0,.8)}
+.tablet .scr{position:relative;width:100%;height:100%;border-radius:26px;overflow:hidden;background:#141312}
+.tablet video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+.hand-arrow path{fill:none;stroke:currentColor;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+</style>
+  <div id="root" data-composition-id="identidad" data-width="1080" data-height="1920">
+    <div class="bg bg-cream"></div>
+    <div id="ide-flood" style="position:absolute;inset:0;background:#D3121C;clip-path:circle(0% at 50% 40%)"></div>
+    <svg id="ide-burst" viewBox="0 0 56 30" width="170" height="92" style="position:absolute;left:455px;top:250px;color:#D3121C"><path d="M10 10 L18 24 M28 2 L28 22 M46 10 L38 24" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>
+    <div id="ide-t1" class="ls" style="position:absolute;left:40px;right:40px;top:370px;text-align:center;font-size:150px">Se nota<br>en todo</div>
+    <div id="ide-chk" class="checker" style="top:880px;height:192px;background-size:96px 96px"></div>
+    <div id="ide-lab-rojo" class="chip ink" style="left:120px;top:770px;transform:rotate(-4deg)">EL ROJO</div>
+    <div id="ide-lab-chk" class="chip" style="left:520px;top:745px;transform:rotate(3deg)">CUADRITOS DE DINER</div>
+    <div id="ide-ok" class="post" style="left:240px;top:240px;width:600px;height:750px"><img src="assets/posts/p18.jpg"></div>
+    <svg id="ide-a1" class="hand-arrow" viewBox="0 0 180 290" width="180" height="290" style="position:absolute;color:#121212;overflow:visible;left:40px;top:430px"><path d="M20 20 C 60 120 40 220 150 260 M120 230 L150 262 L105 275" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+    <svg id="ide-a2" class="hand-arrow" viewBox="0 0 180 290" width="180" height="290" style="position:absolute;color:#121212;overflow:visible;left:860px;top:520px"><path d="M160 20 C 120 120 150 220 30 260 M60 230 L30 262 L75 275" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+    <div id="ide-lab-fl" class="gochi" style="position:absolute;left:30px;top:300px;font-size:74px;color:#D3121C;transform:rotate(-8deg)">¡a mano!</div>
+    <div id="ide-m1" class="post" style="left:40px;top:230px;width:470px;height:588px"><img src="assets/posts/p16.jpg"></div>
+    <div id="ide-m2" class="post" style="left:560px;top:300px;width:470px;height:588px"><img src="assets/posts/p08.jpg"></div>
+    <div id="ide-m3" class="post" style="left:300px;top:560px;width:470px;height:588px"><img src="assets/posts/p15.jpg"></div>
+    <div id="ide-risa" class="chip" style="left:130px;top:240px;transform:rotate(-6deg);font-size:72px">😂 RISA</div>
+    <div id="ide-ham" class="chip ink" style="left:590px;top:240px;transform:rotate(5deg);font-size:72px">🍔 HAMBRE</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#ide-burst",{scale:0},{scale:1,duration:.4,ease:"back.out(2)"},.05);
+    tl.fromTo("#ide-t1",{opacity:0,filter:"blur(10px)"},{opacity:1,filter:"blur(0px)",duration:.18,ease:"power4.out"},.1);
+    tl.fromTo("#ide-flood",{clipPath:"circle(0% at 50% 40%)"},{clipPath:"circle(120% at 50% 40%)",duration:.45,ease:"power2.inOut"},1.6949999999999998);
+    tl.to("#ide-t1",{color:"#FAF1E2",duration:.3},1.7449999999999999);
+    tl.to("#ide-burst",{color:"#FAF1E2",duration:.3},1.7449999999999999);
+    tl.fromTo("#ide-lab-rojo",{scale:0,rotation:-20},{scale:1,rotation:-4,duration:.4,ease:"back.out(2)"},1.895);
+    tl.fromTo("#ide-chk",{yPercent:120,opacity:0},{yPercent:0,opacity:1,duration:.45,ease:"expo.out"},2.2929999999999997);
+    tl.fromTo("#ide-lab-chk",{scale:0,rotation:20},{scale:1,rotation:3,duration:.4,ease:"back.out(2)"},2.493);
+    tl.to("#ide-t1,#ide-burst,#ide-lab-rojo,#ide-lab-chk",{opacity:0,filter:"blur(8px)",duration:.2},3.5290000000000004);
+    tl.fromTo("#ide-ok",{y:1300,rotation:10},{y:0,rotation:-2,duration:.55,ease:"back.out(1.1)"},3.5290000000000004);
+    tl.fromTo("#ide-a1 path",{strokeDashoffset:1},{strokeDashoffset:0,duration:.45,ease:"power2.out"},4.079000000000001);
+    tl.fromTo("#ide-a2 path",{strokeDashoffset:1},{strokeDashoffset:0,duration:.45,ease:"power2.out"},4.279);
+    tl.fromTo("#ide-lab-fl",{scale:0},{scale:1,duration:.35,ease:"back.out(2)"},4.229);
+    tl.to("#ide-ok,#ide-a1,#ide-a2,#ide-lab-fl",{y:-1400,duration:.35,ease:"power3.in"},5.214);
+    tl.fromTo("#ide-m1",{scale:0,rotation:-30},{scale:1,rotation:-8,duration:.45,ease:"back.out(1.7)"},5.514);
+    tl.fromTo("#ide-m2",{scale:0,rotation:30},{scale:1,rotation:7,duration:.45,ease:"back.out(1.7)"},5.764);
+    tl.fromTo("#ide-m3",{scale:0,rotation:-20},{scale:1,rotation:-3,duration:.45,ease:"back.out(1.7)"},6.014);
+    tl.fromTo("#ide-risa",{scale:0},{scale:1,duration:.35,ease:"back.out(2.2)"},6.521);
+    tl.fromTo("#ide-ham",{scale:0},{scale:1,duration:.35,ease:"back.out(2.2)"},6.94);
+
+    window.__timelines["identidad"] = tl;
+  </script>
+</template>

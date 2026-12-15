@@ -1,0 +1,92 @@
+<template>
+  <style>
+@font-face{font-family:'League Spartan';font-weight:500;src:url('assets/fonts/league-spartan-500.woff2') format('woff2')}
+@font-face{font-family:'League Spartan';font-weight:700;src:url('assets/fonts/league-spartan-700.woff2') format('woff2')}
+@font-face{font-family:'League Spartan';font-weight:900;src:url('assets/fonts/league-spartan-900.woff2') format('woff2')}
+@font-face{font-family:'Bebas Neue';font-weight:400;src:url('assets/fonts/bebas-neue-400.woff2') format('woff2')}
+@font-face{font-family:'Gochi Hand';font-weight:400;src:url('assets/fonts/gochi-hand-400.woff2') format('woff2')}
+#root{position:absolute;inset:0;overflow:hidden;font-family:'League Spartan',sans-serif;color:#121212}
+#root *{box-sizing:border-box}
+.bg{position:absolute;inset:0}
+.bg-cream{background:#F4EBDD}
+.bg-cream::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008' numOctaves='5' seed='11'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='3'%3E%3CfeDistantLight azimuth='60' elevation='42'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");background-size:520px;opacity:.22;mix-blend-mode:multiply}
+.bg-red{background:#D3121C}
+.bg-red::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008' numOctaves='5' seed='11'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='3'%3E%3CfeDistantLight azimuth='60' elevation='42'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");background-size:520px;opacity:.2;mix-blend-mode:multiply}
+.bg-night{background:#141312}
+.bg-night::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008' numOctaves='5' seed='11'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='3'%3E%3CfeDistantLight azimuth='60' elevation='42'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");background-size:520px;opacity:.17;mix-blend-mode:screen}
+.bg-night::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 38%,transparent 25%,rgba(0,0,0,.65) 100%)}
+.ls{font-family:'League Spartan',sans-serif;font-weight:900;letter-spacing:-.045em;text-transform:uppercase;line-height:.9}
+.bebas{font-family:'Bebas Neue',sans-serif;font-weight:400;text-transform:uppercase;line-height:.88}
+.gochi{font-family:'Gochi Hand',cursive;font-weight:400}
+.worn{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -9 6.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -9 6.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");-webkit-mask-size:240px;mask-size:240px}
+.checker{position:absolute;left:0;right:0;height:96px;background:conic-gradient(#D3121C 25%,#F4EBDD 0 50%,#D3121C 0 75%,#F4EBDD 0) 0 0/96px 96px;-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -9 6.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -9 6.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");-webkit-mask-size:300px;mask-size:300px}
+.neon{color:#FFF3DA;text-shadow:0 0 8px rgba(255,240,210,.9),0 0 30px rgba(255,214,160,.5),0 0 80px rgba(255,190,120,.3)}
+.neon-red{color:#FF3B3B;text-shadow:0 0 6px #ff2a2a,0 0 24px rgba(255,30,30,.7)}
+.post{position:absolute;border-radius:22px;overflow:hidden;box-shadow:0 40px 60px -30px rgba(0,0,0,.6)}
+.post img{width:100%;height:100%;object-fit:cover;display:block}
+.chip{position:absolute;font-family:'Bebas Neue',sans-serif;font-size:58px;line-height:1;padding:14px 26px 8px;border-radius:999px;background:#D3121C;color:#FAF1E2;white-space:nowrap;box-shadow:0 18px 30px -16px rgba(0,0,0,.6)}
+.chip.ink{background:#121212;color:#F4EBDD}
+.tablet{position:absolute;background:#121212;border-radius:44px;padding:20px;box-shadow:0 50px 80px -40px rgba(0,0,0,.8)}
+.tablet .scr{position:relative;width:100%;height:100%;border-radius:26px;overflow:hidden;background:#141312}
+.tablet video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+.hand-arrow path{fill:none;stroke:currentColor;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+</style>
+  <div id="root" data-composition-id="viaje" data-width="1080" data-height="1920">
+    <div class="bg bg-cream"></div>
+    <div id="viaje-title" class="ls" style="position:absolute;left:90px;right:90px;top:240px;text-align:center;font-size:96px;color:#D3121C">Hasta Estados Unidos</div>
+    <svg viewBox="0 0 1080 1920" width="1080" height="1920" style="position:absolute;left:0;top:0">
+      <path id="viaje-route" d="M190 520 C 330 380 520 470 560 620 S 760 900 880 1000" fill="none" stroke="#121212" stroke-width="8" stroke-linecap="round" stroke-dasharray="22 24"/>
+      <path id="viaje-mask" d="M190 520 C 330 380 520 470 560 620 S 760 900 880 1000" fill="none" stroke="#F4EBDD" stroke-width="20" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"/>
+    </svg>
+    <div class="bebas" style="position:absolute;left:130px;top:560px;font-size:64px">EE.UU.</div>
+    <svg viewBox="0 0 40 52" width="74" height="96" style="position:absolute;left:152px;top:430px"><path d="M20 50 C14 38 4 30 4 18 a16 16 0 0 1 32 0 C36 30 26 38 20 50Z" fill="#121212"/><circle cx="20" cy="18" r="6" fill="#F4EBDD"/></svg>
+    <div id="viaje-sc" class="bebas" style="position:absolute;left:700px;top:1050px;font-size:64px;color:#D3121C">Santa Cruz</div>
+    <svg id="viaje-pin" viewBox="0 0 40 52" width="90" height="117" style="position:absolute;left:835px;top:900px"><path d="M20 50 C14 38 4 30 4 18 a16 16 0 0 1 32 0 C36 30 26 38 20 50Z" fill="#D3121C"/><circle cx="20" cy="18" r="6" fill="#F4EBDD"/></svg>
+    <svg id="viaje-st0" viewBox="0 0 120 120" width="250" height="250" style="position:absolute;left:120px;top:640px;color:#B3202A;opacity:0" class="worn">
+      <defs><path id="viaje-ar0" d="M20 60 a40 40 0 1 1 80 0"/></defs>
+      <circle cx="60" cy="60" r="55" fill="none" stroke="currentColor" stroke-width="3.5"/><circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <text font-family="Bebas Neue" font-size="13" fill="currentColor" letter-spacing="2"><textPath href="#viaje-ar0" startOffset="50%" text-anchor="middle">ARLINGTON</textPath></text>
+      <text x="60" y="70" text-anchor="middle" font-family="Bebas Neue" font-size="19" fill="currentColor">VIRGINIA</text>
+      <path d="M38 84h44" stroke="currentColor" stroke-width="2"/><text x="60" y="98" text-anchor="middle" font-family="Bebas Neue" font-size="11" fill="currentColor" letter-spacing="2">1955 · ORIGEN</text></svg>
+    <svg id="viaje-st1" viewBox="0 0 120 120" width="250" height="250" style="position:absolute;left:420px;top:760px;color:#B3202A;opacity:0" class="worn">
+      <defs><path id="viaje-ar1" d="M20 60 a40 40 0 1 1 80 0"/></defs>
+      <circle cx="60" cy="60" r="55" fill="none" stroke="currentColor" stroke-width="3.5"/><circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <text font-family="Bebas Neue" font-size="13" fill="currentColor" letter-spacing="2"><textPath href="#viaje-ar1" startOffset="50%" text-anchor="middle">ESTAMOS EN</textPath></text>
+      <text x="60" y="72" text-anchor="middle" font-family="Bebas Neue" font-size="26" fill="currentColor">TEXAS</text>
+      <path d="M38 84h44" stroke="currentColor" stroke-width="2"/><text x="60" y="98" text-anchor="middle" font-family="Bebas Neue" font-size="11" fill="currentColor" letter-spacing="2">1955 · ORIGEN</text></svg>
+    <svg id="viaje-st2" viewBox="0 0 120 120" width="250" height="250" style="position:absolute;left:700px;top:560px;color:#B3202A;opacity:0" class="worn">
+      <defs><path id="viaje-ar2" d="M20 60 a40 40 0 1 1 80 0"/></defs>
+      <circle cx="60" cy="60" r="55" fill="none" stroke="currentColor" stroke-width="3.5"/><circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <text font-family="Bebas Neue" font-size="13" fill="currentColor" letter-spacing="2"><textPath href="#viaje-ar2" startOffset="50%" text-anchor="middle">CAROLINA</textPath></text>
+      <text x="60" y="70" text-anchor="middle" font-family="Bebas Neue" font-size="19" fill="currentColor">DEL NORTE</text>
+      <path d="M38 84h44" stroke="currentColor" stroke-width="2"/><text x="60" y="98" text-anchor="middle" font-family="Bebas Neue" font-size="11" fill="currentColor" letter-spacing="2">1955 · ORIGEN</text></svg>
+    <svg id="viaje-plane" viewBox="0 0 24 24" width="96" height="96" style="position:absolute;left:-48px;top:-48px;color:#D3121C"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>
+    <div id="viaje-pol" style="position:absolute;left:300px;top:480px;width:480px;padding:16px 16px 0;background:#FAF1E2;border-radius:8px;box-shadow:0 40px 60px -26px rgba(0,0,0,.6)">
+      <div style="position:absolute;top:-22px;left:50%;width:160px;height:48px;margin-left:-80px;background:rgba(245,233,210,.85);transform:rotate(-4deg);box-shadow:0 2px 6px rgba(0,0,0,.2)"></div>
+      <img src="assets/trip2.webp" style="width:100%;aspect-ratio:400/445;object-fit:cover;display:block;border-radius:4px">
+      <div class="gochi" style="font-size:52px;text-align:center;padding:12px 0 16px">…y lo trajeron hasta acá</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#viaje-title",{opacity:0,filter:"blur(10px)"},{opacity:1,filter:"blur(0px)",duration:.2,ease:"power4.out"},.05);
+    tl.fromTo("#viaje-mask",{attr:{"stroke-dashoffset":0}},{attr:{"stroke-dashoffset":-1},duration:2.6,ease:"power1.inOut"},.3);
+    const rp=document.querySelector("#viaje-route"),RL=rp.getTotalLength(),pl={p:0};
+    const placePlane=()=>{const a=rp.getPointAtLength(pl.p*RL),b=rp.getPointAtLength(Math.min(RL,pl.p*RL+2));
+      const ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI+90;
+      gsap.set("#viaje-plane",{x:a.x,y:a.y,rotation:ang})};
+    tl.fromTo(pl,{p:0},{p:1,duration:2.6,ease:"power1.inOut",onUpdate:placePlane},.3);
+    tl.fromTo("#viaje-plane",{opacity:0},{opacity:1,duration:.15},.3);
+    tl.to("#viaje-plane",{opacity:0,duration:.15},2.85);
+    tl.fromTo("#viaje-pin",{scale:0,transformOrigin:"50% 100%"},{scale:1,duration:.45,ease:"back.out(2.5)"},2.85);
+    tl.fromTo("#viaje-sc",{opacity:0,y:20},{opacity:1,y:0,duration:.3,ease:"power4.out"},2.9);
+    tl.fromTo("#viaje-st0",{scale:2.2,rotation:-30,opacity:0},{scale:1,rotation:-10,opacity:.9,duration:.28,ease:"power4.in"},0.9);
+    tl.fromTo("#viaje-st1",{scale:2.2,rotation:-12,opacity:0},{scale:1,rotation:8,opacity:.9,duration:.28,ease:"power4.in"},1.4500000000000002);
+    tl.fromTo("#viaje-st2",{scale:2.2,rotation:-26,opacity:0},{scale:1,rotation:-6,opacity:.9,duration:.28,ease:"power4.in"},2.0);
+    tl.fromTo("#viaje-pol",{y:-1200,rotation:-14},{y:0,rotation:4,duration:.6,ease:"back.out(1.2)"},4.683);
+    tl.to("#viaje-pol",{y:900,rotation:18,duration:.3,ease:"power3.in"},6.271);
+
+    window.__timelines["viaje"] = tl;
+  </script>
+</template>
