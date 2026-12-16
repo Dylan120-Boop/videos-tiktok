@@ -83,15 +83,15 @@
   <script>
     const tl = gsap.timeline({ paused: true });
 
-    tl.fromTo("#hook-col0",{y:0},{y:-1050,duration:6.401,ease:"none"},0);
-    tl.fromTo("#hook-col1",{y:-1050},{y:-150,duration:6.401,ease:"none"},0);
-    tl.fromTo("#hook-col2",{y:-200},{y:-1250,duration:6.401,ease:"none"},0);
+    tl.fromTo("#hook-col0",{y:0},{y:-1050,duration:5.12,ease:"none"},0);
+    tl.fromTo("#hook-col1",{y:-1050},{y:-150,duration:5.12,ease:"none"},0);
+    tl.fromTo("#hook-col2",{y:-200},{y:-1250,duration:5.12,ease:"none"},0);
     tl.fromTo("#hook-wall",{rotation:-7,scale:1.08},{rotation:-7,scale:1.08,duration:.01},0);
     tl.fromTo("#hook-card",{y:120,scale:.7,opacity:0},{y:0,scale:1,opacity:1,duration:.55,ease:"back.out(1.5)"},.9);
-    tl.fromTo("#hook-heart",{scale:0,rotation:-25},{scale:1,rotation:8,duration:.5,ease:"back.out(2.2)"},3.894);
-    tl.fromTo("#hook-note",{scale:0,rotation:-10,opacity:0},{scale:1,rotation:-4,opacity:1,duration:.45,ease:"back.out(1.8)"},4.144);
-    tl.to("#hook-card,#hook-heart,#hook-note",{scale:.4,opacity:0,filter:"blur(10px)",duration:.3,ease:"power3.in"},6.021);
-    tl.to("#hook-wall",{scale:2.4,filter:"blur(14px)",opacity:0,duration:.38,ease:"power3.in"},6.021);
+    tl.fromTo("#hook-heart",{scale:0,rotation:-25},{scale:1,rotation:8,duration:.5,ease:"back.out(2.2)"},2.84);
+    tl.fromTo("#hook-note",{scale:0,rotation:-10,opacity:0},{scale:1,rotation:-4,opacity:1,duration:.45,ease:"back.out(1.8)"},3.09);
+    tl.to("#hook-card,#hook-heart,#hook-note",{scale:.4,opacity:0,filter:"blur(10px)",duration:.3,ease:"power3.in"},4.74);
+    tl.to("#hook-wall",{scale:2.4,filter:"blur(14px)",opacity:0,duration:.38,ease:"power3.in"},4.74);
 
     window.__timelines["hook"] = tl;
   </script>

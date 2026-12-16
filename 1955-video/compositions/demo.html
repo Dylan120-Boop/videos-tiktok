@@ -46,7 +46,7 @@
     </div>
     <div id="demo-prec" class="gochi" style="position:absolute;left:0;right:0;top:560px;text-align:center;font-size:120px;color:#FAF1E2;text-shadow:0 6px 0 #D3121C,0 10px 30px rgba(0,0,0,.5)">precioso ✨</div>
     <div id="demo-tab" class="tablet" style="left:40px;top:380px;width:1000px;height:645px"><div class="scr">
-      <video id="demo-vid" class="clip" src="assets/web.mp4" data-start="3.192" data-duration="1.265" data-media-start="0" muted playsinline></video>
+      <video id="demo-vid" class="clip" src="assets/web.mp4" data-start="3.15" data-duration="0.91" data-media-start="0" muted playsinline></video>
     </div></div>
     <div id="demo-stamp" class="bebas worn" style="position:absolute;left:560px;top:250px;font-size:120px;color:#D3121C;border:10px solid #D3121C;padding:14px 26px 2px;border-radius:14px;background:rgba(244,235,221,.92)">Página demo</div>
   </div>
@@ -54,11 +54,11 @@
     const tl = gsap.timeline({ paused: true });
 
     tl.fromTo("#demo-grid .cell",{scale:0,opacity:0},{scale:1,opacity:1,duration:.35,ease:"back.out(1.6)",stagger:.05},0);
-    tl.fromTo("#demo-prec",{scale:0,rotation:-10},{scale:1,rotation:-4,duration:.4,ease:"back.out(2)"},0.862);
-    tl.to("#demo-prec",{opacity:0,scale:.6,duration:.18,ease:"power3.in"},3.042);
-    tl.to("#demo-grid",{scale:.25,opacity:0,filter:"blur(12px)",duration:.4,ease:"power3.in"},3.0919999999999996);
-    tl.fromTo("#demo-tab",{scale:.2,opacity:0},{scale:1,opacity:1,duration:.55,ease:"expo.out"},3.1919999999999997);
-    tl.fromTo("#demo-stamp",{scale:2.4,rotation:-22,opacity:0},{scale:1,rotation:-8,opacity:1,duration:.26,ease:"power4.in"},3.5919999999999996);
+    tl.fromTo("#demo-prec",{scale:0,rotation:-10},{scale:1,rotation:-4,duration:.4,ease:"back.out(2)"},0.88);
+    tl.to("#demo-prec",{opacity:0,scale:.6,duration:.18,ease:"power3.in"},3.0);
+    tl.to("#demo-grid",{scale:.25,opacity:0,filter:"blur(12px)",duration:.4,ease:"power3.in"},3.05);
+    tl.fromTo("#demo-tab",{scale:.2,opacity:0},{scale:1,opacity:1,duration:.55,ease:"expo.out"},3.15);
+    tl.fromTo("#demo-stamp",{scale:2.4,rotation:-22,opacity:0},{scale:1,rotation:-8,opacity:1,duration:.26,ease:"power4.in"},3.55);
 
     window.__timelines["demo"] = tl;
   </script>

@@ -1,0 +1,792 @@
+[
+{
+"text": "Encontramos",
+"start": 0.08,
+"end": 0.58
+},
+{
+"text": "una",
+"start": 0.64,
+"end": 0.72
+},
+{
+"text": "hamburguesería",
+"start": 0.74,
+"end": 1.34
+},
+{
+"text": "en",
+"start": 1.36,
+"end": 1.44
+},
+{
+"text": "Santa",
+"start": 1.48,
+"end": 1.72
+},
+{
+"text": "Cruz",
+"start": 1.8,
+"end": 2.08
+},
+{
+"text": "con",
+"start": 2.18,
+"end": 2.3
+},
+{
+"text": "uno",
+"start": 2.36,
+"end": 2.48
+},
+{
+"text": "de",
+"start": 2.52,
+"end": 2.58
+},
+{
+"text": "los",
+"start": 2.62,
+"end": 2.76
+},
+{
+"text": "Instagram",
+"start": 2.84,
+"end": 3.34
+},
+{
+"text": "más",
+"start": 3.56,
+"end": 3.76
+},
+{
+"text": "lindos",
+"start": 3.88,
+"end": 4.24
+},
+{
+"text": "que",
+"start": 4.28,
+"end": 4.38
+},
+{
+"text": "vimos.",
+"start": 4.44,
+"end": 4.82
+},
+{
+"text": "Se",
+"start": 5.24,
+"end": 5.32
+},
+{
+"text": "llama",
+"start": 5.36,
+"end": 5.68
+},
+{
+"text": "1955",
+"start": 5.92,
+"end": 7.46
+},
+{
+"text": "Burger.",
+"start": 7.52,
+"end": 7.86
+},
+{
+"text": "Sus",
+"start": 8.42,
+"end": 8.54
+},
+{
+"text": "dueños",
+"start": 8.58,
+"end": 8.98
+},
+{
+"text": "fueron",
+"start": 9.08,
+"end": 9.3
+},
+{
+"text": "hasta",
+"start": 9.34,
+"end": 9.48
+},
+{
+"text": "Estados",
+"start": 9.52,
+"end": 9.92
+},
+{
+"text": "Unidos",
+"start": 9.98,
+"end": 10.32
+},
+{
+"text": "a",
+"start": 10.36,
+"end": 10.4
+},
+{
+"text": "buscar",
+"start": 10.44,
+"end": 10.68
+},
+{
+"text": "el",
+"start": 10.72,
+"end": 10.8
+},
+{
+"text": "sabor",
+"start": 10.86,
+"end": 11.08
+},
+{
+"text": "original",
+"start": 11.12,
+"end": 11.6
+},
+{
+"text": "y",
+"start": 12.08,
+"end": 12.12
+},
+{
+"text": "lo",
+"start": 12.18,
+"end": 12.26
+},
+{
+"text": "trajeron",
+"start": 12.3,
+"end": 12.68
+},
+{
+"text": "hasta",
+"start": 12.72,
+"end": 12.88
+},
+{
+"text": "acá.",
+"start": 12.92,
+"end": 13.12
+},
+{
+"text": "Su",
+"start": 13.72,
+"end": 13.8
+},
+{
+"text": "lema",
+"start": 13.88,
+"end": 14.12
+},
+{
+"text": "es:",
+"start": 14.22,
+"end": 14.38
+},
+{
+"text": "\"Volvimos",
+"start": 14.64,
+"end": 15.22
+},
+{
+"text": "al",
+"start": 15.28,
+"end": 15.38
+},
+{
+"text": "origen\",",
+"start": 15.42,
+"end": 15.8
+},
+{
+"text": "y",
+"start": 16.14,
+"end": 16.2
+},
+{
+"text": "se",
+"start": 16.26,
+"end": 16.32
+},
+{
+"text": "nota",
+"start": 16.379,
+"end": 16.54
+},
+{
+"text": "en",
+"start": 16.58,
+"end": 16.68
+},
+{
+"text": "todo:",
+"start": 16.8,
+"end": 17.06
+},
+{
+"text": "el",
+"start": 17.54,
+"end": 17.62
+},
+{
+"text": "rojo,",
+"start": 17.76,
+"end": 18.18
+},
+{
+"text": "los",
+"start": 18.4,
+"end": 18.5
+},
+{
+"text": "cuadritos",
+"start": 18.54,
+"end": 18.96
+},
+{
+"text": "de",
+"start": 19.0,
+"end": 19.08
+},
+{
+"text": "\"diner\",",
+"start": 19.1,
+"end": 19.56
+},
+{
+"text": "las",
+"start": 19.86,
+"end": 19.94
+},
+{
+"text": "flechitas",
+"start": 20.0,
+"end": 20.42
+},
+{
+"text": "a",
+"start": 20.46,
+"end": 20.5
+},
+{
+"text": "mano",
+"start": 20.58,
+"end": 20.9
+},
+{
+"text": "y",
+"start": 21.3,
+"end": 21.36
+},
+{
+"text": "un",
+"start": 21.4,
+"end": 21.46
+},
+{
+"text": "humor",
+"start": 21.5,
+"end": 21.74
+},
+{
+"text": "que",
+"start": 21.78,
+"end": 21.86
+},
+{
+"text": "te",
+"start": 21.92,
+"end": 22.0
+},
+{
+"text": "da",
+"start": 22.04,
+"end": 22.16
+},
+{
+"text": "risa",
+"start": 22.3,
+"end": 22.68
+},
+{
+"text": "y",
+"start": 22.76,
+"end": 22.82
+},
+{
+"text": "hambre",
+"start": 22.9,
+"end": 23.18
+},
+{
+"text": "al",
+"start": 23.24,
+"end": 23.3
+},
+{
+"text": "mismo",
+"start": 23.34,
+"end": 23.58
+},
+{
+"text": "tiempo.",
+"start": 23.64,
+"end": 23.98
+},
+{
+"text": "Un",
+"start": 24.42,
+"end": 24.54
+},
+{
+"text": "marketing",
+"start": 24.6,
+"end": 25.14
+},
+{
+"text": "precioso.",
+"start": 25.18,
+"end": 25.82
+},
+{
+"text": "Así",
+"start": 26.42,
+"end": 26.56
+},
+{
+"text": "que",
+"start": 26.58,
+"end": 26.64
+},
+{
+"text": "les",
+"start": 26.68,
+"end": 26.78
+},
+{
+"text": "hicimos",
+"start": 26.82,
+"end": 27.14
+},
+{
+"text": "una",
+"start": 27.2,
+"end": 27.34
+},
+{
+"text": "página",
+"start": 27.4,
+"end": 27.74
+},
+{
+"text": "demo.",
+"start": 27.8,
+"end": 28.04
+},
+{
+"text": "Usamos",
+"start": 28.48,
+"end": 28.74
+},
+{
+"text": "sus",
+"start": 28.78,
+"end": 28.9
+},
+{
+"text": "colores,",
+"start": 28.96,
+"end": 29.48
+},
+{
+"text": "sus",
+"start": 29.68,
+"end": 29.82
+},
+{
+"text": "frases",
+"start": 29.9,
+"end": 30.36
+},
+{
+"text": "y",
+"start": 30.42,
+"end": 30.46
+},
+{
+"text": "sus",
+"start": 30.52,
+"end": 30.64
+},
+{
+"text": "diseños",
+"start": 30.68,
+"end": 31.2
+},
+{
+"text": "para",
+"start": 31.52,
+"end": 31.66
+},
+{
+"text": "que",
+"start": 31.68,
+"end": 31.76
+},
+{
+"text": "se",
+"start": 31.8,
+"end": 31.9
+},
+{
+"text": "sienta",
+"start": 31.96,
+"end": 32.259
+},
+{
+"text": "como",
+"start": 32.42,
+"end": 32.659
+},
+{
+"text": "su",
+"start": 32.7,
+"end": 32.8
+},
+{
+"text": "Instagram.",
+"start": 32.88,
+"end": 33.36
+},
+{
+"text": "Tiene",
+"start": 33.82,
+"end": 34.0
+},
+{
+"text": "la",
+"start": 34.04,
+"end": 34.14
+},
+{
+"text": "carta,",
+"start": 34.22,
+"end": 34.62
+},
+{
+"text": "una",
+"start": 34.98,
+"end": 35.14
+},
+{
+"text": "burger",
+"start": 35.18,
+"end": 35.48
+},
+{
+"text": "que",
+"start": 35.5,
+"end": 35.6
+},
+{
+"text": "se",
+"start": 35.66,
+"end": 35.74
+},
+{
+"text": "abre",
+"start": 35.8,
+"end": 35.98
+},
+{
+"text": "capa",
+"start": 36.14,
+"end": 36.4
+},
+{
+"text": "por",
+"start": 36.46,
+"end": 36.62
+},
+{
+"text": "capa,",
+"start": 36.68,
+"end": 37.02
+},
+{
+"text": "sus",
+"start": 37.38,
+"end": 37.48
+},
+{
+"text": "reseñas",
+"start": 37.54,
+"end": 38.18
+},
+{
+"text": "y",
+"start": 38.48,
+"end": 38.52
+},
+{
+"text": "una",
+"start": 38.56,
+"end": 38.7
+},
+{
+"text": "ruleta",
+"start": 38.76,
+"end": 39.14
+},
+{
+"text": "para",
+"start": 39.2,
+"end": 39.34
+},
+{
+"text": "los",
+"start": 39.36,
+"end": 39.48
+},
+{
+"text": "que",
+"start": 39.52,
+"end": 39.64
+},
+{
+"text": "nunca",
+"start": 39.74,
+"end": 40.04
+},
+{
+"text": "saben",
+"start": 40.1,
+"end": 40.34
+},
+{
+"text": "qué",
+"start": 40.36,
+"end": 40.48
+},
+{
+"text": "pedir.",
+"start": 40.52,
+"end": 40.84
+},
+{
+"text": "Armás",
+"start": 41.36,
+"end": 41.6
+},
+{
+"text": "tu",
+"start": 41.64,
+"end": 41.74
+},
+{
+"text": "pedido",
+"start": 41.78,
+"end": 42.32
+},
+{
+"text": "y",
+"start": 42.38,
+"end": 42.44
+},
+{
+"text": "llega",
+"start": 42.48,
+"end": 42.78
+},
+{
+"text": "directo",
+"start": 42.86,
+"end": 43.24
+},
+{
+"text": "a",
+"start": 43.26,
+"end": 43.3
+},
+{
+"text": "su",
+"start": 43.36,
+"end": 43.44
+},
+{
+"text": "WhatsApp.",
+"start": 43.5,
+"end": 43.92
+},
+{
+"text": "Amamos",
+"start": 44.54,
+"end": 44.94
+},
+{
+"text": "que",
+"start": 44.98,
+"end": 45.04
+},
+{
+"text": "una",
+"start": 45.06,
+"end": 45.2
+},
+{
+"text": "marca",
+"start": 45.26,
+"end": 45.52
+},
+{
+"text": "que",
+"start": 45.56,
+"end": 45.66
+},
+{
+"text": "fue",
+"start": 45.7,
+"end": 45.76
+},
+{
+"text": "hasta",
+"start": 45.78,
+"end": 45.94
+},
+{
+"text": "Estados",
+"start": 45.98,
+"end": 46.42
+},
+{
+"text": "Unidos",
+"start": 46.5,
+"end": 46.84
+},
+{
+"text": "a",
+"start": 46.9,
+"end": 46.94
+},
+{
+"text": "buscar",
+"start": 46.96,
+"end": 47.22
+},
+{
+"text": "el",
+"start": 47.26,
+"end": 47.32
+},
+{
+"text": "origen",
+"start": 47.4,
+"end": 48.04
+},
+{
+"text": "sea",
+"start": 48.14,
+"end": 48.3
+},
+{
+"text": "tan",
+"start": 48.48,
+"end": 48.64
+},
+{
+"text": "diferente",
+"start": 48.68,
+"end": 49.12
+},
+{
+"text": "acá.",
+"start": 49.18,
+"end": 49.4
+},
+{
+"text": "1955,",
+"start": 50.02,
+"end": 51.5
+},
+{
+"text": "esta",
+"start": 51.94,
+"end": 52.16
+},
+{
+"text": "página",
+"start": 52.2,
+"end": 52.7
+},
+{
+"text": "es",
+"start": 52.78,
+"end": 52.86
+},
+{
+"text": "para",
+"start": 52.9,
+"end": 53.02
+},
+{
+"text": "ustedes.",
+"start": 53.08,
+"end": 53.58
+},
+{
+"text": "Ojalá",
+"start": 53.96,
+"end": 54.26
+},
+{
+"text": "la",
+"start": 54.3,
+"end": 54.4
+},
+{
+"text": "vean.",
+"start": 54.44,
+"end": 54.76
+},
+{
+"text": "¿Querés",
+"start": 55.2,
+"end": 55.44
+},
+{
+"text": "una",
+"start": 55.5,
+"end": 55.58
+},
+{
+"text": "así",
+"start": 55.62,
+"end": 55.8
+},
+{
+"text": "para",
+"start": 55.84,
+"end": 56.0
+},
+{
+"text": "tu",
+"start": 56.04,
+"end": 56.1
+},
+{
+"text": "negocio?",
+"start": 56.16,
+"end": 56.58
+},
+{
+"text": "Escribinos.",
+"start": 56.94,
+"end": 57.58
+}
+]

@@ -34,7 +34,7 @@
   <div id="root" data-composition-id="whatsapp" data-width="1080" data-height="1920">
     <div class="bg bg-cream"></div>
     <div id="wa-tab" class="tablet" style="left:40px;top:230px;width:760px;height:490px"><div class="scr">
-      <video id="wa-v" class="clip" src="assets/web.mp4" data-start="0" data-duration="3.318" data-media-start="55.2" muted playsinline></video>
+      <video id="wa-v" class="clip" src="assets/web.mp4" data-start="0" data-duration="3.18" data-media-start="55.2" muted playsinline></video>
     </div></div>
     <div id="wa-chat" style="position:absolute;left:250px;top:600px;width:790px;border-radius:36px;overflow:hidden;background:#ECE5DD;box-shadow:0 50px 80px -30px rgba(0,0,0,.6)">
       <div style="background:#1E9E4E;color:#fff;padding:24px 30px;display:flex;align-items:center;gap:20px">
@@ -50,8 +50,8 @@
     const tl = gsap.timeline({ paused: true });
 
     tl.fromTo("#wa-tab",{y:-200,opacity:0},{y:0,opacity:1,duration:.45,ease:"expo.out"},0);
-    tl.fromTo("#wa-chat",{y:900,rotation:6},{y:0,rotation:-2,duration:.55,ease:"back.out(1.2)"},1.4920000000000002);
-    tl.fromTo("#wa-msg",{scale:0,transformOrigin:"100% 0%"},{scale:1,duration:.35,ease:"back.out(1.8)"},0.6);
+    tl.fromTo("#wa-chat",{y:900,rotation:6},{y:0,rotation:-2,duration:.55,ease:"back.out(1.2)"},1.5599999999999998);
+    tl.fromTo("#wa-msg",{scale:0,transformOrigin:"100% 0%"},{scale:1,duration:.35,ease:"back.out(1.8)"},0.6599999999999997);
 
     window.__timelines["whatsapp"] = tl;
   </script>
