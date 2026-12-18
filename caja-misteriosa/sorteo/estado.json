@@ -1,0 +1,304 @@
+{
+  "disponibles": [
+    {
+      "archivo": "t00.png",
+      "nombre": "AS Bolivia"
+    },
+    {
+      "archivo": "t01.png",
+      "nombre": "Casa de las Fragancias"
+    },
+    {
+      "archivo": "t02.png",
+      "nombre": "Quaren Training"
+    },
+    {
+      "archivo": "t03.png",
+      "nombre": "Elevé"
+    },
+    {
+      "archivo": "t04.png",
+      "nombre": "makeclot.bo"
+    },
+    {
+      "archivo": "t05.png",
+      "nombre": "La Pavlova SCZ"
+    },
+    {
+      "archivo": "t06.png",
+      "nombre": "Maison Obscure"
+    },
+    {
+      "archivo": "t07.png",
+      "nombre": "Inmobiliaria Santa Cruz"
+    },
+    {
+      "archivo": "t08.png",
+      "nombre": "Holy Community"
+    },
+    {
+      "archivo": "t09.png",
+      "nombre": "Constructora Waykitoco"
+    },
+    {
+      "archivo": "t10.png",
+      "nombre": "Urban Flow"
+    },
+    {
+      "archivo": "t11.png",
+      "nombre": "Style Shop"
+    },
+    {
+      "archivo": "t12.png",
+      "nombre": "Street Wave"
+    },
+    {
+      "archivo": "t13.png",
+      "nombre": "Destroyer Studios"
+    },
+    {
+      "archivo": "t14.png",
+      "nombre": "Banana 3000"
+    },
+    {
+      "archivo": "t15.png",
+      "nombre": "Belicaps Store 2"
+    },
+    {
+      "archivo": "t16.png",
+      "nombre": "Cat Style"
+    },
+    {
+      "archivo": "t17.png",
+      "nombre": "maisondiaz.bo"
+    },
+    {
+      "archivo": "t18.png",
+      "nombre": "Santiers"
+    },
+    {
+      "archivo": "t19.png",
+      "nombre": "Club Samix"
+    },
+    {
+      "archivo": "t20.png",
+      "nombre": "LevelBol"
+    },
+    {
+      "archivo": "t21.png",
+      "nombre": "Rosa Bella"
+    },
+    {
+      "archivo": "t22.png",
+      "nombre": "Extinfuego"
+    },
+    {
+      "archivo": "t23.png",
+      "nombre": "Uncopyright"
+    },
+    {
+      "archivo": "t24.png",
+      "nombre": "StreetFran"
+    },
+    {
+      "archivo": "t25.png",
+      "nombre": "Cruz Santa"
+    },
+    {
+      "archivo": "t26.png",
+      "nombre": "Lunasco"
+    },
+    {
+      "archivo": "t27.png",
+      "nombre": "Cap Store Bolivia"
+    },
+    {
+      "archivo": "t28.png",
+      "nombre": "808 Company"
+    },
+    {
+      "archivo": "t29.png",
+      "nombre": "Moon"
+    },
+    {
+      "archivo": "t30.png",
+      "nombre": "Búnker"
+    },
+    {
+      "archivo": "t31.png",
+      "nombre": "Galil"
+    },
+    {
+      "archivo": "t32.png",
+      "nombre": "Prototype Streetwear"
+    },
+    {
+      "archivo": "t33.png",
+      "nombre": "El Chico Sneaker"
+    },
+    {
+      "archivo": "t34.png",
+      "nombre": "Essenza"
+    },
+    {
+      "archivo": "t35.png",
+      "nombre": "Working Style"
+    },
+    {
+      "archivo": "t36.png",
+      "nombre": "My SneakerStore"
+    },
+    {
+      "archivo": "t37.png",
+      "nombre": "BLTZR Studio"
+    },
+    {
+      "archivo": "t38.png",
+      "nombre": "Dress"
+    },
+    {
+      "archivo": "t39.png",
+      "nombre": "Vibes"
+    },
+    {
+      "archivo": "t40.png",
+      "nombre": "Odyssey"
+    },
+    {
+      "archivo": "t41.png",
+      "nombre": "sadecbolivia"
+    },
+    {
+      "archivo": "t42.png",
+      "nombre": "Perfumería La Sierra"
+    },
+    {
+      "archivo": "t43.png",
+      "nombre": "Archive SC"
+    },
+    {
+      "archivo": "t44.png",
+      "nombre": "La Capital"
+    },
+    {
+      "archivo": "t45.png",
+      "nombre": "La Frater"
+    },
+    {
+      "archivo": "t46.png",
+      "nombre": "Multimarcas"
+    },
+    {
+      "archivo": "t47.png",
+      "nombre": "Kicks Flow"
+    },
+    {
+      "archivo": "t48.png",
+      "nombre": "Apolo Bolivia"
+    },
+    {
+      "archivo": "t49.png",
+      "nombre": "Papingo Maminga"
+    },
+    {
+      "archivo": "t50.png",
+      "nombre": "The Barber Enrique"
+    },
+    {
+      "archivo": "t51.png",
+      "nombre": "Cleen Studio"
+    },
+    {
+      "archivo": "t52.png",
+      "nombre": "Benja Barber"
+    },
+    {
+      "archivo": "t53.png",
+      "nombre": "La Auténtica Barbería"
+    },
+    {
+      "archivo": "i00.png",
+      "nombre": "Brazza Bolivia"
+    },
+    {
+      "archivo": "i02.png",
+      "nombre": "Tricolor Coffee"
+    },
+    {
+      "archivo": "i03.png",
+      "nombre": "Brave World"
+    },
+    {
+      "archivo": "i04.png",
+      "nombre": "Jodaxscz"
+    },
+    {
+      "archivo": "i05.png",
+      "nombre": "Sonndo"
+    },
+    {
+      "archivo": "i06.png",
+      "nombre": "JR Ropa Bolivia"
+    },
+    {
+      "archivo": "i07.png",
+      "nombre": "CheloSports"
+    },
+    {
+      "archivo": "i08.png",
+      "nombre": "Men's Collection"
+    },
+    {
+      "archivo": "i09.png",
+      "nombre": "1955 Burger"
+    },
+    {
+      "archivo": "i10.png",
+      "nombre": "Le Rose"
+    },
+    {
+      "archivo": "i11.png",
+      "nombre": "Euflo"
+    },
+    {
+      "archivo": "i12.png",
+      "nombre": "No Cap"
+    },
+    {
+      "archivo": "i13.png",
+      "nombre": "Green Eyes"
+    },
+    {
+      "archivo": "i14.png",
+      "nombre": "Alto Cavaliere"
+    },
+    {
+      "archivo": "i15.png",
+      "nombre": "Punto Store"
+    },
+    {
+      "archivo": "i16.png",
+      "nombre": "Boliganga"
+    },
+    {
+      "archivo": "i17.png",
+      "nombre": "El Cangrejo"
+    }
+  ],
+  "historial": [
+    {
+      "tiro": 1,
+      "fecha": "2026-12-13",
+      "nombre": "Reynaga",
+      "archivo": "reynaga.png",
+      "video": "renders/caja_misteriosa.mp4"
+    },
+    {
+      "tiro": 2,
+      "fecha": "2026-12-18",
+      "nombre": "Van Coffee",
+      "archivo": "i01.png",
+      "video": "renders/tiro02_van_coffee.mp4"
+    }
+  ]
+}
