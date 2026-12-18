@@ -1,12 +1,12 @@
 ---
 name: caja-misteriosa
-description: Hace un tiro de la "caja misteriosa" (tragamonedas de marcas de Santa Cruz sin página web) y renderiza el video vertical de 10 s que frena en la marca ganadora. Úsala con "caja misteriosa", "hacé un tiro", "otro tiro", "video de la tragamonedas", "¿qué marca sale hoy?". Antes de cada video SIEMPRE pregunta al usuario cómo lo quiere.
+description: Hace un tiro de la "caja misteriosa" (tragamonedas de marcas de Santa Cruz sin página web) y renderiza el video vertical de 6 s que frena en la marca ganadora. Úsala con "caja misteriosa", "hacé un tiro", "otro tiro", "video de la tragamonedas", "¿qué marca sale hoy?". Antes de cada video SIEMPRE pregunta al usuario cómo lo quiere.
 ---
 
 # Caja misteriosa
 
 El proyecto vive en `caja-misteriosa/` de este repo (videos-tiktok). Es un proyecto HyperFrames:
-- `scripts/build.py` genera `compositions/slot.html` (tragamonedas, 10 s, 1080×1920).
+- `scripts/build.py` genera `compositions/slot.html` (tragamonedas, 6 s, 1080×1920).
 - `scripts/tiro.py` maneja el sorteo sobre `sorteo/estado.json` (marcas disponibles + historial).
 - `assets/strips/` tiene la tira recortada de cada marca (t*.png = TikTok, i*.png = Instagram).
 - `renders/` guarda los videos: `caja_misteriosa.mp4` (el original, tiro 1 Reynaga) y `tiroNN_<marca>.mp4`.
@@ -29,7 +29,7 @@ No hagas el sorteo ni el render hasta tener las respuestas.
 Desde `caja-misteriosa/`:
 1. Ganadora: `python3 scripts/tiro.py sortear` (azar con `secrets`; nunca la elijas vos) o la que eligió el usuario. Mirá su tira (`assets/strips/<archivo>`) para confirmar que es la correcta.
 2. `python3 -I scripts/build.py <archivo> "<Nombre>"`. El nombre aparece en mayúsculas en el cartel final.
-3. `npx hyperframes check --json` (0 errores; las 72 advertencias `duplicate_media_discovery_risk` son normales) y `npx hyperframes snapshot --at 1,3.5,8 --no-end` para mirar el final antes de renderizar.
+3. `npx hyperframes check --json` (0 errores; las 72 advertencias `duplicate_media_discovery_risk` son normales) y `npx hyperframes snapshot --at 1,2.2,5.5 --no-end` para mirar el final antes de renderizar.
 4. `npx hyperframes render -q delivery -o renders/tiroNN_<marca>.mp4` (NN = número de tiro, 2 dígitos).
 5. Registrá: `python3 scripts/tiro.py registrar <archivo> renders/tiroNN_<marca>.mp4 <AAAA-MM-DD>`. Esto la elimina para que no se repita.
 6. Mandá el video al usuario y decile qué marca salió y cuántas quedan.
