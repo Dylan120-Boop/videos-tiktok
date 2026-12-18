@@ -156,14 +156,14 @@ html = f"""<template>
       gsap.set('#bulb' + k, {{ x: 30 + (k % 7) * 120, y: top ? -11 : 109 }});
     }}
     tl.fromTo('.bulb', {{ opacity: 1 }}, {{ opacity: .25, duration: .25, stagger: {{ each: .07, repeat: 23, yoyo: true }}, ease: 'none' }}, 0);
-    tl.fromTo('#rays', {{ rotation: 0 }}, {{ rotation: 60, duration: 15, ease: 'none' }}, 0);
+    tl.fromTo('#rays', {{ rotation: 0 }}, {{ rotation: 40, duration: 10, ease: 'none' }}, 0);
 
     // reel en reposo: muestra la tarjeta 1 en la línea de pago
     const y0 = 140 - 1 * PITCH;
     tl.set('#reel', {{ y: y0 }}, 0);
 
     // --- 1) lluvia de marcas: van entrando por arriba y cargando ---
-    const T0 = 0.35, STEP = 0.09, FALL = 0.62;
+    const T0 = 0.2, STEP = 0.035, FALL = 0.5;
     RAIN.forEach(([x, r], k) => {{
       const t = T0 + k * STEP;
       tl.fromTo('#drop' + k, {{ x: x, y: 0, rotation: r, scale: .62, opacity: 1 }},
@@ -178,23 +178,23 @@ html = f"""<template>
     tl.fromTo('#count', {{ scale: 1 }}, {{ scale: 1.15, duration: .18, yoyo: true, repeat: 1, ease: 'power2.out' }}, LOAD_END);
 
     // --- 2) palanca ---
-    const PULL = LOAD_END + 0.35;
+    const PULL = LOAD_END + 0.25;
     tl.fromTo('#lever', {{ scaleY: 1 }}, {{ scaleY: -0.55, duration: .28, ease: 'power3.in' }}, PULL);
     tl.to('#lever', {{ scaleY: 1, duration: .45, ease: 'back.out(2)' }}, PULL + .3);
     tl.to('#marquee-txt', {{ scale: 1.12, duration: .2, yoyo: true, repeat: 3 }}, PULL);
 
     // --- 3) giro ---
-    const SPIN = PULL + 0.3;
+    const SPIN = PULL + 0.25;
     const yWin = 140 - WIN * PITCH;
     const yFast = y0 - 6 * PITCH;
     tl.to('#reel', {{ y: yFast, duration: .45, ease: 'power2.in' }}, SPIN);
-    tl.to('#reel', {{ y: yWin, duration: 4.1, ease: 'power4.out' }}, SPIN + .45);
+    tl.to('#reel', {{ y: yWin, duration: 3.2, ease: 'power4.out' }}, SPIN + .45);
     tl.fromTo('#reel', {{ filter: 'blur(0px)' }}, {{ filter: 'blur(7px)', duration: .45, ease: 'power2.in' }}, SPIN);
-    tl.to('#reel', {{ filter: 'blur(0px)', duration: 2.6, ease: 'power2.out' }}, SPIN + 1.2);
+    tl.to('#reel', {{ filter: 'blur(0px)', duration: 2.0, ease: 'power2.out' }}, SPIN + 1.0);
     tl.to('#hdr', {{ opacity: .35, duration: .4 }}, SPIN);
 
     // --- 4) ganador: Reynaga ---
-    const LAND = SPIN + .45 + 4.1;
+    const LAND = SPIN + .45 + 3.2;
     tl.fromTo('#flash', {{ opacity: 0 }}, {{ opacity: .85, duration: .06, yoyo: true, repeat: 1 }}, LAND - .05);
     tl.fromTo('#rc' + WIN, {{ scale: 1 }}, {{ scale: 1.06, duration: .3, yoyo: true, repeat: 5, ease: 'sine.inOut' }}, LAND);
     tl.fromTo('#payline', {{ boxShadow: '0 0 0 6px #ffc93c, 0 0 40px rgba(255,201,60,.7)' }},
