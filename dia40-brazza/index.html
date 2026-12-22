@@ -3,17 +3,18 @@
 <head>
 <meta charset="utf-8">
 <title>Propuesta Brazza Bolivia</title>
-<meta name="claude:search" content="Propuesta de diseño, no oficial, de una página catálogo para Brazza, rodizio y churrasquería en Santa Cruz de la Sierra. Muestra las carnes, el salad bar, los postres y la carta con fotos y filtros, y arma una reserva para enviar por WhatsApp. Blanco, negro y dorado. Menú digital, sitio web de restaurante.">
+<meta name="claude:search" content="Propuesta de diseño, no oficial, de una página catálogo para Brazza, rodizio y churrasquería en Santa Cruz de la Sierra. Muestra las carnes, el salad bar, los postres y la carta con fotos y filtros, y arma una reserva para enviar por WhatsApp. Fondo negro con letras claras y dorado. Menú digital, sitio web de restaurante.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Brazza, rodizio y churrasquería en el Centro Comercial Las Brisas, Santa Cruz de la Sierra. Mirá el catálogo y reservá por WhatsApp.">
+<meta name="theme-color" content="#12100d">
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Figtree:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light;--ink:#12100d;--soft:#5f5650;--line:#e4dfd8;--pale:#f7f4ed;--gold:#c8a24a;--gold2:#dcb963;--deep:#7d5e18;--pad:max(5vw,18px)}
+:root{color-scheme:dark;--ink:#12100d;--text:#f6f2ea;--soft:#b9b0a2;--line:#3a342b;--pale:#1c1914;--gold:#c8a24a;--gold2:#dcb963;--deep:#dcb963;--pad:max(5vw,18px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--ink);color:var(--text);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
 h1,h2,h3,.big{font-family:"Bodoni Moda",Didot,"Bodoni MT",Georgia,serif;font-weight:500;line-height:1.05;margin:0;text-wrap:balance}
 h2{font-size:clamp(32px,4.4vw,52px)}
@@ -27,9 +28,9 @@ button,input,select{font:inherit;color:inherit}
 .wrap{max-width:1240px;margin:auto}
 section{padding:clamp(56px,8vw,112px) var(--pad)}
 
-header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:28px;padding:10px var(--pad);background:#fff;border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:28px;padding:10px var(--pad);background:var(--ink);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto;font:700 25px/1 "Bodoni Moda",Didot,Georgia,serif}
-.brand img{height:42px;width:auto}
+.brand img{height:42px;width:auto;filter:invert(1)}
 nav{display:flex;gap:28px}nav a{text-decoration:none;font-weight:500;padding:10px 0}nav a:hover{color:var(--deep)}
 header .btn{min-height:44px;padding:0 20px}
 
@@ -55,17 +56,17 @@ header .btn{min-height:44px;padding:0 20px}
 .top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px;margin-bottom:32px}
 .top p{color:var(--soft);margin-top:12px;max-width:52ch}
 .tabs{display:flex;gap:8px;overflow-x:auto;margin-inline:calc(-1*var(--pad));padding:4px var(--pad);scrollbar-width:none}
-.tabs button{flex:none;min-height:44px;padding:0 18px;background:#fff;border:1px solid var(--line);border-radius:4px;cursor:pointer;font-weight:500}
-.tabs button:hover{border-color:var(--ink)}.tabs [aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tabs button{flex:none;min-height:44px;padding:0 18px;background:none;border:1px solid var(--line);border-radius:4px;cursor:pointer;font-weight:500}
+.tabs button:hover{border-color:var(--gold)}.tabs [aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 20px}
 .card{display:flex;flex-direction:column}
-.card .ph{overflow:hidden;border-radius:4px;aspect-ratio:4/5;background:#eee}
+.card .ph{overflow:hidden;border-radius:4px;aspect-ratio:4/5;background:var(--pale)}
 .card img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .card h3{font-size:22px;margin:16px 0 6px;line-height:1.15}
 .card p{color:var(--soft);font-size:15px;line-height:1.45;margin-bottom:14px}
 .card b{display:block;margin-bottom:10px}
-.card button{margin-top:auto;align-self:start;min-height:44px;padding:0 16px;border:1px solid var(--ink);border-radius:4px;background:none;font-weight:600;font-size:15px;cursor:pointer}
-.card button:hover{background:var(--ink);color:#fff}
+.card button{margin-top:auto;align-self:start;min-height:44px;padding:0 16px;border:1px solid #8a7440;border-radius:4px;background:none;font-weight:600;font-size:15px;cursor:pointer}
+.card button:hover{border-color:var(--gold);color:var(--gold2)}
 .card button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
 .card.gr{grid-column:span 2;grid-row:span 2}
 .card.gr .ph{flex:1;aspect-ratio:auto;min-height:0;position:relative}.card.gr img{position:absolute;inset:0}
@@ -78,7 +79,7 @@ header .btn{min-height:44px;padding:0 20px}
 .fire div{position:relative;align-self:end;padding:120px var(--pad) 48px;background:linear-gradient(#0000,#120c0ce0 70%)}
 .fire h2{max-width:17ch}
 
-.ev{padding:0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);background:#fff}
+.ev{padding:0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
 .ev img{width:100%;height:100%;object-fit:cover;min-height:420px}
 .ev div{padding:clamp(48px,6vw,96px) var(--pad) clamp(48px,6vw,96px) 5vw;align-self:center;display:grid;gap:20px;justify-items:start}
 .ev p{color:var(--soft)}
@@ -88,26 +89,26 @@ header .btn{min-height:44px;padding:0 20px}
 .res>div>div>p{margin-top:16px;max-width:46ch}
 table{width:100%;border-collapse:collapse;margin-top:32px}
 caption{text-align:left;font-weight:600;padding-bottom:8px}
-th,td{text-align:left;vertical-align:top;padding:12px 12px 12px 0;border-top:1px solid #17120f33;font-weight:400;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:12px 12px 12px 0;border-top:1px solid var(--line);font-weight:400;font-variant-numeric:tabular-nums}
 thead th{font-weight:600}td{white-space:nowrap}.big i{font:500 .62em/1 Figtree,sans-serif;vertical-align:.18em;margin-right:.06em}
-form{background:#fff;padding:clamp(22px,3vw,40px);border-radius:4px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+form{background:var(--ink);border:1px solid var(--line);padding:clamp(22px,3vw,40px);border-radius:4px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 label{display:grid;gap:6px;font-weight:600;font-size:15px}
 .full{grid-column:1/-1}
-input,select{width:100%;min-height:50px;padding:0 14px;font-size:16px;font-weight:400;border:1px solid #b9b0a6;border-radius:4px;background:#fff;-webkit-appearance:none;appearance:none}
-select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2317120f' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center;padding-right:34px}
+input,select{width:100%;min-height:50px;padding:0 14px;font-size:16px;font-weight:400;border:1px solid #7b7060;border-radius:4px;background:var(--pale);-webkit-appearance:none;appearance:none}
+select{background:var(--pale) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23dcb963' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center;padding-right:34px}
 .pick{display:flex;flex-wrap:wrap;gap:8px}
-.pick button{min-height:44px;padding:0 14px;background:#efe6d0;border:0;border-radius:4px;cursor:pointer;font-size:15px}
+.pick button{min-height:44px;padding:0 14px;background:#3a3019;border:0;border-radius:4px;cursor:pointer;font-size:15px}
 .pick span{color:var(--soft);font-size:15px}
 .note{font-size:14px;color:var(--soft)}
-.err{color:#a3221c;font-weight:600}
+.err{color:#ff9d8a;font-weight:600}
 
 .loc{padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
 .loc div{padding:clamp(48px,6vw,96px) 5vw clamp(48px,6vw,96px) var(--pad);align-self:center;display:grid;gap:16px;justify-items:start}
 .loc p{font-size:18px}
 .loc img{width:100%;height:100%;max-height:640px;object-fit:cover;object-position:50% 12%}
-footer{background:var(--ink);color:#fff;padding:48px var(--pad)}
+footer{border-top:1px solid var(--line);padding:48px var(--pad)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
-footer .brand{margin:0}footer .brand img{filter:invert(1)}
+footer .brand{margin:0}
 footer nav{flex-wrap:wrap;gap:4px 28px}footer nav a:hover{color:var(--gold2)}
 
 .bar{position:fixed;z-index:6;left:50%;bottom:max(16px,env(safe-area-inset-bottom));translate:-50% 0;box-shadow:0 8px 28px #0005;white-space:nowrap}
@@ -270,8 +271,8 @@ function sync(){
  bar();
  try{localStorage.setItem(KEY,JSON.stringify({sel:[...sel].map(k=>items[k].i),f:Object.fromEntries(fields.map(i=>[i,$(i).value]))}))}catch{}
 }
-let inForm=false;
-function bar(){$('bar').hidden=!sel.size||inForm}
+const vis=new Set();
+function bar(){$('bar').hidden=!sel.size||vis.size>0}
 function toggle(k){sel.has(k)?sel.delete(k):sel.add(k);
  const b=$('grid').querySelector(`[data-k="${k}"]`);
  if(b){const on=sel.has(k);b.setAttribute('aria-pressed',on);b.textContent=on?'Agregado':'Se me antoja';b.setAttribute('aria-label',(on?'Quitar ':'Agregar ')+items[k].n)}
@@ -296,7 +297,7 @@ $('wa').onclick=e=>{
  $('nota').textContent=bad?bad[1]:NOTA;
  if(bad){e.preventDefault();$(bad[0]).focus()}
 };
-const io=new IntersectionObserver(([x])=>{inForm=x.isIntersecting;bar()});io.observe($('reservar'));
+const io=new IntersectionObserver(l=>{for(const x of l)x.isIntersecting?vis.add(x.target.id):vis.delete(x.target.id);bar()});io.observe($('reservar'));io.observe($('inicio'));
 // Hora de Bolivia (UTC-4), sin importar dónde esté el visitante
 const b=new Date(Date.now()-4*36e5), t=b.getUTCHours()*60+b.getUTCMinutes(), on=t>=690&&t<1320;
 $('open').classList.toggle('si',on);
