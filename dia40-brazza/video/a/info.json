@@ -1,0 +1,60 @@
+{
+ "open": [
+  20,
+  817,
+  262,
+  28
+ ],
+ "cat": [
+  0,
+  1814,
+  390,
+  3266
+ ],
+ "btn": [
+  [
+   20,
+   2568,
+   115,
+   44
+  ],
+  [
+   202,
+   2978,
+   115,
+   44
+  ],
+  [
+   202,
+   4570,
+   115,
+   44
+  ]
+ ],
+ "form": [
+  20,
+  6819,
+  351,
+  627
+ ],
+ "fecha": [
+  43,
+  7065,
+  144,
+  50
+ ],
+ "personas": [
+  204,
+  6968,
+  144,
+  50
+ ],
+ "wa": [
+  43,
+  7331,
+  305,
+  52
+ ],
+ "msg": "Hola Brazza, quiero hacer una reserva.\n\nNombre: Valeria\nTipo: Rodizio\nPersonas: 4\nFecha: sábado, 26 de diciembre\nHora: 20:00\n\nSe nos antoja: Picanha al espeto, Medallones al espeto, Nachos supremos",
+ "h": 8413
+}
