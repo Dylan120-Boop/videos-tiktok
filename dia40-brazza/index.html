@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Brazza Bolivia</title>
+<meta name="claude:search" content="Página catálogo de Brazza, rodizio y churrasquería en Santa Cruz de la Sierra. Muestra las carnes, el salad bar, los postres y la carta con fotos y filtros, y arma una reserva para enviar por WhatsApp. Fondo blanco con negro, crema y rojo carne. Menú digital, sitio web de restaurante.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Brazza, rodizio y churrasquería en el Centro Comercial Las Brisas, Santa Cruz de la Sierra. Mirá el catálogo y reservá por WhatsApp.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--ink:#17120f;--soft:#5f5650;--line:#e4dfd8;--cream:#f1e3c4;--red:#9b1c1c;--pad:max(5vw,18px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,.big{font-family:"Bodoni Moda",Didot,"Bodoni MT",Georgia,serif;font-weight:500;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,52px)}
+p{margin:0;text-wrap:pretty}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;border:0;border-radius:4px;cursor:pointer;transition:background .15s,transform .15s}
+.btn:hover{background:#7d1414}.btn:active{transform:scale(.98)}
+.link{font-weight:600;text-underline-offset:5px;text-decoration-thickness:1px;display:inline-flex;align-items:center;min-height:44px}
+.wrap{max-width:1240px;margin:auto}
+section{padding:clamp(56px,8vw,112px) var(--pad)}
+
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:28px;padding:10px var(--pad);background:#fff;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto;font:700 25px/1 "Bodoni Moda",Didot,Georgia,serif}
+.brand img{height:42px;width:auto}
+nav{display:flex;gap:28px}nav a{text-decoration:none;font-weight:500;padding:10px 0}nav a:hover{color:var(--red)}
+header .btn{min-height:44px;padding:0 20px}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);padding:0;min-height:min(780px,calc(100svh - 65px))}
+.hero>div{padding:48px 5vw 48px var(--pad);align-self:center;display:grid;gap:24px;justify-items:start}
+.hero h1{font-size:clamp(40px,5.2vw,72px)}
+.hero p{font-size:18px;color:var(--soft);max-width:44ch}
+.hero>img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;min-height:0;max-height:860px}
+.acts{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center}
+.open{display:flex;align-items:center;gap:10px;font-weight:500}
+.open i{width:10px;height:10px;border-radius:50%;background:#8d857e}.open.si i{background:#2c8a4b}
+
+.sys{background:var(--cream);position:relative;overflow:hidden}
+.sys .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px 6vw;align-items:end}
+.sys .cow{align-self:end;margin-bottom:calc(-1*clamp(56px,8vw,112px));mix-blend-mode:multiply;width:100%;-webkit-mask:linear-gradient(#0000,#000 30%);mask:linear-gradient(#0000,#000 30%)}
+.sys p{max-width:56ch}
+.sys ul{list-style:none;margin:36px 0 0;padding:0}
+.sys li{display:grid;grid-template-columns:3.1em minmax(0,1fr);gap:0 24px;align-items:center;padding:18px 0;border-top:1px solid #17120f33}
+.big{font-size:clamp(48px,6vw,76px);color:var(--red);grid-column:1;width:max-content}
+.sys li{grid-template-columns:clamp(110px,13vw,170px) minmax(0,1fr)}
+
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px;margin-bottom:32px}
+.top p{color:var(--soft);margin-top:12px;max-width:52ch}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-inline:calc(-1*var(--pad));padding:4px var(--pad);scrollbar-width:none}
+.tabs button{flex:none;min-height:44px;padding:0 18px;background:#fff;border:1px solid var(--line);border-radius:4px;cursor:pointer;font-weight:500}
+.tabs button:hover{border-color:var(--ink)}.tabs [aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 20px}
+.card{display:flex;flex-direction:column}
+.card .ph{overflow:hidden;border-radius:4px;aspect-ratio:4/5;background:#eee}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.card h3{font-size:22px;margin:16px 0 6px;line-height:1.15}
+.card p{color:var(--soft);font-size:15px;line-height:1.45;margin-bottom:14px}
+.card b{display:block;margin-bottom:10px}
+.card button{margin-top:auto;align-self:start;min-height:44px;padding:0 16px;border:1px solid var(--ink);border-radius:4px;background:none;font-weight:600;font-size:15px;cursor:pointer}
+.card button:hover{background:var(--ink);color:#fff}
+.card button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.card.gr{grid-column:span 2;grid-row:span 2}
+.card.gr .ph{flex:1;aspect-ratio:auto;min-height:0;position:relative}.card.gr img{position:absolute;inset:0}
+.card.gr h3{font-size:34px}
+.card.gr button{margin-top:0}
+@media(hover:hover){.card:hover img{transform:scale(1.035)}}
+
+.fire{position:relative;padding:0;background:#120c0c;color:#fff;display:grid;min-height:min(640px,85svh)}
+.fire img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 78%}
+.fire div{position:relative;align-self:end;padding:120px var(--pad) 48px;background:linear-gradient(#0000,#120c0ce0 70%)}
+.fire h2{max-width:17ch}
+
+.ev{padding:0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);background:#fff}
+.ev img{width:100%;height:100%;object-fit:cover;min-height:420px}
+.ev div{padding:clamp(48px,6vw,96px) var(--pad) clamp(48px,6vw,96px) 5vw;align-self:center;display:grid;gap:20px;justify-items:start}
+.ev p{color:var(--soft)}
+
+.res{background:var(--cream)}
+.res .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px 6vw;align-items:start}
+.res>div>div>p{margin-top:16px;max-width:46ch}
+table{width:100%;border-collapse:collapse;margin-top:32px}
+caption{text-align:left;font-weight:600;padding-bottom:8px}
+th,td{text-align:left;vertical-align:top;padding:12px 12px 12px 0;border-top:1px solid #17120f33;font-weight:400;font-variant-numeric:tabular-nums}
+thead th{font-weight:600}td{white-space:nowrap}.big i{font:500 .62em/1 Figtree,sans-serif;vertical-align:.18em;margin-right:.06em}
+form{background:#fff;padding:clamp(22px,3vw,40px);border-radius:4px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.full{grid-column:1/-1}
+input,select{width:100%;min-height:50px;padding:0 14px;font-size:16px;font-weight:400;border:1px solid #b9b0a6;border-radius:4px;background:#fff;-webkit-appearance:none;appearance:none}
+select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2317120f' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center;padding-right:34px}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick button{min-height:44px;padding:0 14px;background:var(--cream);border:0;border-radius:4px;cursor:pointer;font-size:15px}
+.pick span{color:var(--soft);font-size:15px}
+.note{font-size:14px;color:var(--soft)}
+.err{color:var(--red);font-weight:600}
+
+.loc{padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+.loc div{padding:clamp(48px,6vw,96px) 5vw clamp(48px,6vw,96px) var(--pad);align-self:center;display:grid;gap:16px;justify-items:start}
+.loc p{font-size:18px}
+.loc img{width:100%;height:100%;max-height:640px;object-fit:cover;object-position:50% 12%}
+footer{background:var(--ink);color:#fff;padding:48px var(--pad)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+footer .brand{margin:0}footer .brand img{filter:invert(1)}
+footer nav{flex-wrap:wrap;gap:4px 28px}footer nav a:hover{color:var(--cream)}
+
+.bar{position:fixed;z-index:6;left:50%;bottom:max(16px,env(safe-area-inset-bottom));translate:-50% 0;box-shadow:0 8px 28px #0005;white-space:nowrap}
+.bar[hidden]{display:none}
+@media(max-width:860px){
+ header nav{display:none}
+ .hero,.sys .wrap,.res .wrap,.ev,.loc{grid-template-columns:minmax(0,1fr)}
+ .hero{min-height:0}.hero>img{order:-1;height:52svh;object-position:50% 25%}
+ .hero>div{padding:30px var(--pad) 44px;gap:18px}
+ .sys .cow{width:78%;margin-left:auto;margin-top:-20px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 14px}
+ .card.gr{grid-row:auto}.card.gr .ph{aspect-ratio:1;flex:none}
+ .ev div,.loc div{padding-inline:var(--pad)}.ev img{min-height:0;aspect-ratio:4/3}
+ .loc img{order:-1;aspect-ratio:1}
+}
+@media(max-width:600px){th,td{font-size:14px;padding-right:8px}}
+@media(max-width:400px){.card h3{font-size:20px}.card button{padding:0 12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#inicio"><img src="img/logo.png" alt="" width="42" height="45">BRAZZA</a>
+  <nav aria-label="Secciones"><a href="#rodizio">Rodizio</a><a href="#catalogo">Catálogo</a><a href="#eventos">Eventos</a><a href="#ubicacion">Ubicación</a></nav>
+  <a class="btn" href="#reservar">Reservar</a>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div>
+    <h1>Rodizio y churrasquería en Santa Cruz</h1>
+    <p>Más de 20 tipos de carne asada que llegan a tu mesa en espeto, cortados al momento. Con salad bar y postres hechos en casa.</p>
+    <div class="acts"><a class="btn" href="#reservar">Reservar mesa</a><a class="link" href="#catalogo">Ver el catálogo</a></div>
+    <p class="open" id="open"><i></i><span>Todos los días de 11:30 a 22:00</span></p>
+  </div>
+  <img src="img/picanha.jpg" alt="Carne jugosa en espeto, cortada en la mesa" width="862" height="1104" fetchpriority="high">
+</section>
+
+<section class="sys" id="rodizio"><div class="wrap">
+  <div>
+    <h2>Así funciona nuestro rodizio</h2>
+    <p style="margin-top:18px">Es el sistema de espeto corrido: los meseros pasan por tu mesa con cada carne y la cortan frente a vos. Lo disfrutás todas las veces que quieras.</p>
+    <ul>
+      <li><span class="big"><i>+</i>20</span><p>tipos de carnes asadas de fina selección</p></li>
+      <li><span class="big"><i>+</i>40</span><p>guarniciones en el salad bar: ensaladas, pastas, platos típicos, jamones y quesos finos</p></li>
+      <li><span class="big"><i>+</i>15</span><p>postres hechos en casa</p></li>
+    </ul>
+  </div>
+  <img class="cow" src="img/vaca.jpg" alt="" loading="lazy" width="858" height="1010">
+</div></section>
+
+<section id="catalogo"><div class="wrap">
+  <div class="top">
+    <div><h2>Catálogo</h2><p>Marcá lo que se te antoja y lo sumamos al mensaje de tu reserva. Los precios te los confirman por WhatsApp.</p></div>
+    <div class="tabs" id="tabs" role="group" aria-label="Filtrar catálogo"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="fire">
+  <img src="img/fuego.jpg" alt="Carne asándose sobre brasas encendidas" loading="lazy" width="862" height="1225">
+  <div><h2 class="wrap" style="margin-left:0">Selección, fuego y la tradición del auténtico rodizio</h2></div>
+</section>
+
+<section class="ev" id="eventos">
+  <img src="img/mesa.jpg" alt="Mesa larga servida para un grupo" loading="lazy" width="862" height="680">
+  <div>
+    <h2>Reservas corporativas y celebraciones</h2>
+    <p>Mesas para tu equipo, cumpleaños y cenas de fin de año. Contanos la fecha y cuántas personas son, y el equipo de Brazza coordina con vos.</p>
+    <a class="btn" href="#reservar" id="evBtn">Consultar por un evento</a>
+  </div>
+</section>
+
+<section class="res" id="reservar"><div class="wrap">
+  <div>
+    <h2>Reservá tu mesa</h2>
+    <p>Completá los datos y se abre WhatsApp con el mensaje listo. La reserva queda hecha cuando el restaurante te responde.</p>
+    <table>
+      <caption>Horarios de atención</caption>
+      <thead><tr><th scope="col">Días</th><th scope="col">Rodizio</th><th scope="col">Churrasquería</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Lunes a viernes</th><td>11:30 a 15:00<br>18:30 a 22:00</td><td>11:30 a 22:00</td></tr>
+        <tr><th scope="row">Fines de semana y feriados</th><td>11:30 a 15:30<br>18:30 a 22:00</td><td>11:30 a 22:00</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <form id="form" novalidate>
+    <label class="full">Tu nombre<input id="nombre" autocomplete="name" placeholder="Nombre y apellido"></label>
+    <label>Qué querés<select id="tipo"><option>Rodizio</option><option>Churrasquería</option><option>Evento o empresa</option></select></label>
+    <label>Personas<input id="personas" type="number" inputmode="numeric" min="1" max="200" value="2"></label>
+    <label>Fecha<input id="fecha" type="date"></label>
+    <label>Hora<select id="hora"></select></label>
+    <div class="full"><b style="font-size:15px;font-weight:600;display:block;margin-bottom:8px">Se te antoja</b><div class="pick" id="pick"></div></div>
+    <a class="btn full" id="wa" target="_blank" rel="noopener" href="https://wa.me/59169223333">Enviar por WhatsApp</a>
+    <p class="full note" id="nota" role="status">También podés escribir directo al 692 23333.</p>
+  </form>
+</div></section>
+
+<section class="loc" id="ubicacion">
+  <div>
+    <h2>Estamos en Las Brisas</h2>
+    <p>Centro Comercial Las Brisas<br>Santa Cruz de la Sierra, Bolivia</p>
+    <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Brazza+Centro+Comercial+Las+Brisas+Santa+Cruz+de+la+Sierra">Cómo llegar</a>
+  </div>
+  <img src="img/muro.jpg" alt="Muro de piedra con el letrero iluminado de Brazza" loading="lazy" width="862" height="1008">
+</section>
+</main>
+
+<footer><div class="wrap">
+  <a class="brand" href="#inicio"><img src="img/logo.png" alt="" width="42" height="45">BRAZZA</a>
+  <nav aria-label="Contacto"><a target="_blank" rel="noopener" href="https://www.instagram.com/brazzabolivia/">Instagram @brazzabolivia</a><a target="_blank" rel="noopener" href="https://wa.me/59169223333">WhatsApp 692 23333</a></nav>
+</div></footer>
+<a class="btn bar" id="bar" href="#reservar" hidden></a>
+
+<script>
+{
+// Para mostrar precios, agregá p: 120 (en Bs) al producto.
+const WA='59169223333', R='Rodizio', S='Salad bar y postres', C='Churrasquería y bar';
+const items=[
+ {n:'Picanha al espeto',d:'Dorada por fuera, rosada por dentro. Se corta en tu mesa.',i:'picanha',c:R,g:1},
+ {n:'Costilla al fuego',d:'Asada lento junto a las brasas.',i:'costilla',c:R},
+ {n:'Medallones al espeto',d:'Bocados jugosos, directo de la parrilla.',i:'bacon',c:R},
+ {n:'Corte al punto',d:'Elegí tu término y el mesero corta tu porción.',i:'rosado',c:R},
+ {n:'Espetos a la brasa',d:'La secuencia de carnes, girando sobre el fuego.',i:'parrilla',c:R},
+ {n:'Salad bar',d:'Más de 40 opciones entre ensaladas, pastas y platos típicos.',i:'salad',c:S},
+ {n:'Quesos y jamones',d:'Mesa de fiambres, quesos finos y panes.',i:'quesos',c:S},
+ {n:'Postres de la casa',d:'Tortas, flan, vasitos y fruta. Más de 15 opciones.',i:'postres',c:S},
+ {n:'Corte con romero',d:'Servido en plancha caliente con sal gruesa.',i:'tabla',c:C},
+ {n:'Corte al Josper',d:'Cocción a la brasa en horno Josper.',i:'corte',c:C},
+ {n:'Nachos supremos',d:'Con carne, pico de gallo, salsa y limón.',i:'nachos',c:C},
+ {n:'Hamburguesa con papas',d:'Con queso, papas fritas y salsas.',i:'burger',c:C},
+ {n:'Cócteles y vinos',d:'Para acompañar el corte o brindar.',i:'spritz',c:C}];
+const $=i=>document.getElementById(i), KEY='brazza-reserva', NOTA='También podés escribir directo al 692 23333.';
+let sel=new Set(), cat='Todo';
+const pad=n=>String(n).padStart(2,'0'), iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const fields=['nombre','tipo','personas','fecha','hora'];
+
+function grid(){
+ $('tabs').innerHTML=['Todo',R,S,C].map(c=>`<button type="button" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join('');
+ $('grid').innerHTML=items.map((x,k)=>cat!=='Todo'&&x.c!==cat?'':`<article class="card${x.g&&cat==='Todo'?' gr':''}"><div class="ph"><img src="img/${x.i}.jpg" alt="${x.n}" loading="lazy"></div><h3>${x.n}</h3><p>${x.d}</p>${x.p?`<b>Bs ${x.p}</b>`:''}<button type="button" data-k="${k}" aria-pressed="${sel.has(k)}" aria-label="${sel.has(k)?'Quitar':'Agregar'} ${x.n}">${sel.has(k)?'Agregado':'Se me antoja'}</button></article>`).join('');
+}
+function hours(){
+ const [y,m,d]=$('fecha').value.split('-').map(Number), dow=y?new Date(y,m-1,d).getDay():1, we=dow===0||dow===6, old=$('hora').value;
+ // último turno: una hora antes del cierre
+ const rng=$('tipo').value===R?[[690,we?870:840],[1110,1260]]:[[690,1260]];
+ const now=new Date(), min=$('fecha').value===iso(now)?now.getHours()*60+now.getMinutes():0;
+ const o=[];for(const [a,b] of rng)for(let t=a;t<=b;t+=30)if(t>min)o.push(pad(t/60|0)+':'+pad(t%60));
+ $('hora').innerHTML=o.length?o.map(t=>`<option>${t}</option>`).join(''):'<option value="">Sin turnos hoy</option>';
+ $('hora').value=o.includes(old)?old:o.includes('20:00')?'20:00':(o[0]||'');
+}
+function sync(){
+ const f=$('fecha').value, [y,m,d]=f.split('-').map(Number);
+ const dia=f?new Date(y,m-1,d).toLocaleDateString('es-BO',{weekday:'long',day:'numeric',month:'long'}):'';
+ const L=['Hola Brazza, quiero hacer una reserva.','','Nombre: '+$('nombre').value.trim(),'Tipo: '+$('tipo').value,'Personas: '+$('personas').value,'Fecha: '+dia,'Hora: '+$('hora').value];
+ if(sel.size)L.push('','Se nos antoja: '+[...sel].map(k=>items[k].n).join(', '));
+ $('wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(L.join('\n'));
+ $('pick').innerHTML=sel.size?[...sel].map(k=>`<button type="button" data-k="${k}" aria-label="Quitar ${items[k].n}">${items[k].n} ×</button>`).join(''):'<span>Todavía no marcaste nada del catálogo. Es opcional.</span>';
+ $('bar').textContent=`Reservar con ${sel.size} ${sel.size===1?'antojo':'antojos'}`;
+ bar();
+ try{localStorage.setItem(KEY,JSON.stringify({sel:[...sel].map(k=>items[k].i),f:Object.fromEntries(fields.map(i=>[i,$(i).value]))}))}catch{}
+}
+let inForm=false;
+function bar(){$('bar').hidden=!sel.size||inForm}
+function toggle(k){sel.has(k)?sel.delete(k):sel.add(k);
+ const b=$('grid').querySelector(`[data-k="${k}"]`);
+ if(b){const on=sel.has(k);b.setAttribute('aria-pressed',on);b.textContent=on?'Agregado':'Se me antoja';b.setAttribute('aria-label',(on?'Quitar ':'Agregar ')+items[k].n)}
+ sync()}
+
+const hoy=new Date();$('fecha').min=iso(hoy);
+const next=new Date(hoy);if(hoy.getHours()>=20)next.setDate(next.getDate()+1);
+$('fecha').value=iso(next);
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s){sel=new Set(s.sel.map(i=>items.findIndex(x=>x.i===i)).filter(k=>k>=0));
+ for(const i of ['nombre','tipo','personas'])if(s.f[i])$(i).value=s.f[i];
+ if(s.f.fecha>=iso(next))$('fecha').value=s.f.fecha;hours();if(s.f.hora&&[...$('hora').options].some(o=>o.value===s.f.hora))$('hora').value=s.f.hora}}catch{}
+hours();grid();sync();
+
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;grid();$('tabs').querySelector('[aria-pressed=true]').focus({preventScroll:true})}};
+$('grid').onclick=$('pick').onclick=e=>{const b=e.target.closest('[data-k]');if(b)toggle(+b.dataset.k)};
+$('form').onsubmit=e=>e.preventDefault();
+$('form').addEventListener('input',e=>{$('nota').className='full note';$('nota').textContent=NOTA;if(['fecha','tipo'].includes(e.target.id))hours();sync()});
+$('evBtn').onclick=()=>{$('tipo').value='Evento o empresa';hours();sync()};
+$('wa').onclick=e=>{
+ const bad=!$('nombre').value.trim()?['nombre','Falta tu nombre.']:!(+$('personas').value>0)?['personas','Indicá cuántas personas son.']:!$('fecha').value||$('fecha').value<iso(new Date())?['fecha','Elegí una fecha desde hoy.']:!$('hora').value?['fecha','Hoy ya no quedan turnos. Elegí otro día.']:null;
+ $('nota').className='full note'+(bad?' err':'');
+ $('nota').textContent=bad?bad[1]:NOTA;
+ if(bad){e.preventDefault();$(bad[0]).focus()}
+};
+const io=new IntersectionObserver(([x])=>{inForm=x.isIntersecting;bar()});io.observe($('reservar'));
+// Hora de Bolivia (UTC-4), sin importar dónde esté el visitante
+const b=new Date(Date.now()-4*36e5), t=b.getUTCHours()*60+b.getUTCMinutes(), on=t>=690&&t<1320;
+$('open').classList.toggle('si',on);
+$('open').lastElementChild.textContent=on?'Abierto ahora, hasta las 22:00':t<690?'Hoy abrimos a las 11:30':'Cerrado ahora. Abrimos mañana a las 11:30';
+}
+</script>
+</body>
+</html>
