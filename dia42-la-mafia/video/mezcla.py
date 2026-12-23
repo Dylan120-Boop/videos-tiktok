@@ -8,7 +8,7 @@ def pon(n,t,v):
     a=rd(f'{D}/{n}.mp3');a/=abs(a).max();m=np.abs(a).max(1);p=int(np.argmax(m>.7));i=int(t*SR)-p
     if i<0:a=a[-i:];i=0
     a=a[:N-i];fx[i:i+len(a)]+=a*v
-for n,t,v in [('impact-bass-1',.05,.35),('whoosh',3.95,.3),('whoosh-short',7.5,.3),('impact-bass-1',11.47,.5),('whoosh',12.6,.22),('whoosh-short',14.85,.2),('whoosh-short',15.18,.2),
+for n,t,v in [('impact-bass-1',.05,.35),('whoosh',3.95,.3),('whoosh-short',7.5,.3),('impact-bass-1',8.68,.6),('impact-bass-1',9.36,.6),('impact-bass-1',11.47,.5),('whoosh',12.6,.22),('whoosh-short',14.85,.2),('whoosh-short',15.18,.2),
  ('click',16.6,.2),('whoosh-short',18.25,.2),('whoosh',22.3,.25),('pop',25.95,.3),('pop',26.67,.3),('pop',27.47,.3),('impact-bass-1',28.8,.45),('whoosh',29.6,.28),('impact-bass-1',37.3,.5),('whoosh-short',38.6,.25),('pop',40.2,.25),
  ('impact-bass-1',41.5,.3),('whoosh',42.6,.25),('click',44,.3),('click',44.45,.25),('whoosh',48.9,.25),('click',50.45,.4),('whoosh-short',51.75,.25),('whoosh-short',53.05,.25),('click',54.47,.5),('impact-bass-1',55.3,.3),('whoosh',56.6,.22),
  ('pop',57.95,.25),('pop',58.7,.25),('pop',59.65,.25),('impact-bass-1',64.15,.35),('notification',66.65,.2),('impact-bass-1',69.25,.4)]: pon(n,t,v)

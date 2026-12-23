@@ -28,10 +28,15 @@ const diario=(h2,foto)=>`<div class="diario c"><div class="cab">El Día 42</div>
 E.push({a:3.75,b:12.75,build(s){s.style.background='#c9c9c7';s.r=el(s,`<svg viewBox="0 0 1080 1920" width="1080" height="1920" style="left:0;top:0"><g>${[...Array(24)].map((_,i)=>`<path d="M540 740L${540+1900*Math.cos(i*Math.PI/12)} ${740+1900*Math.sin(i*Math.PI/12)}L${540+1900*Math.cos((i+.5)*Math.PI/12)} ${740+1900*Math.sin((i+.5)*Math.PI/12)}Z" fill="#fff"/>`).join('')}</g></svg>`);
  s.a1=el(s,diario('Una de las más conocidas de Santa Cruz','<div class="pic" style="height:560px;background-image:url(a/img/trama.png);background-position:50% 30%"></div>'));
  s.a2=el(s,diario('Mini Tony y Kamikaze pasaron por sus sillones',`<div style="height:480px;background:repeating-linear-gradient(90deg,#0b0b0b 0 26px,#e9e9e7 26px 52px);display:grid;place-items:center"><div style="width:430px;height:430px;border-radius:50%;background:#e9e9e7;display:grid;place-items:center"><svg viewBox="0 0 400 600" height="370"><use href="#silla" fill="#0b0b0b"/></svg></div></div>`));
+ s.me=['minitony','kamikaze'].map(n=>el(s,`<div class="c" style="width:1000px;height:850px;background:#fff;padding:22px;box-shadow:0 34px 90px #000b"><div class="pic" style="width:956px;height:806px;background-image:url(a/img/meme-${n}.jpg)"></div></div>`));
  s.n=el(s,'<div style="inset:0;background:#000"></div>');s.h=el(s,'<div style="left:-60px;top:0;width:1200px;height:1500px;background:radial-gradient(closest-side,#fff 0,#d8d8d8 34%,#0000 100%)"></div>');s.l=el(s,logo(900,'#000'))},
  draw(s,t){s.r.style.transformOrigin='540px 740px';s.r.style.transform=`rotate(${t*7}deg)`;
  const k=out(P(t,3.75,.85));C(s.a1,540,720,mix(.05,1,k)*(1+P(t,4.6,2.8)*.03),mix(-800,-3,k));
  const j=out(P(t,7.3,.8));C(s.a2,540,735,mix(.05,1,j)*(1+P(t,8.1,2.4)*.03),mix(760,4,j),t>=7.3?1:0);
+ /* memes: Mini Tony cae grande; al nombrar a Kamikaze sube y deja lugar */
+ const q=out(P(t,9.24,.26)),pu=a=>1+.05*Math.exp(-(t-a)*9)*Math.cos((t-a)*38),sh=a=>t>a&&t<a+.2?Math.sin(t*150)*8:0;
+ C(s.me[0],mix(540,500,q)+sh(8.72),mix(760,475,q),mix(1.7,1,out(P(t,8.56,.16)))*mix(1,.69,q)*pu(8.72),mix(-4,-5,q),t>=8.56?1:0);
+ C(s.me[1],580+sh(9.4),1010,mix(1.5,.69,out(P(t,9.24,.16)))*pu(9.4),4,t>=9.24?1:0);
  s.n.style.opacity=ve(t,10.36,.14);const p=prende(t,11.42);s.h.style.opacity=p;C(s.l,540,745,1,0,t>11.42?1:0)}});
 
 /* 3. Arte óptico, perspectiva de tubos y plano del logo */
