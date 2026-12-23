@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Sueroterapia IV Therapy Lounge</title>
+<meta name="claude:search" content="Página web de demostración para un centro de sueroterapia y enfermería. Muestra los sueros como bolsas de colores colgadas de un riel dorado, con filtros, buscador y ficha de cada uno, los servicios de enfermería con foto y una reserva que arma el mensaje de WhatsApp. Catálogo web, landing page, menú de servicios.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Sueroterapia y enfermería en Ventura Mall, 2.º piso, Spacio Médico, y a domicilio. Elige tu servicio y reserva por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--teal:#00474d;--deep:#00343a;--mar:#f7ebe3;--gold:#c8963a;--gold2:#f0d08a;--ink:#0d3338;--mut:#48666a;--wa:#0b7a45;--c:#25b4e8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Jost,"Trebuchet MS",sans-serif;overflow-x:clip}
+body:has(dialog[open]){overflow:hidden}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:700;line-height:1.06;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,7vw,84px);letter-spacing:-.015em}h2{font-size:clamp(33px,4.6vw,50px)}
+p{margin:0;max-width:62ch}img{max-width:100%;height:auto;display:block}a{color:inherit}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.in{width:min(1240px,100% - 36px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:10px 24px;border:0;border-radius:99px;background:var(--gold2);color:var(--deep);font-weight:600;text-decoration:none;text-align:center}
+.btn:hover{background:#ffe2a3}.btn.wa{background:var(--wa);color:#fff}.btn.wa:hover{background:#096538}
+.btn svg{width:22px;height:22px;flex:none;fill:currentColor}
+/* cabecera */
+header{position:sticky;top:0;z-index:5;background:var(--teal);color:#fff}
+header .in{display:flex;align-items:center;gap:26px;min-height:66px}
+.logo{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none;font:700 21px/1 "Playfair Display",Georgia,serif;color:var(--gold2)}
+.logo svg{width:32px;height:40px}.logo small{display:block;font:500 13px/1.4 Jost,sans-serif;color:#fff}
+nav{display:flex;gap:24px}nav a{text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--gold)}
+header .btn{min-height:44px;padding:6px 18px}
+/* portada */
+.hero{background:var(--teal);color:#fff;overflow:clip;position:relative}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:20px;min-height:min(690px,calc(100svh - 66px))}
+.say{align-self:center;padding:44px 0 56px}
+.say>p{font-size:20px;margin:18px 0 26px;max-width:36ch;color:#e4f1f1}
+.pick{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px;padding:0;border:0}
+.pick legend{padding:0;margin-bottom:10px;font-weight:500}
+.pick button{display:flex;align-items:center;gap:9px;min-height:46px;padding:6px 17px 6px 11px;border:1.5px solid #ffffff59;border-radius:99px;background:none;color:#fff}
+.pick button::before{content:"";width:17px;height:17px;border-radius:50% 0 50% 50%;transform:rotate(-45deg);background:var(--k)}
+.pick button:hover{border-color:#fff}.pick [aria-pressed=true]{background:#fff;color:var(--deep);border-color:#fff}
+.cta{display:flex;flex-wrap:wrap;gap:12px}.cta .ln{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px var(--gold2)}.cta .ln:hover{background:#ffffff1c}
+.stage{position:relative;display:grid;justify-items:center;align-content:start;background:radial-gradient(closest-side at 50% 44%,color-mix(in srgb,var(--c) 62%,transparent),transparent);transition:--c .5s}
+.stage>svg{height:100%;max-height:690px;width:100%;position:absolute;inset:0}
+.liq{fill:var(--c);transition:fill .6s}
+@media(prefers-reduced-motion:no-preference){.wave{animation:w 5s linear infinite}@keyframes w{to{transform:translateX(-120px)}}.drop{animation:d 1.7s ease-in infinite}@keyframes d{0%{transform:translateY(-6px);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translateY(26px);opacity:0}}html{scroll-behavior:smooth}}
+/* datos */
+.facts{background:var(--gold2);color:var(--deep)}
+.facts .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 34px;padding:15px 0;font-weight:500}
+.facts a{text-underline-offset:4px}
+section{padding:clamp(52px,7vw,92px) 0}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 40px;margin-bottom:26px}
+.top p{margin-top:12px;color:var(--mut)}
+.find{width:min(320px,100%)}label{font-weight:500}
+input,select{width:100%;min-height:50px;border:1.5px solid #8fa9ab;border-radius:10px;background:#fff;padding:8px 14px;font-size:17px;margin-top:5px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:34px}
+.tabs button{min-height:44px;padding:6px 18px;border-radius:99px;border:1.5px solid var(--teal);background:none}
+.tabs button:hover{background:var(--mar)}.tabs [aria-pressed=true]{background:var(--teal);color:#fff}
+/* riel */
+#sueros{background:linear-gradient(#fff,var(--mar))}
+.rail{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));row-gap:38px;margin:0;padding:0;list-style:none}
+.rail li{position:relative;padding-top:10px}
+.rail li::before{content:"";position:absolute;inset:0 0 auto;height:10px;background:linear-gradient(#f8e3ad,#c8963a 55%,#8d6120)}
+.rail button{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;padding:0 10px 8px;border:0;background:none;text-align:center}
+.rail svg{width:118px;height:196px;margin-top:-5px;transform-origin:50% 0;transition:transform .35s}
+.rail button:hover svg{transform:rotate(-3deg)}
+.rail b{font:italic 700 20px/1.15 "Playfair Display",Georgia,serif;margin-top:8px}
+.rail span{font-size:15px;line-height:1.35;color:var(--mut);margin-top:5px}
+.none{padding:30px 0}
+/* enfermeria */
+#enfermeria{background:var(--teal);color:#fff}#enfermeria .top p{color:#d5e6e6}
+.nur{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.nur button{position:relative;height:330px;padding:0;border:0;border-radius:6px;overflow:hidden;background:var(--deep);color:#fff;text-align:left}
+.nur img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.nur button:hover img{transform:scale(1.04)}
+.nur div{position:absolute;inset:auto 0 0;padding:70px 16px 15px;background:linear-gradient(transparent,#00343af2 62%)}
+.nur b{display:block;font:italic 700 23px/1.1 "Playfair Display",Georgia,serif}.nur span{display:block;font-size:15px;line-height:1.35;margin-top:5px}
+.nur .home{grid-column:span 2;grid-row:1/3;grid-column-end:-1;height:auto}.nur .home b{font-size:36px}.nur .home span{font-size:17px}
+.nur button:last-child{grid-column:span 2}.nur button:last-child img{object-position:50% 45%}
+/* cuidado */
+.care{padding:0;background:var(--mar)}
+.care .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(26px,5vw,72px);align-items:center}
+.care img{align-self:end;width:100%;max-height:560px;object-fit:cover;object-position:50% 20%}
+.care ul{padding:0;margin:22px 0 0;list-style:none}.care li{padding:13px 0;border-top:1px solid #d9b88f}
+.care .t{padding:48px 0}
+/* reserva */
+.book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);gap:clamp(26px,4vw,60px);align-items:start}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.w{grid-column:1/-1}
+fieldset{border:0;padding:0;margin:0}fieldset legend{font-weight:500;padding:0;margin-bottom:6px}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.seg label{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 14px;border:1.5px solid #8fa9ab;border-radius:10px;line-height:1.25;cursor:pointer}
+.seg label:has(:checked){border-color:var(--teal);background:#e2f1f0;box-shadow:inset 0 0 0 1px var(--teal)}
+.seg input{width:20px;min-height:20px;height:20px;margin:0;flex:none;accent-color:var(--teal)}
+.qr{display:grid;grid-template-columns:128px minmax(0,1fr);gap:18px;align-items:center;background:var(--mar);border-radius:10px;padding:16px}.qr[hidden]{display:none}
+.qr svg{width:128px;height:128px}.qr p{font-size:16px}
+.tel{background:var(--deep);border-radius:26px;padding:12px;position:sticky;top:86px}
+.tel header{all:unset;display:block;color:#fff;padding:8px 12px 14px;font-weight:600}.tel header small{display:block;font-weight:400;font-size:15px}
+.chat{background:#e9ded3;border-radius:16px;padding:22px 14px 14px;display:grid;gap:18px}
+.bub{justify-self:end;max-width:94%;background:#d9fdd3;border-radius:14px 3px 14px 14px;padding:12px 15px;white-space:pre-line;overflow-wrap:anywhere}
+.chat .btn{width:100%}.chat small{font-size:14px;color:#46575a;text-align:center}
+/* pie */
+footer{background:var(--deep);color:#fff;padding:54px 0 96px}
+footer .in{display:grid;grid-template-columns:210px minmax(0,1fr) minmax(0,1fr);gap:34px 48px}
+footer img{border-radius:6px}footer h2{font-size:28px;color:var(--gold2);margin-bottom:12px}footer a{display:inline-block;padding:5px 0;text-underline-offset:4px}
+footer .big{font-size:27px;font-weight:600;text-decoration:none}footer .s{font-size:15px;color:#c6dada;grid-column:1/-1;max-width:90ch;border-top:1px solid #ffffff33;padding-top:20px}
+.fab{position:fixed;right:16px;bottom:16px;z-index:4;box-shadow:0 5px 18px #00343a66;transition:opacity .2s,visibility .2s}.fab.off{opacity:0;visibility:hidden}
+/* ficha */
+dialog{width:min(820px,100% - 24px);max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:14px;background:#fff;color:var(--ink);overflow:auto}
+dialog::backdrop{background:#00252ac9}
+.f{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1fr)}
+.pic{background:color-mix(in srgb,var(--c) 30%,#fff);display:grid;place-items:start center;min-height:100%}
+.pic svg{width:min(230px,80%);height:auto;margin-bottom:20px}.pic img{width:100%;height:100%;object-fit:cover}
+.d{padding:30px 28px 28px;display:grid;gap:16px;align-content:start}.d h2{font-size:36px;padding-right:40px}.d h3{font:600 17px Jost,sans-serif;margin-bottom:8px}
+.d ul{display:flex;flex-wrap:wrap;gap:7px;margin:0;padding:0;list-style:none}.d li{padding:4px 13px;border-radius:99px;background:#e2f1f0}
+.note{background:var(--mar);padding:13px 16px;border-radius:8px;font-size:16px}
+.x{position:absolute;right:12px;top:12px;width:44px;height:44px;border:0;border-radius:50%;background:var(--teal);color:#fff;font-size:24px;line-height:1}
+@media(max-width:940px){nav{display:none}.nur{grid-template-columns:repeat(2,minmax(0,1fr))}.nur .home{grid-column:1/-1;grid-row:auto;height:340px}.nur button{height:270px}.nur button:last-child{grid-column:1/-1}.book{grid-template-columns:1fr}.tel{position:static}}
+@media(max-width:640px){
+.hero .in{grid-template-columns:minmax(0,1fr) 138px;gap:6px;min-height:0}.say{display:contents}.say h1{align-self:end;padding-top:32px}.say>p{grid-row:2;font-size:18px;margin:12px 0 20px}.stage{grid-column:2;grid-row:1/3;overflow:visible}.stage>svg{left:0;width:146px;height:100%}
+.pick,.cta{grid-column:1/-1}.pick{margin-bottom:22px}.cta{padding-bottom:36px}.cta .btn{flex:1 1 100%}
+header .btn{display:none}.facts .in{display:grid}
+.rail{grid-template-columns:repeat(2,minmax(0,1fr))}.top .find{width:100%}
+.care .in{grid-template-columns:1fr;gap:0}.care .t{padding:44px 0 28px}.care img{max-height:400px}
+form,.seg{grid-template-columns:1fr}.qr{grid-template-columns:96px minmax(0,1fr)}.qr svg{width:96px;height:96px}
+footer .in{grid-template-columns:1fr}footer img{width:150px}
+.f{grid-template-columns:1fr}.pic svg{width:120px;margin-bottom:8px}.pic img{height:210px}.nur b{font-size:20px}}
+@media(max-width:360px){h1{font-size:38px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<clipPath id="bg"><path d="M22 52Q22 38 36 36H84Q98 38 98 52V138Q98 154 84 158L68 163H52L36 158Q22 154 22 138Z"/></clipPath>
+<linearGradient id="au" x2="0" y2="1"><stop stop-color="#f8e3ad"/><stop offset=".5" stop-color="#d3a044"/><stop offset="1" stop-color="#93661f"/></linearGradient>
+<linearGradient id="gl"><stop stop-color="#fff" stop-opacity=".62"/><stop offset=".2" stop-color="#fff" stop-opacity=".06"/><stop offset=".78" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#00252a" stop-opacity=".2"/></linearGradient>
+<symbol id="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.500 0-3-.4-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.2-.4.7-1.300v-.4l-.8-1.900c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.8.9-1.100 1.900-.6 3.200a11 11 0 0 0 4.500 4.600c2.100.9 2.500.7 3 .7.6-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.1-1.200l-.5-.2Z"/></symbol>
+<symbol id="mk" viewBox="0 0 40 50"><path d="M4 46V21a16 16 0 0 1 32 0v25" fill="none" stroke="url(#au)" stroke-width="3"/><rect x="11" y="15" width="18" height="24" rx="5" fill="none" stroke="url(#au)" stroke-width="2.500"/><path d="M13 27h14v7q0 3-3 3h-8q-3 0-3-3Z" fill="#4fd0d8"/><path d="M20 20q5 7 5 10a5 5 0 0 1-10 0q0-3 5-10Z" fill="none" stroke="url(#au)" stroke-width="2"/><path d="M20 39v7" stroke="url(#au)" stroke-width="3"/></symbol>
+</defs></svg>
+
+<header><div class="in">
+<a class="logo" href="#inicio"><svg aria-hidden="true"><use href="#mk"/></svg><span>Sueroterapia<small>IV Therapy Lounge</small></span></a>
+<nav aria-label="Secciones"><a href="#sueros">Sueros</a><a href="#enfermeria">Enfermería</a><a href="#reserva">Reservar</a><a href="#contacto">Contacto</a></nav>
+<a class="btn" href="#reserva">Reservar cita</a>
+</div></header>
+
+<main id="inicio">
+<div class="hero"><div class="in">
+<div class="say"><h1>Encuentra tu suero</h1>
+<p>Sueroterapia y enfermería en Ventura Mall o en tu casa, con valoración previa.</p>
+<fieldset class="pick"><legend>¿Qué te interesa?</legend></fieldset>
+<div class="cta"><button class="btn" id="hgo"></button><a class="btn ln" href="#sueros">Ver los 26 sueros</a></div></div>
+<div class="stage" id="stage"></div>
+</div></div>
+<div class="facts"><div class="in"><span>Ventura Mall, 2.º piso, Spacio Médico</span><span>Atención de 8:00 a 20:00</span><a href="#enfermeria">También a domicilio</a></div></div>
+
+<section id="sueros"><div class="in">
+<div class="top"><div><h2>Nuestros sueros</h2><p>Toca una bolsa para ver sus componentes y pedirla.</p></div>
+<div class="find"><label for="q">Buscar por nombre o componente</label><input id="q" type="search" placeholder="Ej.: magnesio" autocomplete="off"></div></div>
+<div class="tabs" id="tabs" role="group" aria-label="Filtrar sueros"></div>
+<ul class="rail" id="rail"></ul><p class="none" id="none" role="status"></p>
+</div></section>
+
+<section id="enfermeria"><div class="in">
+<div class="top"><div><h2>Enfermería y domicilio</h2><p>Servicios sujetos a valoración previa y disponibilidad.</p></div></div>
+<div class="nur" id="nur"></div>
+</div></section>
+
+<section class="care"><div class="in">
+<div class="t"><h2>Antes de tu sesión, conversamos</h2>
+<ul><li>Cuéntanos tus antecedentes, alergias y los medicamentos o suplementos que tomas.</li><li>Trae tus análisis si los tienes: ayudan a decidir si un suero está indicado para ti.</li><li>Personal calificado revisa la composición y se encarga de la aplicación.</li><li>Los sueros no reemplazan tu tratamiento médico y los resultados no están garantizados.</li></ul></div>
+<img src="img/atencion.jpg" alt="Enfermera atendiendo a una paciente durante una sesión de suero" loading="lazy" width="668" height="779">
+</div></section>
+
+<section id="reserva"><div class="in">
+<div class="top"><div><h2>Reserva por WhatsApp</h2><p>Completa tus datos y el mensaje se escribe solo.</p></div></div>
+<div class="book"><form id="fm">
+<div class="w"><label for="fs">Servicio</label><select id="fs"></select></div>
+<fieldset class="w"><legend>¿Dónde te atendemos?</legend><div class="seg"><label><input type="radio" name="l" id="fl1" value="En Ventura Mall" checked>En Ventura Mall</label><label><input type="radio" name="l" id="fl2" value="A domicilio">A domicilio</label></div></fieldset>
+<div class="w"><label for="fn">Tu nombre</label><input id="fn" autocomplete="name" maxlength="60"></div>
+<div><label for="fd">Día preferido</label><input id="fd" type="date"></div>
+<div><label for="fh">Hora preferida</label><select id="fh"></select></div>
+<fieldset class="w"><legend>Pago</legend><div class="seg"><label><input type="radio" name="p" id="fp1" value="0" checked>Primero quiero consultar</label><label><input type="radio" name="p" id="fp2" value="1">Ya pagué por QR</label></div></fieldset>
+<div class="w qr" id="qr" hidden><svg viewBox="0 0 128 128" role="img" aria-label="Espacio reservado para el código QR"><rect width="128" height="128" rx="8" fill="#fff"/><g fill="none" stroke="#00474d" stroke-width="7"><path d="M12 40V12h28M88 12h28v28M116 88v28H88M40 116H12V88"/></g><text x="64" y="60" text-anchor="middle" font-size="17" font-weight="600" fill="#00474d">Aquí va</text><text x="64" y="81" text-anchor="middle" font-size="17" font-weight="600" fill="#00474d">tu QR</text></svg>
+<p><b>Espacio de muestra.</b> Aquí irá el QR de cobro del centro. Tu cliente paga, envía el comprobante por WhatsApp y ustedes lo revisan antes de confirmar.</p></div>
+</form>
+<div class="tel"><header>Sueroterapia IV Therapy Lounge<small>WhatsApp 79894168</small></header>
+<div class="chat"><div class="bub" id="bub" aria-live="polite"></div><a class="btn wa" id="send" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Abrir en WhatsApp</a><small>La cita queda confirmada cuando el centro te responde.</small></div></div>
+</div></div></section>
+</main>
+
+<footer id="contacto"><div class="in">
+<img src="img/logo.jpg" alt="Logo de Sueroterapia IV Therapy Lounge" loading="lazy" width="900" height="900">
+<div><h2>Escríbenos</h2><a class="big" href="https://wa.me/59179894168" target="_blank" rel="noopener">79894168</a><br><a class="big" href="https://wa.me/59177336651" target="_blank" rel="noopener">77336651</a><p>Ambos números tienen WhatsApp.</p></div>
+<div><h2>Visítanos</h2><p>Ventura Mall, 2.º piso, Spacio Médico<br>Atención de 8:00 a 20:00</p><a href="https://www.google.com/maps/search/?api=1&query=Ventura+Mall+Santa+Cruz+Bolivia" target="_blank" rel="noopener">Cómo llegar</a></div>
+<p class="s">Información general del catálogo del centro; no reemplaza una consulta médica. La terapia intravenosa requiere valoración e indicación individual. Página de demostración hecha por Pixel Studio Bolivia.</p>
+</div></footer>
+<a class="btn wa fab off" href="https://wa.me/59179894168?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20servicios." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a>
+<dialog id="dlg" closedby="any" aria-labelledby="dt"></dialog>
+
+<script>{
+const $=i=>document.getElementById(i),WA='59179894168';
+const A='#22b1ea',Y='#f7b90f',P='#e0379f',V='#b13fd0',R='#d3172a',B='#1577dd';
+// [nombre, frase, categoría, color, sigla en la bolsa, componentes, nota]
+const S=[
+['Hidratación','Reposición, equilibrio y bienestar',0,A,'H₂O','Solución salina,Electrolitos,Complejo B,Vitamina B12,Vitamina C','La vía intravenosa se reserva para cuando está indicada. A veces basta con hidratarse por vía oral.'],
+['Reposición de electrolitos','Sodio, potasio, magnesio y más',0,'#1596e0','Na K','Sodio,Potasio,Magnesio,Cloruro,Calcio','La reposición depende de tus niveles de cada electrolito y de tu función renal y cardíaca.'],
+['Posfiesta 360','Para el día después',0,Y,'360','','No cura la resaca ni revierte una intoxicación alcohólica.'],
+['Multivitamínico y minerales','Vitaminas y minerales en una sesión',0,'#fb9d0b','C B Mg','Vitamina C,Complejo B,Magnesio,Calcio,Vitamina B12,Potasio','Antes se evalúa si realmente necesitas suplementación y cómo están tus minerales.'],
+['Corrección de déficit de B12','Para déficit confirmado de B12',0,P,'B12','Vitamina B12 (cianocobalamina),Complejo B (B1\u200a, B6 y B5),Magnesio','Primero hay que confirmar el déficit y su causa.'],
+['Anti-anémico','Hierro y vitamina B12',0,R,'Fe','Hierro,Vitamina B12','La anemia requiere un diagnóstico de su causa. El tratamiento depende de tus análisis.'],
+['Antioxidante y regenerativo','Vitamina C de alta pureza',1,'#ffa814','C','Vitamina C (ácido ascórbico)','El nombre es comercial: no implica una regeneración de tejidos demostrada.'],
+['PAAC (Mega C)','Alta dosis de vitamina C',1,'#ff9200','C+','Ácido ascórbico de alta pureza','La dosis, la indicación y los riesgos se confirman con el profesional.'],
+['Antigripal','Vitaminas, zinc y L-glutatión',1,Y,'Zn','Vitamina C,Complejo B,Zinc,Magnesio,L-glutatión','No sustituye la vacuna, los antivirales ni la atención de una infección respiratoria.'],
+['Winter Boost','La fórmula de temporada',1,'#ffc91f','D3','Vitamina C,Vitamina D3,Complejo B,Zinc,Magnesio,L-glutatión','No se garantiza la prevención de infecciones ni un aumento de las defensas.'],
+['Beauty Glow','Belleza, energía y bienestar',2,'#f3b04a','Glow','NAD+,Vitamina C,L-glutatión,Biotina,Vitamina B12,Colágeno hidrolizado,Vitamina E','Los efectos estéticos de esta mezcla no están establecidos.'],
+['NAD Glow','NAD+, glutatión y biotina',2,A,'NAD','NAD+,L-glutatión,Vitamina C,Biotina','No se garantizan cambios en la luminosidad de la piel ni en la energía.'],
+['Biotina','Pensado para cabello, uñas y piel',2,V,'B7','Biotina','No garantiza que se reduzca la caída del cabello. Avisa si tomas suplementos o tienes análisis pendientes.'],
+['Antiacné','Vitaminas, zinc y L-glutatión',2,'#a92cc0','Zn','Vitamina C,Complejo B,Zinc,L-glutatión','No está establecido que trate el acné. Se recomienda una valoración dermatológica.'],
+['Juventud','NAD y resveratrol',2,'#f5ae1b','NAD','NAD,Resveratrol','No se ha demostrado que retrase el envejecimiento, repare el ADN o prolongue la vida.'],
+['Antiestrés','Calma, equilibrio y bienestar',3,'#3dc6e6','Mg','Magnesio,Complejo B,Vitamina C,Aminoácidos','No sustituye la evaluación ni el tratamiento de la ansiedad, el estrés o los trastornos del sueño.'],
+['For Woman','Aminoácidos para ella',3,'#ea3f98','♀','L-arginina,L-lisina,Taurina','Se evalúan tus antecedentes y medicamentos. No se garantizan efectos en la circulación o el rendimiento.'],
+['For Men','Aminoácidos para él',3,B,'♂','L-arginina,L-lisina,Taurina','No se garantizan resultados en rendimiento físico, cardiovascular o recuperación muscular.'],
+['Detox','Renovación y bienestar',3,'#25bfb4','GSH','L-glutatión,Vitamina C,Complejo B,Dexamino Forte','No está demostrado que esta mezcla elimine toxinas.'],
+['Reductor','L-carnitina, vitaminas e inositol',3,Y,'L-C','L-carnitina,Complejo B,Magnesio,Vitamina C,Inositol','Una infusión no es un método para adelgazar.'],
+['Azul de metileno','Solo con indicación médica',3,'#1746c9','AM','Azul de metileno','Uso exclusivo bajo indicación médica. Puede interactuar con medicamentos: dinos todo lo que tomas.'],
+['Hígado graso','Con seguimiento médico',4,'#f0a51c','ALA','L-glutatión,Zinc,Vitaminas B1\u200a, B2\u200a, B6 y B9,Ácido alfa lipoico,Inositol','No sustituye el diagnóstico, el seguimiento ni el tratamiento del hígado graso.'],
+['Diabet Care','Con seguimiento médico',4,'#48bde4','B12','Vitamina B12 (metilcobalamina),Complejo B,Magnesio,Vitamina C,Ácido alfa lipoico','No reemplaza tu medicación, tu alimentación indicada ni el control de la diabetes.'],
+['Neuropatía periférica','Con diagnóstico previo',4,B,'ALA','Ácido alfa lipoico,Vitamina B12,Complejo B,L-glutatión,Vitamina C,Magnesio,Teanina','Requiere un diagnóstico de su causa. No se garantiza recuperar sensibilidad o movilidad.'],
+['Artrosis y artritis','Con seguimiento médico',4,'#f2a60d','Mn','Boro,Magnesio,Prolina,Manganeso','No sustituye tu tratamiento ni se garantiza el alivio del dolor.'],
+['Desinflamatorio','Solo con autorización médica',4,'#34bfe8','MSM','DMSO (dimetilsulfóxido),MSM (metilsulfonilmetano)','No se administra sin que el médico responsable compruebe la autorización, la formulación y la indicación.']
+].map(([n,t,c,k,g,m,o])=>({n,t,c,k,g,o,m:m?m.split(/,(?! )/).map(x=>x.replace(/\u200a/g,'')):[]}));
+const C=['Hidratación y energía','Defensas','Piel y cabello','Bienestar','Cuidado específico'];
+const N=[
+['Sueroterapia a domicilio','El servicio de sueros en tu casa','domicilio','Consulta disponibilidad, cobertura y condiciones. Requiere valoración previa.',['Valoración previa','Coordinación por WhatsApp']],
+['Curaciones','Heridas leves, posquirúrgicas y crónicas','curaciones','La atención y el seguimiento dependen del tipo de herida.',['Limpieza de heridas','Cambio de apósitos','Control de la evolución']],
+['Inyectables','Subcutánea, intramuscular o endovenosa','inyectables','Con indicación profesional. Trae tu receta cuando corresponda.',['Subcutánea (SC)','Intramuscular (IM)','Endovenosa (IV)']],
+['Retiro de puntos','Con control de la herida','puntos','Se coordina según la indicación del profesional que te trata.',['Retiro de puntos','Control y cuidado de la herida']],
+['Extracción de uña','Atención de uñas encarnadas','una','Sujeto a valoración clínica y a la disponibilidad de un profesional autorizado.',['Uñas encarnadas','Técnica estéril','Cuidado de la herida']],
+['Control de glucemia','Medición de glucosa en sangre','glucemia','La medición no sustituye el seguimiento médico.',['Medición de glucosa','Registro para tu médico']],
+['Signos vitales','Presión, pulso, oxígeno y más','signos','Medición y registro para valoración profesional.',['Presión arterial','Frecuencia cardíaca','Frecuencia respiratoria','Saturación de oxígeno','Temperatura']],
+['Lavado de oído','Retiro del exceso de cerumen','oido','Sujeto a valoración previa e indicación del profesional responsable.',['Retiro de cerumen']]
+].map(([n,t,i,o,m])=>({n,t,i,o,m}));
+
+// una bolsa de suero; big = versión de portada con tubo largo y gotas
+const bag=(s,big)=>`<svg viewBox="${big?'-10 -6 140 262':'0 0 120 199'}" aria-hidden="true"${big?' preserveAspectRatio="xMidYMin meet"':''}>
+${big?'<path d="M60 -8V8" stroke="url(#au)" stroke-width="6"/>':''}<path d="M60 0V9q0 5 5 5t5 5-5 6-10-2" fill="none" stroke="url(#au)" stroke-width="4" stroke-linecap="round"/>
+<path d="M46 37q0-16 14-16t14 16" fill="none" stroke="#c5dde3" stroke-width="6"/>
+<g clip-path="url(#bg)"><path d="M0 0H120V200H0Z" fill="#eef8fb"/><g ${big?'class="wave"':''}><path class="liq" ${big?'':`style="fill:${s.k}"`} d="M0 62q15-7 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0V200H0Z"/></g>
+<g fill="#fff" opacity=".5"><circle cx="36" cy="84" r="2"/><circle cx="84" cy="74" r="2.500"/><circle cx="88" cy="138" r="2"/><circle cx="33" cy="132" r="3"/><circle cx="60" cy="150" r="2"/></g>
+<path d="M0 0H120V200H0Z" fill="url(#gl)"/></g>
+<path d="M22 52Q22 38 36 36H84Q98 38 98 52V138Q98 154 84 158L68 163H52L36 158Q22 154 22 138Z" fill="none" stroke="#a9cbd3" stroke-width="2"/>
+<rect x="33" y="86" width="54" height="38" rx="5" fill="#fff" opacity=".94"/><text class="tx" x="60" y="${s.g.length>4?110:112}" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-style="italic" font-weight="700" font-size="${s.g.length>4?14:s.g.length>3?17:20}" fill="#00474d">${s.g}</text>
+<path d="M54 163h12v9H54Z" fill="url(#au)"/><path d="M56 172h8v${big?20:11}q0 4-4 4t-4-4Z" fill="#e2f3f7" stroke="#a9cbd3"/>
+${big?`<path class="liq drop" d="M60 176q3 4 3 6a3 3 0 0 1-6 0q0-2 3-6Z"/><path class="tube" d="M60 196V262" stroke="var(--c)" stroke-width="3"/>`:`<path d="M60 187v14" stroke="${s.k}" stroke-width="3"/>`}</svg>`;
+
+// portada
+const pk=document.querySelector('.pick'),H=[['Hidratarme',0],['Mis defensas',7],['Mi piel',11],['Vitamina B12',4],['Relajarme',15]];
+pk.insertAdjacentHTML('beforeend',H.map(([t,i])=>`<button type="button" data-h="${i}" style="--k:${S[i].k}">${t}</button>`).join(''));
+let hi=0;
+$('stage').innerHTML=bag(S[0],1);
+const hero=i=>{hi=i;const s=S[i];$('stage').style.setProperty('--c',s.k);const x=$('stage').querySelector('.tx');x.textContent=s.g;x.setAttribute('font-size',s.g.length>3?17:20);
+ pk.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.h==i));$('hgo').textContent='Ver '+s.n};
+pk.onclick=e=>{const b=e.target.closest('button');if(b)hero(+b.dataset.h)};
+$('hgo').onclick=()=>open(S[hi]);hero(0);
+
+// catálogo
+let cat=-1;const nz=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+$('tabs').innerHTML=['Todos',...C].map((t,i)=>`<button type="button" data-c="${i-1}">${t}</button>`).join('');
+const list=()=>{const q=nz($('q').value.trim()),r=S.filter(s=>(cat<0||s.c===cat)&&nz([s.n,s.t,...s.m].join(' ')).includes(q));
+ $('rail').innerHTML=r.map(s=>`<li><button type="button" data-s="${S.indexOf(s)}">${bag(s)}<b>${s.n}</b><span>${s.t}</span></button></li>`).join('');
+ $('none').textContent=r.length?'':'No hay sueros con esa búsqueda. Prueba otra palabra o elige «Todos».';
+ $('tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.c===cat))};
+$('q').oninput=list;$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){cat=+b.dataset.c;list()}};
+$('rail').onclick=e=>{const b=e.target.closest('button');if(b)open(S[b.dataset.s])};list();
+
+$('nur').innerHTML=N.map((s,i)=>`<button type="button" data-n="${i}" class="${i?'':'home'}"><img src="img/${s.i}.jpg" alt="" loading="lazy"><div><b>${s.n}</b><span>${s.t}</span></div></button>`).join('');
+$('nur').onclick=e=>{const b=e.target.closest('button');if(b)open(N[b.dataset.n])};
+
+// ficha
+const dlg=$('dlg');let cur;
+function open(s){cur=s;dlg.innerHTML=`<div class="f" style="--c:${s.k||'#0a7f86'}"><div class="pic">${s.k?bag(s):`<img src="img/${s.i}.jpg" alt="">`}</div><div class="d"><div><h2 id="dt">${s.n}</h2><p>${s.t}</p></div>
+<div><h3>${s.k?'Componentes':'Qué incluye'}</h3>${s.m.length?`<ul>${s.m.map(m=>`<li>${m}</li>`).join('')}</ul>`:'<p>El profesional te confirma la composición en la valoración.</p>'}</div>
+<p class="note"><b>Ten en cuenta:</b> ${s.o}</p><button class="btn wa" data-go>Pedir este servicio</button></div></div><button class="x" aria-label="Cerrar" data-x>×</button>`;dlg.showModal();dlg.scrollTop=0}
+dlg.onclick=e=>{if(e.target===dlg||e.target.closest('[data-x]'))dlg.close();
+ else if(e.target.closest('[data-go]')){dlg.close();$('fs').value=cur.n;if(cur===N[0])$('fl2').checked=true;msg();$('reserva').scrollIntoView();$('fn').focus({preventScroll:true})}};
+
+// botón flotante: se oculta donde ya hay otro botón a la vista
+const seen=new Set(),io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));document.querySelector('.fab').classList.toggle('off',seen.size>0)});
+['.hero','.facts','.tel','footer'].forEach(q=>io.observe(document.querySelector(q)));
+
+// reserva
+const op=a=>a.map(s=>`<option>${s.n}</option>`).join('');
+$('fs').innerHTML=C.map((c,i)=>`<optgroup label="${c}">${op(S.filter(s=>s.c===i))}</optgroup>`).join('')+`<optgroup label="Enfermería y domicilio">${op(N)}</optgroup>`;
+$('fh').innerHTML='<option value="">Por coordinar</option>'+Array.from({length:12},(_,i)=>`<option>${i+8}:00</option>`).join('');
+const t=new Date();$('fd').min=[t.getFullYear(),String(t.getMonth()+1).padStart(2,'0'),String(t.getDate()).padStart(2,'0')].join('-');
+function msg(){const n=$('fn').value.trim(),d=$('fd').value,h=$('fh').value,paid=$('fp2').checked;$('qr').hidden=!paid;
+ const dia=d?new Date(d+'T12:00').toLocaleDateString('es-BO',{weekday:'long',day:'numeric',month:'long'}):'';
+ const m=[`Hola, Sueroterapia.${n?` Soy ${n}.`:''}`,`Quiero este servicio: ${$('fs').value}`,`Lugar: ${$('fl2').checked?'a domicilio':'en Ventura Mall'}`,dia||h?`Cuándo: ${[dia,h&&`a las ${h}`].filter(Boolean).join(' ')}`:'',paid?'Ya pagué por QR y les envío el comprobante.':'Quisiera consultar el precio y la valoración previa.'].filter(Boolean).join('\n');
+ $('bub').textContent=m;$('send').href=`https://wa.me/${WA}?text=${encodeURIComponent(m)}`}
+$('fm').oninput=msg;$('fm').onsubmit=e=>e.preventDefault();
+const ids=['fs','fn','fd','fh'],hot=window.claude?.hot;
+hot?.snapshot?.(()=>({v:ids.map(i=>$(i).value),a:$('fl2').checked,b:$('fp2').checked}));
+const boot=d=>{if(d?.v){ids.forEach((i,k)=>$(i).value=d.v[k]);$('fl2').checked=d.a;$('fp2').checked=d.b}msg()};
+msg();hot?.ready?hot.ready(boot):boot(hot?.data);
+}</script>
+</body>
+</html>
