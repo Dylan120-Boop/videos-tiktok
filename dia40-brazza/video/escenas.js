@@ -223,7 +223,7 @@ esc.push({build(s){bg(s,'black.jpg');s.disc=mid(el(s,'<div style="width:960px;he
 async function boot(){
  G=await(await fetch('guion.json')).json();const root=document.getElementById('st');let tm=null;try{const r=await fetch('tiempos.json');if(r.ok)tm=await r.json()}catch{}
  let T=0;G.forEach((g,i)=>{const w=g.frases.map(f=>Math.max(.95,f.replace(/[*|…]/g,'').length*.066)+(/[.?…]$|fotos$/.test(f)?.15:0));
-  g.c=[];let k=tm?tm[i].inicio:T;starts.push(k);if(tm){g.c=tm[i].frases.map(x=>x-k);T=tm[i].fin}else{for(const d of w){g.c.push(T-k);T+=d}T+=i===G.length-1?1.6:.35}});TOTAL=T;
+  g.c=[];let k=tm?tm[i].inicio:T;starts.push(k);if(tm){g.c=tm[i].frases.map((x,n)=>n?x-k:0);T=tm[i].fin}else{for(const d of w){g.c.push(T-k);T+=d}T+=i===G.length-1?1.6:.35}});TOTAL=T;
  await document.fonts.load('700 20px "Bodoni Moda"');await Promise.all(['900 20px Figtree','800 20px Figtree','20px Silkscreen','700 20px Silkscreen','20px "Gochi Hand"'].map(f=>document.fonts.load(f)));
  esc.forEach(e=>{e.s=document.createElement('div');e.s.className='sc';e.s.style.display='block';root.insertBefore(e.s,document.getElementById('px'));e.build(e.s)});
  await Promise.all([...document.images].map(i=>i.decode().catch(()=>console.error('img',i.src))));
