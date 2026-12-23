@@ -2,10 +2,10 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Sueroterapia IV Therapy Lounge</title>
+<title>Vitale Sueroterapia</title>
 <meta name="claude:search" content="Página web de demostración para un centro de sueroterapia y enfermería. Muestra los sueros como bolsas de colores colgadas de un riel dorado, con filtros, buscador y ficha de cada uno, los servicios de enfermería con foto y una reserva que arma el mensaje de WhatsApp. Catálogo web, landing page, menú de servicios.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Sueroterapia y enfermería en Ventura Mall, 2.º piso, Spacio Médico, y a domicilio. Elige tu servicio y reserva por WhatsApp.">
+<meta name="description" content="Vitale: sueroterapia y enfermería en Ventura Mall, 2.º piso, Spacio Médico, y a domicilio. Elige tu servicio y reserva por WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
 <style>
@@ -26,7 +26,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 /* cabecera */
 header{position:sticky;top:0;z-index:5;background:var(--teal);color:#fff}
 header .in{display:flex;align-items:center;gap:26px;min-height:66px}
-.logo{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none;font:700 21px/1 "Playfair Display",Georgia,serif;color:var(--gold2)}
+.logo{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none;font:700 25px/1 "Playfair Display",Georgia,serif;color:var(--gold2)}
 .logo svg{width:32px;height:40px}.logo small{display:block;font:500 13px/1.4 Jost,sans-serif;color:#fff}
 nav{display:flex;gap:24px}nav a{text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--gold)}
 header .btn{min-height:44px;padding:6px 18px}
@@ -101,7 +101,7 @@ fieldset{border:0;padding:0;margin:0}fieldset legend{font-weight:500;padding:0;m
 /* pie */
 footer{background:var(--deep);color:#fff;padding:54px 0 96px}
 footer .in{display:grid;grid-template-columns:210px minmax(0,1fr) minmax(0,1fr);gap:34px 48px}
-footer img{border-radius:6px}footer h2{font-size:28px;color:var(--gold2);margin-bottom:12px}footer a{display:inline-block;padding:5px 0;text-underline-offset:4px}
+.fl svg{display:block;width:72px;height:90px}.fl b{display:block;font:700 44px/1.15 "Playfair Display",Georgia,serif;color:var(--gold2)}footer h2{font-size:28px;color:var(--gold2);margin-bottom:12px}footer a{display:inline-block;padding:5px 0;text-underline-offset:4px}
 footer .big{font-size:27px;font-weight:600;text-decoration:none}footer .s{font-size:15px;color:#c6dada;grid-column:1/-1;max-width:90ch;border-top:1px solid #ffffff33;padding-top:20px}
 .fab{position:fixed;right:16px;bottom:16px;z-index:4;box-shadow:0 5px 18px #00343a66;transition:opacity .2s,visibility .2s}.fab.off{opacity:0;visibility:hidden}
 /* ficha */
@@ -122,7 +122,7 @@ header .btn{display:none}.facts .in{display:grid}
 .rail{grid-template-columns:repeat(2,minmax(0,1fr))}.top .find{width:100%}
 .care .in{grid-template-columns:1fr;gap:0}.care .t{padding:44px 0 28px}.care img{max-height:400px}
 form,.seg{grid-template-columns:1fr}.qr{grid-template-columns:96px minmax(0,1fr)}.qr svg{width:96px;height:96px}
-footer .in{grid-template-columns:1fr}footer img{width:150px}
+footer .in{grid-template-columns:1fr}
 .f{grid-template-columns:1fr}.pic svg{width:120px;margin-bottom:8px}.pic img{height:210px}.nur b{font-size:20px}}
 @media(max-width:360px){h1{font-size:38px}}
 </style>
@@ -137,7 +137,7 @@ footer .in{grid-template-columns:1fr}footer img{width:150px}
 </defs></svg>
 
 <header><div class="in">
-<a class="logo" href="#inicio"><svg aria-hidden="true"><use href="#mk"/></svg><span>Sueroterapia<small>IV Therapy Lounge</small></span></a>
+<a class="logo" href="#inicio"><svg aria-hidden="true"><use href="#mk"/></svg><span>Vitale<small>Sueroterapia y enfermería</small></span></a>
 <nav aria-label="Secciones"><a href="#sueros">Sueros</a><a href="#enfermeria">Enfermería</a><a href="#reserva">Reservar</a><a href="#contacto">Contacto</a></nav>
 <a class="btn" href="#reserva">Reservar cita</a>
 </div></header>
@@ -182,13 +182,13 @@ footer .in{grid-template-columns:1fr}footer img{width:150px}
 <div class="w qr" id="qr" hidden><svg viewBox="0 0 128 128" role="img" aria-label="Espacio reservado para el código QR"><rect width="128" height="128" rx="8" fill="#fff"/><g fill="none" stroke="#00474d" stroke-width="7"><path d="M12 40V12h28M88 12h28v28M116 88v28H88M40 116H12V88"/></g><text x="64" y="60" text-anchor="middle" font-size="17" font-weight="600" fill="#00474d">Aquí va</text><text x="64" y="81" text-anchor="middle" font-size="17" font-weight="600" fill="#00474d">tu QR</text></svg>
 <p><b>Espacio de muestra.</b> Aquí irá el QR de cobro del centro. Tu cliente paga, envía el comprobante por WhatsApp y ustedes lo revisan antes de confirmar.</p></div>
 </form>
-<div class="tel"><header>Sueroterapia IV Therapy Lounge<small>WhatsApp 79894168</small></header>
+<div class="tel"><header>Vitale<small>WhatsApp 79894168</small></header>
 <div class="chat"><div class="bub" id="bub" aria-live="polite"></div><a class="btn wa" id="send" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Abrir en WhatsApp</a><small>La cita queda confirmada cuando el centro te responde.</small></div></div>
 </div></div></section>
 </main>
 
 <footer id="contacto"><div class="in">
-<img src="img/logo.jpg" alt="Logo de Sueroterapia IV Therapy Lounge" loading="lazy" width="900" height="900">
+<div class="fl"><svg aria-hidden="true"><use href="#mk"/></svg><b>Vitale</b><span>Sueroterapia y enfermería</span></div>
 <div><h2>Escríbenos</h2><a class="big" href="https://wa.me/59179894168" target="_blank" rel="noopener">79894168</a><br><a class="big" href="https://wa.me/59177336651" target="_blank" rel="noopener">77336651</a><p>Ambos números tienen WhatsApp.</p></div>
 <div><h2>Visítanos</h2><p>Ventura Mall, 2.º piso, Spacio Médico<br>Atención de 8:00 a 20:00</p><a href="https://www.google.com/maps/search/?api=1&query=Ventura+Mall+Santa+Cruz+Bolivia" target="_blank" rel="noopener">Cómo llegar</a></div>
 <p class="s">Información general del catálogo del centro; no reemplaza una consulta médica. La terapia intravenosa requiere valoración e indicación individual. Página de demostración hecha por Pixel Studio Bolivia.</p>
@@ -294,7 +294,7 @@ $('fh').innerHTML='<option value="">Por coordinar</option>'+Array.from({length:1
 const t=new Date();$('fd').min=[t.getFullYear(),String(t.getMonth()+1).padStart(2,'0'),String(t.getDate()).padStart(2,'0')].join('-');
 function msg(){const n=$('fn').value.trim(),d=$('fd').value,h=$('fh').value,paid=$('fp2').checked;$('qr').hidden=!paid;
  const dia=d?new Date(d+'T12:00').toLocaleDateString('es-BO',{weekday:'long',day:'numeric',month:'long'}):'';
- const m=[`Hola, Sueroterapia.${n?` Soy ${n}.`:''}`,`Quiero este servicio: ${$('fs').value}`,`Lugar: ${$('fl2').checked?'a domicilio':'en Ventura Mall'}`,dia||h?`Cuándo: ${[dia,h&&`a las ${h}`].filter(Boolean).join(' ')}`:'',paid?'Ya pagué por QR y les envío el comprobante.':'Quisiera consultar el precio y la valoración previa.'].filter(Boolean).join('\n');
+ const m=[`Hola, Vitale.${n?` Soy ${n}.`:''}`,`Quiero este servicio: ${$('fs').value}`,`Lugar: ${$('fl2').checked?'a domicilio':'en Ventura Mall'}`,dia||h?`Cuándo: ${[dia,h&&`a las ${h}`].filter(Boolean).join(' ')}`:'',paid?'Ya pagué por QR y les envío el comprobante.':'Quisiera consultar el precio y la valoración previa.'].filter(Boolean).join('\n');
  $('bub').textContent=m;$('send').href=`https://wa.me/${WA}?text=${encodeURIComponent(m)}`}
 $('fm').oninput=msg;$('fm').onsubmit=e=>e.preventDefault();
 const ids=['fs','fn','fd','fh'],hot=window.claude?.hot;
