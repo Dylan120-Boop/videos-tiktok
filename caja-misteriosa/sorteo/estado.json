@@ -21,14 +21,6 @@
       "nombre": "makeclot.bo"
     },
     {
-      "archivo": "t05.png",
-      "nombre": "La Pavlova SCZ"
-    },
-    {
-      "archivo": "t06.png",
-      "nombre": "Maison Obscure"
-    },
-    {
       "archivo": "t07.png",
       "nombre": "Inmobiliaria Santa Cruz"
     },
@@ -39,10 +31,6 @@
     {
       "archivo": "t09.png",
       "nombre": "Constructora Waykitoco"
-    },
-    {
-      "archivo": "t10.png",
-      "nombre": "Urban Flow"
     },
     {
       "archivo": "t11.png",
@@ -57,36 +45,12 @@
       "nombre": "Destroyer Studios"
     },
     {
-      "archivo": "t14.png",
-      "nombre": "Banana 3000"
-    },
-    {
       "archivo": "t15.png",
       "nombre": "Belicaps Store 2"
     },
     {
-      "archivo": "t16.png",
-      "nombre": "Cat Style"
-    },
-    {
       "archivo": "t17.png",
       "nombre": "maisondiaz.bo"
-    },
-    {
-      "archivo": "t18.png",
-      "nombre": "Santiers"
-    },
-    {
-      "archivo": "t19.png",
-      "nombre": "Club Samix"
-    },
-    {
-      "archivo": "t20.png",
-      "nombre": "LevelBol"
-    },
-    {
-      "archivo": "t21.png",
-      "nombre": "Rosa Bella"
     },
     {
       "archivo": "t22.png",
@@ -109,10 +73,6 @@
       "nombre": "Lunasco"
     },
     {
-      "archivo": "t27.png",
-      "nombre": "Cap Store Bolivia"
-    },
-    {
       "archivo": "t28.png",
       "nombre": "808 Company"
     },
@@ -123,14 +83,6 @@
     {
       "archivo": "t30.png",
       "nombre": "Búnker"
-    },
-    {
-      "archivo": "t31.png",
-      "nombre": "Galil"
-    },
-    {
-      "archivo": "t32.png",
-      "nombre": "Prototype Streetwear"
     },
     {
       "archivo": "t33.png",
@@ -149,16 +101,8 @@
       "nombre": "My SneakerStore"
     },
     {
-      "archivo": "t37.png",
-      "nombre": "BLTZR Studio"
-    },
-    {
       "archivo": "t38.png",
       "nombre": "Dress"
-    },
-    {
-      "archivo": "t39.png",
-      "nombre": "Vibes"
     },
     {
       "archivo": "t40.png",
@@ -167,14 +111,6 @@
     {
       "archivo": "t41.png",
       "nombre": "sadecbolivia"
-    },
-    {
-      "archivo": "t42.png",
-      "nombre": "Perfumería La Sierra"
-    },
-    {
-      "archivo": "t43.png",
-      "nombre": "Archive SC"
     },
     {
       "archivo": "t44.png",
@@ -197,16 +133,8 @@
       "nombre": "Apolo Bolivia"
     },
     {
-      "archivo": "t49.png",
-      "nombre": "Papingo Maminga"
-    },
-    {
       "archivo": "t50.png",
       "nombre": "The Barber Enrique"
-    },
-    {
-      "archivo": "t51.png",
-      "nombre": "Cleen Studio"
     },
     {
       "archivo": "t52.png",
@@ -215,10 +143,6 @@
     {
       "archivo": "t53.png",
       "nombre": "La Auténtica Barbería"
-    },
-    {
-      "archivo": "i00.png",
-      "nombre": "Brazza Bolivia"
     },
     {
       "archivo": "i02.png",
@@ -249,10 +173,6 @@
       "nombre": "Men's Collection"
     },
     {
-      "archivo": "i09.png",
-      "nombre": "1955 Burger"
-    },
-    {
       "archivo": "i10.png",
       "nombre": "Le Rose"
     },
@@ -277,10 +197,6 @@
       "nombre": "Punto Store"
     },
     {
-      "archivo": "i16.png",
-      "nombre": "Boliganga"
-    },
-    {
       "archivo": "i17.png",
       "nombre": "El Cangrejo"
     }
@@ -300,5 +216,28 @@
       "archivo": "i01.png",
       "video": "renders/tiro02_van_coffee.mp4"
     }
+  ],
+  "quitadas": [
+    "i09.png",
+    "t43.png",
+    "t37.png",
+    "t14.png",
+    "i16.png",
+    "i00.png",
+    "t27.png",
+    "t16.png",
+    "t51.png",
+    "t19.png",
+    "t31.png",
+    "t05.png",
+    "t20.png",
+    "t06.png",
+    "t49.png",
+    "t42.png",
+    "t32.png",
+    "t21.png",
+    "t18.png",
+    "t10.png",
+    "t39.png"
   ]
 }
