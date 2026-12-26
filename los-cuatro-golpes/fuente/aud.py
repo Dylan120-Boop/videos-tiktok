@@ -63,7 +63,6 @@ put('fx',flt(knock(1.2,1),1500),82.55,1.35,.6)
 put('fx',tone(1700,.35,12,(1,.5,.2)),90.25,.2)
 sc=sum(np.sin(2*np.pi*f*T(.75)*(1+.01*np.sin(40*T(.75)))) for f in(1046,1108,1480,1568,2217))*np.minimum(1,T(.75)*30)*np.exp(-T(.75)*1.2);put('fx',rev(sc,.35),91.55,.085)
 B['fx'][int(92.2*sr):]*=0;B['mus'][int(92.25*sr):]*=0
-for k in(92.5,92.75,93.0,93.32):put('fx',knock(1.1,1),k,1.0)
 def save(n,b):
     b=b[:N];print(n,np.abs(b).max());w=wave.open(n,'wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(sr);w.writeframes((np.clip(b,-1,1)*32000).astype('<i2').tobytes())
 save('mus.wav',B['mus']*.6);save('fx.wav',B['fx']*.6)
