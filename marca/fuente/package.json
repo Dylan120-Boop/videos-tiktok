@@ -5,6 +5,7 @@
     "perfil": "NODE_PATH=node_modules esbuild perfil.src.js --bundle --minify --outfile=perfil.js && node perfil.cjs"
   },
   "dependencies": {
+    "@fontsource/baloo-2": "^6.0.0",
     "esbuild": "^0.28.2",
     "three": "^0.188.0"
   }
