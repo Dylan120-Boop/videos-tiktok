@@ -1,0 +1,11 @@
+{
+  "name": "marca",
+  "private": true,
+  "scripts": {
+    "perfil": "NODE_PATH=node_modules esbuild perfil.src.js --bundle --minify --outfile=perfil.js && node perfil.cjs"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  }
+}
