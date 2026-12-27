@@ -1,0 +1,8 @@
+import{banda}from'../motor/son.mjs';const D=87.2,m=banda(D),f=banda(D);
+// piano propio, lento, en do mayor; sube en el abrazo
+const C=[[48,[64,67,71]],[45,[60,64,67]],[41,[60,65,69]],[43,[59,62,67]]],mel=[[76,0],[79,1.2],[74,2.4],[72,0],[76,1.6],[72,2.8],[69,0],[72,1.2],[77,2.4],[74,0],[71,1.6],[67,2.4]];
+const bar=3.6;for(let k=0;k*bar<83;k++){const t=k*bar;const cal=(t>62&&t<72);const[b,c]=C[k%4],g=t>72?1.35:1;m.pad(t,[b,...c],bar+1,(cal?.018:.026)*g,1.1);m.piano(t,b,cal?.1:.17*g,3.4);if(!cal){c.forEach((n,i)=>m.piano(t+.6+i*.6,n,.085*g,2.4));mel.slice((k%4)*3,(k%4)*3+3).forEach(([n,q])=>{m.piano(t+q,n+(t>72?0:0),.15*g,2.6);if(t>72)m.caja(t+q,n+12,.05)})}}
+[60,64,67,72,76].forEach((n,i)=>m.piano(84.6+i*.14,n,.18,2.4));m.pad(83.6,[48,60,64,67],3.6,.05,.8);
+const brillo=(t,b=84)=>[0,4,7,12].forEach((d,i)=>f.caja(t+i*.07,b+d,.1,1.2));
+brillo(.3);brillo(2.5,79);f.fus(2.4,1,.12);f.pop(4.15,.12);brillo(4.65,86);f.pop(6.3,.12);brillo(7.3,84);f.fus(9,.9,.14,0);f.golpe(10.05,.4);f.ding(11.3,86,.12);f.boing(14.6,.06);f.ding(15.8,91,.14);f.ding(16,91,.12);for(let t=16.3;t<18.4;t+=.14)f.tic(t,.05,2600);[18.7,19.6,20.5].forEach(t=>f.boing(t,.09));f.golpe(25.75,.22);f.golpe(26.8,.26);f.fus(27.9,1.2,.1);f.fus(30,1.8,.1);f.pasos(35.2,3,.3,.15);f.fus(38.5,.6,.25);f.golpe(39.15,.2);f.golpe(46.15,.5);[49.65,49.9,50.15].forEach(t=>f.golpe(t,.55));f.crujido(51.7,.12);f.fus(51.7,.6,.14);f.pop(55.6,.08);f.pasos(57.15,2,.25,.14);f.golpe(57.7,.15);f.pasos(59,3,.25,.12);brillo(61.6,79);f.ding(63.72,88,.24);f.ding(63.98,90,.12);f.ding(64.2,91,.07);f.latido(69.7,.3);f.latido(70.7,.3);brillo(77.2,84);f.fus(77.1,.8,.14);f.pop(79.4,.16);brillo(81.25,79);f.fus(84,.6,.12);brillo(84.7,88);
+m.guardar('recuerdos/mus.wav');f.guardar('recuerdos/fx.wav');
