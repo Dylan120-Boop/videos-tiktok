@@ -11,6 +11,7 @@ Todo corre con Node, ffmpeg y Chromium (Playwright). Se usa siempre desde esta c
 | `recuerdos/` | Pagar con recuerdos, 87,2 s | Terminado: `videos/pagar-con-recuerdos.mp4` |
 | `turnos/` | El pueblo que duerme por turnos, 99,6 s | Terminado: `videos/el-pueblo-que-duerme-por-turnos.mp4` |
 | `gravedad/` | La gravedad se paga, 92,8 s | Terminado: `videos/la-gravedad-se-paga.mp4` |
+| `anuncio-pixel/` | Anuncio de muestra de Pixel Studio, 28,8 s (no es de la serie) | Terminado: `videos/anuncio-pixel-studio.mp4` |
 
 ## Dos motores
 
