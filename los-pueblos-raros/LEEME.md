@@ -72,3 +72,5 @@ Poner `const ESTILO='claro';` en `escenas.js`, después de `// usa plaza`. Cambi
 - Menos resplandor, sin velo morado ni motas.
 
 Buscar qué se ve ahora: `node motor/viral_buscar.cjs en-este-pueblo-roblox in-this-town-roblox-story ...` (mide), `node motor/viral_textos.cjs usuario/video/ID ...` (lee lo que dicen) y `node motor/viral_fotos.cjs usuario/video/ID ...` (16 fotos). Solo para estudiar: no guardar en el repositorio videos, fotos ni textos de otros.
+
+Protagonista fijo: `P(s,nico({x,z}))` (gorro rojo a rayas con pompón y poncho verde azulado). Sale en la primera toma, saluda o reacciona de frente, y cuenta la historia en primera persona. Los números de la regla van en un letrero sobre su cabeza (y≈2.7, ancho ≤1.65). `node motor/viral_cuenta.cjs usuario` lista los videos de una cuenta con hora y vistas.
