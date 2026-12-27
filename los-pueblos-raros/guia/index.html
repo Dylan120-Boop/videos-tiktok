@@ -1,0 +1,163 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Cómo hacemos los videos</title>
+<meta name="claude:search" content="Guía gratis en español para hacer videos animados verticales con personajes de bloques en 3D, usando IA. Explica el guion, la voz, los personajes, las tomas, la grabación y la publicación, con instrucciones para copiar y un personaje 3D que se arma por capas. Fondo azul noche, naranja y fotos grandes de los videos.">
+<meta name="description" content="Guía gratis: guion, voz, personajes, tomas y publicación de un video animado con personajes de bloques.">
+<meta property="og:title" content="Cómo hacemos los videos de Los Pueblos Raros"><meta property="og:description" content="Guía gratis, paso a paso, con instrucciones para copiar.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Baloo;font-weight:700;src:url(baloo-2-latin-700-normal.woff2);font-display:swap}
+@font-face{font-family:Baloo;font-weight:800;src:url(baloo-2-latin-800-normal.woff2);font-display:swap}
+:root{color-scheme:dark;--noche:#141b4d;--honda:#0d1238;--sol:#ffa62e;--madera:#7a2a1c;--papel:#fff6e6;--tinta:#1b1540}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--noche);color:#fff;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.t,.btn{font-family:Baloo,"Baloo 2",system-ui,sans-serif}
+h1{font-size:clamp(36px,6.4vw,58px);line-height:1.03;margin:0 0 14px;font-weight:800}
+h2{font-size:clamp(30px,4.6vw,44px);line-height:1.08;margin:0 0 14px;font-weight:800}
+h3{font-size:21px;line-height:1.2;margin:0 0 4px;font-weight:700}
+p{margin:0 0 14px;max-width:64ch}a{color:inherit}img,video,canvas{display:block;max-width:100%}
+section,footer{padding:clamp(44px,6vw,84px) max(5vw,16px)}.w{max-width:1160px;margin:auto}
+.dos{display:grid;gap:clamp(24px,4vw,56px);align-items:center}
+@media(min-width:760px){.dos{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+.hero{padding-bottom:0}.tira{display:flex;gap:10px;margin:28px calc(-1*max(5vw,16px)) 0;overflow:hidden;justify-content:center}
+.tira img{flex:0 0 clamp(150px,23vw,290px);width:clamp(150px,23vw,290px);aspect-ratio:9/14;object-fit:cover;object-position:50% 45%}
+.btn{display:inline-block;background:var(--sol);color:var(--tinta);font-weight:700;font-size:19px;padding:10px 22px;border-radius:12px;text-decoration:none;min-height:44px}
+.papel{background:var(--papel);color:var(--tinta)}.madera{background:var(--madera)}.honda{background:var(--honda)}
+dl{margin:0;display:grid;gap:0}dl div{padding:16px 0;border-top:2px solid #1b154022}dt{font:700 20px/1.2 Baloo,sans-serif}dd{margin:4px 0 0}
+.histo{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:26px calc(-1*max(5vw,16px)) 0;padding:0 max(5vw,16px) 14px}
+.histo figure{margin:0;flex:0 0 min(62vw,230px);scroll-snap-align:center}.histo img{border-radius:14px;width:100%;height:auto}
+figcaption{padding-top:10px;font-size:16px;line-height:1.45}.t{color:var(--sol);font-weight:700}
+.copia{position:relative;background:#0008;border-radius:14px;margin-top:22px;padding:16px 18px 18px;color:#fff}
+.papel .copia{background:var(--tinta)}.copia header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.copia pre{margin:0;white-space:pre-wrap;font:15px/1.55 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+button{font-weight:700;font-size:16px;min-height:44px;padding:6px 16px;border:0;border-radius:10px;background:#ffffff22;color:#fff;cursor:pointer}
+.copia button{background:var(--sol);color:var(--tinta);flex:none}button[aria-pressed=true]{background:var(--sol);color:var(--tinta)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.esc{position:relative;width:min(100%,360px);margin:auto;aspect-ratio:9/14;border-radius:18px;overflow:hidden;background:#8d90a3}
+.esc canvas{width:100%;height:100%}.sub{position:absolute;inset:72% 0 auto;text-align:center;font:800 34px/1 Baloo,sans-serif;color:#fff;-webkit-text-stroke:7px #120b2c;paint-order:stroke fill}.sub b{color:#ffd23f}
+.capas{display:grid;gap:8px;margin:18px 0}.capas button{text-align:left;font-size:18px;padding:10px 16px}.capas small{display:block;font:15px/1.4 system-ui,sans-serif}
+ul{padding-left:20px;margin:0 0 14px}li{margin-bottom:8px;max-width:64ch}
+video{width:min(100%,320px);margin:auto;border-radius:18px;background:#000}
+.nota{font-size:15px;opacity:.85}footer{background:var(--honda);font-size:15px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<section class="hero"><div class="w"><h1>Cómo hacemos los videos de Los Pueblos Raros</h1>
+<p>Un episodio dura unos 90 segundos y sale de seis pasos: guion, voz, personajes, tomas, grabación y publicación. Los hacemos con ayuda de inteligencia artificial. Aquí está el método completo, con las instrucciones listas para copiar.</p>
+<a class="btn" href="#guion">Empezar por el guion</a></div>
+<div class="tira" aria-hidden="true"><img src="l1.jpg" alt=""><img src="g3.jpg" alt=""><img src="g6.jpg" alt=""><img src="l2.jpg" alt=""><img src="g2.jpg" alt=""></div></section>
+
+<section class="papel" id="necesitas"><div class="w dos"><div><h2>Lo que necesitas</h2>
+<p>No hace falta saber animar ni programar. Sí hace falta paciencia para mirar, pedir cambios y volver a mirar.</p>
+<p>Para practicar puedes empezar con un video de 15 segundos. Un personaje, un lugar y una sola broma alcanzan.</p>
+<p class="nota">Precios en dólares vistos en diciembre de 2026. Pueden cambiar.</p></div>
+<dl><div><dt>Claude con Claude Code</dt><dd>Escribe el código que dibuja los personajes y mueve la cámara. Viene en el plan Pro: 20 dólares al mes.</dd></div>
+<div><dt>ElevenLabs</dt><dd>Hace la voz. El plan gratis sirve para practicar, pero pide dar crédito y no permite usar la voz para ganar dinero. El Starter sí: 6 dólares al mes.</dd></div>
+<div><dt>Three.js y ffmpeg</dt><dd>Three.js dibuja en 3D y ffmpeg une las imágenes con el sonido. Los dos son gratis y Claude Code te ayuda a instalarlos.</dd></div></dl></div></section>
+
+<section id="guion"><div class="w"><h2>El guion: una regla rara y un giro</h2>
+<p>La primera frase dice la regla completa, sin saludo ni presentación. Después viene alguien a quien esa regla le complica la vida. Al final, algo que ya habías mostrado cambia de sentido. Así está armada «La gallina que fue dragón»:</p>
+<div class="histo" id="histo" tabindex="0" role="region" aria-label="La historia por partes"></div>
+<p>El truco está en sembrar la pista antes. La chispa que sale del pico, en el segundo 32, explica por qué el huevo sale cocido y por qué después nace un dragón.</p>
+<div class="copia"><header><h3>Pídele el guion a Claude</h3><button>Copiar</button></header><pre id="p1">Escribe un guion en español para un video vertical animado de 80 a 90 segundos, de 210 a 240 palabras, contado por una sola voz.
+
+- La primera frase dice una regla rara completa: "En este pueblo, ...".
+- El protagonista cuenta la historia en primera persona y la regla le trae un problema concreto.
+- Muestra la regla con dos o tres ejemplos graciosos. No la expliques.
+- Antes de la mitad, muestra un objeto o detalle que resuelva el final.
+- Termina con un giro que salga de ese detalle y un último chiste corto. Sin pregunta al público.
+- Frases cortas, fáciles de dibujar. Personajes e historia originales.
+
+Antes de escribir, dame cinco reglas distintas para elegir una.</pre></div></div></section>
+
+<section class="madera" id="voz"><div class="w dos"><div><h2>La voz marca el ritmo</h2>
+<p>Primero se graba la voz y después se anima. Cada corte y cada subtítulo sigue a una palabra, así que necesitas saber en qué segundo cae cada una.</p>
+<ul><li>Genera todo el guion en una sola toma. Si lo haces por pedazos, el tono cambia entre uno y otro.</li>
+<li>Escúchala entera. Si una broma no se entiende de oído, cambia la frase y genera otra vez.</li>
+<li>Pasa el audio por la transcripción de ElevenLabs y guarda el inicio y el final de cada palabra.</li></ul>
+<p>Mira el comienzo con sonido y fíjate en que la imagen cambia justo con las palabras.</p></div>
+<video src="inicio.mp4" poster="g1.jpg" controls playsinline preload="none" aria-label="Primeros 10 segundos de La gallina que fue dragón"></video></div></section>
+
+<section class="honda" id="personaje"><div class="w dos"><div><h2>El personaje se arma por capas</h2>
+<p>Todo empieza con cajas. Toca cada capa para ver qué aporta. Este personaje es un ejemplo sencillo hecho para la guía.</p>
+<div class="capas" id="capas"></div></div>
+<div class="esc" id="esc"><canvas id="c" role="img" aria-label="Personaje de bloques en 3D que cambia según la capa elegida"></canvas><div class="sub" id="sub">cada <b>pueblo</b></div></div></div>
+<div class="w"><div class="copia"><header><h3>Pídele el personaje a Claude Code</h3><button>Copiar</button></header><pre id="p2">Crea con Three.js una escena vertical de 1080 x 1920 con un personaje original hecho de bloques de bordes redondeados.
+
+- Cabeza grande, cuerpo, brazos y piernas en piezas separadas, para poder moverlas.
+- Ojos grandes con brillo, párpados y cejas. Quiero poder pedirle alegría, tristeza, enojo y susto.
+- Una prenda o un objeto que lo haga reconocible de lejos.
+- Luz principal cálida, sombras moradas y una luz por detrás que marque el contorno.
+- Todo debe depender de una función dibuja(t), donde t es el segundo del video. El mismo t siempre da la misma imagen.
+
+Muéstrame fotos del personaje de frente, de lado y con cada emoción antes de seguir. No uses personajes, logos ni diseños de juegos o películas.</pre></div></div></section>
+
+<section class="papel" id="tomas"><div class="w"><h2>Una imagen nueva cada 1 a 3 segundos</h2>
+<div class="dos"><div><p>Divide el guion en tomas y corta cada una al empezar una palabra. Cambia algo de verdad en cada corte: el plano, el lugar o quién aparece.</p>
+<ul><li>Pon una cara muy cerca cuando importa la emoción y aléjate cuando importa el lugar.</li>
+<li>Muestra lo que la voz calla. Si dice «faltaba un ingrediente», enseña la lista de la sopa.</li></ul></div>
+<div><ul><li>Usa subtítulos de una o dos palabras, con letra gruesa y borde oscuro.</li>
+<li>Coloca el subtítulo al 72 % de la altura. Más abajo lo tapan los botones y el texto de la aplicación.</li>
+<li>Deja las caras por encima del subtítulo.</li></ul></div></div>
+<div class="copia"><header><h3>Pídele las tomas</h3><button>Copiar</button></header><pre id="p3">Tengo voz.mp3 y palabras.json, con cada palabra, su inicio y su fin en segundos. Anima el guion con el personaje que hicimos.
+
+- Una toma nueva cada 1 a 3 segundos, cortada al inicio de una palabra.
+- Alterna primer plano, plano medio y plano abierto.
+- Los personajes respiran, parpadean y miran hacia lo que importa. Nadie queda congelado.
+- Subtítulos de una o dos palabras al 72 % de la altura, sin tapar caras.
+- Agrega música suave y efectos de sonido originales, más bajos que la voz.
+
+Primero dame la lista de tomas. Después haz dos fotos de cada una y júntalas en una sola hoja para revisarlas.</pre></div></div></section>
+
+<section id="grabar"><div class="w"><h2>Revisa las fotos antes de grabar</h2>
+<p>Grabar un episodio nos toma unos 10 minutos en un equipo con cuatro núcleos. Una hoja de fotos se mira en un momento, y ahí saltan errores como una cabeza cortada, un objeto flotando, un texto encima de una cara.</p>
+<div class="copia"><header><h3>Pídele la grabación</h3><button>Copiar</button></header><pre id="p4">Graba el video final a 1080 x 1920 y 30 cuadros por segundo.
+
+- Dibuja cuadro por cuadro con dibuja(t), sin grabar la pantalla en vivo.
+- Trabaja por partes de 150 cuadros. Si una falla, repite solo esa.
+- Une todo con ffmpeg en MP4 (H.264 y AAC) y deja el volumen en -14 LUFS.
+- Al terminar, revisa que no haya cuadros negros, que la voz coincida con los subtítulos y que la duración sea correcta. Dame una hoja con 40 fotos del video final.</pre></div></div></section>
+
+<section class="madera" id="publicar"><div class="w"><h2>Antes de publicar</h2><div class="dos"><div>
+<ul><li>Activa la etiqueta de contenido hecho con IA en Instagram, TikTok y YouTube.</li><li>En YouTube, responde con la verdad si el video está hecho para niños.</li><li>Escribe un título que cuente la regla y deje el final sin contar.</li></ul></div><div>
+<ul><li>Mira el video completo en tu celular, con sonido y sin sonido.</li><li>Usa historias, música y personajes propios. Aprende la estructura de los videos que te gustan y cuenta otra cosa.</li><li>Cambia de molde entre un episodio y otro. Si todos cierran igual, la gente adivina el final.</li></ul></div></div></div></section>
+
+<section class="papel" id="contacto"><div class="w dos"><div><h2>¿Quieres un video así para tu negocio?</h2><p>También hacemos anuncios animados y videos por encargo. Escríbenos por Instagram, cuéntanos qué vendes y qué quieres que la gente haga al verlo.</p><a class="btn" href="https://www.instagram.com/lospueblosraros/">Escribir a @lospueblosraros</a></div><img src="l2.jpg" alt="La llama alcaldesa del episodio Ganó mi llama" style="border-radius:18px;width:min(100%,280px);margin:auto;aspect-ratio:1;object-fit:cover;object-position:50% 12%"></div></section>
+<footer><div class="w">Los Pueblos Raros. Guía gratis. Esta página y nuestros videos se hacen con ayuda de inteligencia artificial.</div></footer>
+<script src="three.min.js"></script>
+<script>{
+const $=i=>document.getElementById(i);
+$('histo').innerHTML=[['g1','Segundo 0','La regla','«Cuando mueres, renaces en lo que más despreciaste.»'],['g2','Segundo 26','El deseo','La gallina jura vengarse del caballero que la mató.'],['g3','Segundo 36','El peligro','El domingo hay sopa y falta un ingrediente.'],['g4','Segundo 52','El primer giro','Hace fuerza para rugir y pone un huevo ya cocido.'],['g5','Segundo 76','El segundo giro','Del huevo verde nace un dragón.'],['g6','Segundo 86','El último chiste','Se llama Pelusita, y tampoco le gusta el nombre.']].map(([a,s,h,p])=>`<figure><img src="${a}.jpg" alt="" width="540" height="960"><figcaption><span class="t">${s}</span><h3>${h}</h3>${p}</figcaption></figure>`).join('');
+document.querySelectorAll('.copia button').forEach(b=>{const pre=b.closest('.copia').querySelector('pre');b.setAttribute('aria-label','Copiar: '+b.previousElementSibling.textContent);b.onclick=async()=>{try{await navigator.clipboard.writeText(pre.textContent);b.textContent='Copiado'}catch{const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Texto marcado'}setTimeout(()=>b.textContent='Copiar',2000)}});
+const L=[['Bloques','Cajas grises con la proporción del personaje'],['Color y ropa','Piel, gorro y poncho: ya se reconoce de lejos'],['Cara','Ojos, brillo y cejas: ahora piensa algo'],['Luz y lugar','Luz cálida, sombra morada y un fondo'],['Subtítulo','Una o dos palabras, siempre a la misma altura']];
+let n=4,pinta=()=>{};
+$('capas').innerHTML=L.map(([a,b],i)=>`<button data-i="${i}">${a}<small>${b}</small></button>`).join('');
+const pon=i=>{n=i;document.querySelectorAll('#capas button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));$('sub').hidden=i<4;pinta()};
+$('capas').onclick=e=>{const b=e.target.closest('button');if(b)pon(+b.dataset.i)};
+try{
+const T=THREE,R=new T.WebGLRenderer({canvas:$('c'),antialias:true});R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.outputEncoding=T.sRGBEncoding;
+const S=new T.Scene(),C=new T.PerspectiveCamera(32,9/14,.1,60);C.position.set(1.1,2.5,8.6);C.lookAt(0,1.62,0);
+const K=c=>new T.Color(c).convertSRGBToLinear(),M=[],caras=[],lugar=new T.Group();S.add(lugar);
+const geo=(w,h,d,r)=>{const s=new T.Shape(),x=w/2-r,y=h/2-r;s.absarc(x,y,r,0,Math.PI/2);s.absarc(-x,y,r,Math.PI/2,Math.PI);s.absarc(-x,-y,r,Math.PI,Math.PI*1.5);s.absarc(x,-y,r,Math.PI*1.5,Math.PI*2);const b=Math.min(r,d/3),g=new T.ExtrudeGeometry(s,{depth:d-2*b,bevelThickness:b,bevelSize:b*.6,bevelOffset:-b*.6,bevelSegments:4,curveSegments:6});g.translate(0,0,-(d-2*b)/2);return g};
+const mat=c=>{const m=new T.MeshStandardMaterial({color:K(c),roughness:.65});M.push([m,K(c)]);return m};
+const box=(p,w,h,d,c,x,y,z,r=.08)=>{const m=new T.Mesh(geo(w,h,d,r),mat(c));m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;p.add(m);return m};
+const G=new T.Group();S.add(G);
+[-.27,.27].forEach(x=>{box(G,.46,.8,.48,'#2f3f8f',x,.5,0);box(G,.5,.22,.62,'#4a2417',x,.11,.05)});
+box(G,1.14,1.05,.66,'#d8402f',0,1.42,0);const fr=[box(G,1.17,.12,.69,'#ffc23f',0,1.24,0,.04),box(G,1.17,.12,.69,'#1f9a8a',0,1.45,0,.04)];
+const br=[-1,1].map(s=>{const g=new T.Group();g.position.set(s*.76,1.86,0);G.add(g);box(g,.36,.7,.42,'#d8402f',0,-.32,0);box(g,.33,.32,.38,'#c98350',0,-.8,0);return g});
+const H=new T.Group();H.position.y=2.0;G.add(H);box(H,1.2,1.08,1.05,'#c98350',0,.55,0,.2);
+const go=[box(H,1.3,.4,1.15,'#1f9a8a',0,1.06,0,.14),box(H,1.34,.16,1.19,'#ffc23f',0,.88,0,.05),box(H,.9,.34,.85,'#1f9a8a',0,1.32,0,.14),box(H,.3,.3,.3,'#ffc23f',0,1.6,0,.13)];
+const ojo=[-1,1].map(s=>{const g=new T.Group();g.position.set(s*.27,.52,.53);H.add(g);caras.push(g);const e=(r,c,x,y,z,b)=>{const m=new T.Mesh(new T.SphereGeometry(r,24,16),b?new T.MeshBasicMaterial({color:K(c)}):new T.MeshStandardMaterial({color:K(c),roughness:.3}));m.scale.z=.35;m.position.set(x,y,z);g.add(m)};e(.185,'#fff',0,0,0);e(.115,'#6b3416',0,0,.045);e(.065,'#120a0a',0,0,.075);e(.034,'#fff',-.04,.05,.1,1);const c=box(H,.34,.075,.09,'#2a1510',s*.27,.79,.55,.03);c.rotation.z=-s*.16;caras.push(c);return g});
+caras.push(box(H,.24,.06,.06,'#5a1f1a',0,.19,.53,.025));
+const suelo=new T.Mesh(new T.PlaneGeometry(40,40),new T.MeshStandardMaterial({color:K('#5a3a86'),roughness:1}));suelo.rotation.x=-Math.PI/2;suelo.receiveShadow=true;lugar.add(suelo);
+const lb=(...a)=>{const m=box(lugar,...a);M.pop();return m};
+[[-2.6,-4.5,'#b5523a'],[.4,-6,'#7d4a9e'],[3.1,-4.8,'#3f6fa8']].forEach(([x,z,c])=>{lb(2.2,2.1,1.6,c,x,1.05,z);const t=new T.Mesh(new T.ConeGeometry(1.9,1.2,4),new T.MeshStandardMaterial({color:K('#e0633a')}));t.rotation.y=Math.PI/4;t.position.set(x,2.7,z);lugar.add(t);const v=new T.Mesh(new T.PlaneGeometry(.55,.6),new T.MeshBasicMaterial({color:K('#ffe08a')}));v.position.set(x-.5,1.2,z+.82);lugar.add(v);lb(.5,1.1,.1,'#4a2417',x+.5,.55,z+.8,.03)});
+const luna=new T.Mesh(new T.CircleGeometry(2.3,48),new T.MeshBasicMaterial({color:K('#ffa62e')}));luna.position.set(-1.2,4.9,-12);lugar.add(luna);
+const amb=new T.HemisphereLight('#fff','#888',1),sol=new T.DirectionalLight('#fff',.5),con=new T.DirectionalLight('#8f7bff',0);sol.position.set(3,6,5);sol.castShadow=true;sol.shadow.mapSize.set(1024,1024);Object.assign(sol.shadow.camera,{left:-4,right:4,top:5,bottom:-2});con.position.set(-4,4,-5);S.add(amb,sol,con);
+const gris=K('#b9bcc9'),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;let t=1,vis=false;
+const dibuja=t=>{H.rotation.y=.16*Math.sin(t*.9);H.rotation.z=.03*Math.sin(t*1.3);G.scale.y=1+.008*Math.sin(t*2.6);br[0].rotation.x=.12*Math.sin(t*1.6);br[1].rotation.z=.1+.05*Math.sin(t*1.6);br[0].rotation.z=-.1;const p=t%3.2>3.06?.1:1;ojo.forEach(o=>o.scale.y=p);R.render(S,C)};
+pinta=()=>{M.forEach(([m,c])=>m.color.copy(n?c:gris));[...go,...fr].forEach(o=>o.visible=n>0);caras.forEach(o=>o.visible=n>1);const l=n>2;lugar.visible=l;S.background=K(l?'#2a2f7a':'#8d90a3');amb.color.set(l?'#a99cff':'#fff');amb.groundColor.set(l?'#5b2f6e':'#888');amb.intensity=l?.75:.95;sol.color.set(l?'#ffc98a':'#fff');sol.intensity=l?1.5:.45;con.intensity=l?1.3:0;dibuja(t)};
+const mide=()=>{const e=$('esc');R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(e.clientWidth,e.clientHeight,false);C.aspect=e.clientWidth/e.clientHeight;C.updateProjectionMatrix();pinta()};
+const ro=new ResizeObserver(mide);ro.observe($('esc'));
+let corre=0;const paso=ms=>{if(!vis){corre=0;return}t=ms/1000;dibuja(t);corre=requestAnimationFrame(paso)};
+const io=new IntersectionObserver(([e])=>{vis=e.isIntersecting&&!quieto;if(vis&&!corre)corre=requestAnimationFrame(paso)});io.observe($('esc'));
+}catch(e){console.warn(e);$('esc').style.background='url(g6.jpg) center/cover'}
+pon(4);
+}</script></body></html>
