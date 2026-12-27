@@ -5,9 +5,9 @@ Todo corre con Node, ffmpeg y Chromium (Playwright). Se usa siempre desde esta c
 | Carpeta | Qué es | Estado |
 |---|---|---|
 | `baile/` | La Visita bailando, 16 s | Terminado: `videos/la-visita-bailando.mp4` |
-| `espejos/` | El pueblo sin espejos, 90 s | Sonido y escenas listos. Grabadas 7 de 18 partes |
-| `gallina/` | La gallina que fue dragón, 91,6 s | Sonido y escenas listos con el motor nuevo. Solo se vieron unas pocas tomas |
-| `recuerdos/` | Pagar con recuerdos, 87,2 s | Sonido y escenas listos con el motor nuevo. Ninguna toma vista todavía |
+| `espejos/` | El pueblo sin espejos, 90 s | Terminado: `videos/el-pueblo-sin-espejos.mp4` |
+| `gallina/` | La gallina que fue dragón, 91,6 s | Terminado: `videos/la-gallina-que-fue-dragon.mp4` |
+| `recuerdos/` | Pagar con recuerdos, 87,2 s | Terminado: `videos/pagar-con-recuerdos.mp4` |
 
 ## Dos motores
 
@@ -27,7 +27,7 @@ bash motor/unir.sh gallina gallina/audio.flac videos/la-gallina-que-fue-dragon.m
 
 - Fotos sueltas: `node motor/render.cjs gallina sheet 0 1 5.2,18.6`.
 - Sin tarjeta gráfica, poner `SW=1` delante de `render.cjs` y `grabar.cjs`.
-- `grabar.cjs` no repite las partes completas `seg_XXXXX.mp4`. A espejos le faltan las que empiezan en 600, 750, 900, 1050, 1200, 1350, 1500, 1650, 2250, 2400 y 2550.
+- `grabar.cjs` no repite las partes completas `seg_XXXXX.mp4`. Si cambias una toma, quita solo la parte que la contiene y vuelve a correrlo.
 - `espejos/main.js` ya está compilado: no lo recompiles si vas a aprovechar las partes grabadas.
 - Si la memoria gráfica falla, `render.cjs` se detiene con "CONTEXTO PERDIDO" y `grabar.cjs` repite la parte. Después conviene pasar `blackdetect` al video.
 
@@ -54,12 +54,10 @@ Las referencias solo sirven como nivel de calidad; no se copian personajes, hist
 
 Lo que este motor no alcanza: telas y pelo que se mueven solos, luz que rebota de verdad y desenfoque de cámara. Para eso haría falta un programa 3D completo como Blender y un equipo potente.
 
-## Por revisar
+## Al hacer un episodio nuevo
 
-- Gallina: la pared salió muy anaranjada y los troncos manchados. Se corrigió, pero no se volvió a mirar.
-- Mateo: comprobar que la barba no tape la boca.
-- Los sombreros sobre el pelo nuevo (paja, cartero, casco) pueden atravesarse.
-- Falta medir negros, volumen final y número de cuadros de los tres episodios.
+- Mira dos fotos de cada toma antes de grabar. Lo que más falla: objetos o caras cortados por el acercamiento automático (`S.at(-1).solo=1` lo quita), textos del decorado tapados por el subtítulo (va al 72 % de la altura) y luces cálidas que queman la piel.
+- En la nube, con 4 núcleos y `SW=1`, un episodio de 90 s tarda unos 10 minutos con 4 procesos. No gasta créditos.
 
 ## Reglas de la serie
 
