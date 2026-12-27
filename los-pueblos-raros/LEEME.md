@@ -1,4 +1,4 @@
-# Los Pueblos Raros: historias y un baile
+# Los Pueblos Raros: 3 historias y un baile
 
 Todo corre con Node, ffmpeg y Chromium (Playwright). Se usa siempre desde esta carpeta, después de `npm install`.
 
@@ -9,8 +9,6 @@ Todo corre con Node, ffmpeg y Chromium (Playwright). Se usa siempre desde esta c
 | `espejos/` | El pueblo sin espejos, versión anterior (la voz y el audio están aquí) | Terminado: `videos/el-pueblo-sin-espejos.mp4` |
 | `gallina/` | La gallina que fue dragón, 91,6 s | Terminado: `videos/la-gallina-que-fue-dragon.mp4` |
 | `recuerdos/` | Pagar con recuerdos, 87,2 s | Terminado: `videos/pagar-con-recuerdos.mp4` |
-| `turnos/` | El pueblo que duerme por turnos, 99,6 s | Terminado: `videos/el-pueblo-que-duerme-por-turnos.mp4` |
-| `gravedad/` | La gravedad se paga, 92,8 s | Terminado: `videos/la-gravedad-se-paga.mp4` |
 
 ## Dos motores
 
@@ -33,16 +31,6 @@ bash motor/unir.sh gallina gallina/audio.flac videos/la-gallina-que-fue-dragon.m
 - `grabar.cjs` no repite las partes completas `seg_XXXXX.mp4`. Si cambias una toma, quita solo la parte que la contiene y vuelve a correrlo.
 - `espejos/main.js` ya está compilado: no lo recompiles si vas a aprovechar las partes grabadas.
 - Si la memoria gráfica falla, `render.cjs` se detiene con "CONTEXTO PERDIDO" y `grabar.cjs` repite la parte. Después conviene pasar `blackdetect` al video.
-
-## Episodio nuevo, de principio a fin
-
-1. Guion en `guiones/`, de unas 240 palabras: regla rara al inicio, pistas, giro al final, sin pregunta de cierre. Incluir título, texto y etiquetas.
-2. Voz y tiempos con ElevenLabs (voz Jaider, `eleven_v4`, una sola toma; después la transcripción con tiempos). Guardar `voz.mp3`, `w.json` como `[[palabra,inicio,fin],...]` y `dur.json` con unos 2 segundos más que la voz. Quitar de `w.json` las marcas entre corchetes, como `[whispers]`. En la cara, `st.o1` cierra un solo ojo (guiño, de 0 a 1).
-3. `escenas.js`: una toma cada 1 a 3 segundos, cortada en el inicio de una palabra. `turnos/` y `gravedad/` son los mejores ejemplos. El subtítulo cae al 72 % de la altura: la cara va por encima. En vertical, el ancho visible es de solo 0,43 × distancia (con lente de 42).
-4. `bash motor/revisa.sh carpeta 1.2,3.4,...` compila y arma una hoja con esas fotos en `/tmp/H_carpeta.jpg`. Mirarlas todas antes de grabar.
-5. `audio.mjs`, `motor/mezcla.sh` y pasar `audio.wav` a `audio.flac`.
-6. `SW=1 node motor/grabar.cjs carpeta 4` (unos 10 minutos). Esperar a que diga COMPLETO.
-7. `bash motor/entrega.sh carpeta videos/nombre.mp4` une, mide cuadros, volumen y negros, y deja una hoja de 40 fotos en `carpeta/final.jpg`.
 
 ## Sonido
 
@@ -75,3 +63,12 @@ Lo que este motor no alcanza: telas y pelo que se mueven solos, luz que rebota d
 ## Reglas de la serie
 
 No publicar ni programar sin el sí de Dylan. Marcar los videos como hechos con IA y, en YouTube, como no dirigidos a niños.
+
+## Estilo claro (desde los videos del martes 29 de diciembre de 2026)
+
+Poner `const ESTILO='claro';` en `escenas.js`, después de `// usa plaza`. Cambia sin tocar los episodios viejos:
+- `pueb()`: pasto, camino de piedra, árboles, lomas verdes y montes con nieve, con luz de día limpia. `camino:0` quita el camino. Para noche o atardecer usar `pueb({noche:1,...})` o `dia({a,b,sun})`.
+- `sala({dia:1,wall:'#7cc4e8'})`: paredes pintadas de un color. Cambiar el color de cada casa.
+- Menos resplandor, sin velo morado ni motas.
+
+Buscar qué se ve ahora: `node motor/viral_buscar.cjs en-este-pueblo-roblox in-this-town-roblox-story ...` (mide), `node motor/viral_textos.cjs usuario/video/ID ...` (lee lo que dicen) y `node motor/viral_fotos.cjs usuario/video/ID ...` (16 fotos). Solo para estudiar: no guardar en el repositorio videos, fotos ni textos de otros.
