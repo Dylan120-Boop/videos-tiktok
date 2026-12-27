@@ -30,10 +30,10 @@ const FW=768,FH=696,PU=FW/.56;
 const cara=(o,st)=>{const c=document.createElement('canvas');c.width=FW;c.height=FH;const q=c.getContext('2d');const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;let ult='';
  const mz=(h,k)=>{const z=new T.Color(h);z.offsetHSL(0,0,k);return '#'+z.getHexString()};const iris=o.iris||'#7a4a1c',cej=o.brow||o.hair||'#2a1a12';
  const X=x=>FW/2+x*PU,Y=y=>FH/2-(y-.27)*PU;
- const pinta=()=>{const e=st,K=[e.m,e.mk.toFixed(2),e.lx.toFixed(2),e.ly.toFixed(2),e.ls.toFixed(2),e.op.toFixed(2),e.ek.toFixed(2),e.ba.toFixed(2),e.by.toFixed(3),e.sudor,e.lagrima,(e.lagrima||e.sudor)?e.t.toFixed(2):0].join();if(K===ult)return;ult=K;q.clearRect(0,0,FW,FH);q.lineCap=q.lineJoin='round';
+ const pinta=()=>{const e=st,K=[e.m,e.mk.toFixed(2),e.lx.toFixed(2),e.ly.toFixed(2),e.ls.toFixed(2),(e.op+9*(e.o1??1)).toFixed(2),e.ek.toFixed(2),e.ba.toFixed(2),e.by.toFixed(3),e.sudor,e.lagrima,(e.lagrima||e.sudor)?e.t.toFixed(2):0].join();if(K===ult)return;ult=K;q.clearRect(0,0,FW,FH);q.lineCap=q.lineJoin='round';
   // rubor
   if(o.rubor!==0)[-1,1].forEach(d=>{const g=q.createRadialGradient(X(d*.2),Y(.16),4,X(d*.2),Y(.16),70);g.addColorStop(0,'rgba(240,80,80,'+(o.fem||o.nino?.42:.22)+')');g.addColorStop(1,'rgba(240,80,80,0)');q.fillStyle=g;q.fillRect(X(d*.2)-80,Y(.16)-80,160,160)});
-  [-1,1].forEach(d=>{const cx=X(d*.128),cy=Y(.262),ab=Math.max(0,Math.min(1.35,e.ek)),big=1+.35*Math.max(0,ab-1),w=88*big,h=112*big;const op=Math.min(1,ab)*e.op;
+  [-1,1].forEach(d=>{const cx=X(d*.128),cy=Y(.262),ab=Math.max(0,Math.min(1.35,e.ek)),big=1+.35*Math.max(0,ab-1),w=88*big,h=112*big;const op=Math.min(1,ab)*e.op*(d<0?(e.o1??1):1);
    if(op<.16){q.strokeStyle='#2a1512';q.lineWidth=13;q.beginPath();q.moveTo(cx-w*.85,cy+12);q.quadraticCurveTo(cx,cy+46,cx+w*.85,cy+12);q.stroke();if(o.fem)[0,1].forEach(i=>{q.lineWidth=8;q.beginPath();q.moveTo(cx+d*w*(.85-i*.3),cy+14+i*12);q.lineTo(cx+d*w*(1.12-i*.3),cy+30+i*14);q.stroke()})}
    else{const ojo=()=>{q.beginPath();q.moveTo(cx-w,cy-h*.25);q.bezierCurveTo(cx-w*.95,cy-h*1.05,cx+w*.95,cy-h*1.05,cx+w,cy-h*.25);q.bezierCurveTo(cx+w*1.05,cy+h*.65,cx+w*.55,cy+h,cx,cy+h);q.bezierCurveTo(cx-w*.55,cy+h,cx-w*1.05,cy+h*.65,cx-w,cy-h*.25);q.closePath()};
     const ty=cy-h*.82+(1-op)*h*1.7;const inc=d*e.ba*34;
