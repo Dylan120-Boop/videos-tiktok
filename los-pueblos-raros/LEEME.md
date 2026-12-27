@@ -5,14 +5,15 @@ Todo corre con Node, ffmpeg y Chromium (Playwright). Se usa siempre desde esta c
 | Carpeta | Qué es | Estado |
 |---|---|---|
 | `baile/` | La Visita bailando, 16 s | Terminado: `videos/la-visita-bailando.mp4` |
-| `espejos/` | El pueblo sin espejos, 90 s | Terminado: `videos/el-pueblo-sin-espejos.mp4` |
+| `espejos2/` | El pueblo sin espejos, 90 s, calidad nueva | Terminado: `videos/el-pueblo-sin-espejos-calidad-nueva.mp4` |
+| `espejos/` | El pueblo sin espejos, versión anterior (la voz y el audio están aquí) | Terminado: `videos/el-pueblo-sin-espejos.mp4` |
 | `gallina/` | La gallina que fue dragón, 91,6 s | Terminado: `videos/la-gallina-que-fue-dragon.mp4` |
 | `recuerdos/` | Pagar con recuerdos, 87,2 s | Terminado: `videos/pagar-con-recuerdos.mp4` |
 
 ## Dos motores
 
 - `motor/`: calidad anterior. Lo usan `espejos/` y `baile/`.
-- `motor2/`: calidad nueva. Lo usan `gallina/` y `recuerdos/`.
+- `motor2/`: calidad nueva. Lo usan `gallina/`, `recuerdos/` y `espejos2/` (este se une con `espejos/audio.flac`).
 - Las herramientas (`build.sh`, `render.cjs`, `grabar.cjs`, `mezcla.sh`, `unir.sh`, `hoja.sh`, `son.mjs`) están en `motor/` y sirven para los dos.
 
 ## Pasos para un video
