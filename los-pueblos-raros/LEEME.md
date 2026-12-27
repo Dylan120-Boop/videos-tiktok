@@ -12,6 +12,9 @@ Todo corre con Node, ffmpeg y Chromium (Playwright). Se usa siempre desde esta c
 | `turnos/` | El pueblo que duerme por turnos, 99,6 s | Terminado: `videos/el-pueblo-que-duerme-por-turnos.mp4` |
 | `gravedad/` | La gravedad se paga, 92,8 s | Terminado: `videos/la-gravedad-se-paga.mp4` |
 | `anuncio-pixel/` | Anuncio de muestra de Pixel Studio, 28,8 s (no es de la serie) | Terminado: `videos/anuncio-pixel-studio.mp4` |
+| `anuncio-gimnasio/` | Anuncio de muestra para gimnasios, 29,6 s, negocio inventado (no es de la serie) | Terminado: `videos/anuncio-gimnasio.mp4` |
+| `anuncio-barberia/` | Anuncio de muestra para barberías, 30,8 s, negocio inventado (no es de la serie) | Terminado: `videos/anuncio-barberia.mp4` |
+| `anuncio-unas/` | Anuncio de muestra para salones de uñas, 33,2 s, negocio inventado (no es de la serie) | Terminado: `videos/anuncio-unas.mp4` |
 
 ## Dos motores
 
