@@ -37,7 +37,7 @@ bash motor/unir.sh gallina gallina/audio.flac videos/la-gallina-que-fue-dragon.m
 ## Episodio nuevo, de principio a fin
 
 1. Guion en `guiones/`, de unas 240 palabras: regla rara al inicio, pistas, giro al final, sin pregunta de cierre. Incluir título, texto y etiquetas.
-2. Voz y tiempos con ElevenLabs (voz Jaider, `eleven_v4`, una sola toma; después la transcripción con tiempos). Guardar `voz.mp3`, `w.json` como `[[palabra,inicio,fin],...]` y `dur.json` con unos 2 segundos más que la voz.
+2. Voz y tiempos con ElevenLabs (voz Jaider, `eleven_v4`, una sola toma; después la transcripción con tiempos). Guardar `voz.mp3`, `w.json` como `[[palabra,inicio,fin],...]` y `dur.json` con unos 2 segundos más que la voz. Quitar de `w.json` las marcas entre corchetes, como `[whispers]`. En la cara, `st.o1` cierra un solo ojo (guiño, de 0 a 1).
 3. `escenas.js`: una toma cada 1 a 3 segundos, cortada en el inicio de una palabra. `turnos/` y `gravedad/` son los mejores ejemplos. El subtítulo cae al 72 % de la altura: la cara va por encima. En vertical, el ancho visible es de solo 0,43 × distancia (con lente de 42).
 4. `bash motor/revisa.sh carpeta 1.2,3.4,...` compila y arma una hoja con esas fotos en `/tmp/H_carpeta.jpg`. Mirarlas todas antes de grabar.
 5. `audio.mjs`, `motor/mezcla.sh` y pasar `audio.wav` a `audio.flac`.
