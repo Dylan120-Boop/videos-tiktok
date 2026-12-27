@@ -1,5 +1,5 @@
 // ---- decorados y ayudas comunes de los episodios nuevos ----
-const dia=(o={})=>{setNight(0);const s=new T.Scene();sky(s,o.a||'#4f9fe0',o.b||'#ffe9cf');light(s,{sun:o.sun||'#ffe3b8',i:o.i??2.6,amb:o.amb??1.3,r:o.r||10,at:o.at||[0,0,0]});return s};
+const dia=(o={})=>{setNight(0);const s=new T.Scene();sky(s,o.a||'#4f9fe0',o.b||'#ffe9cf');light(s,{sun:o.sun||'#ffe3b8',i:o.i??3.3,amb:o.amb??1.9,r:o.r||10,at:o.at||[0,0,0]});return s};
 const plazaDia=(o={})=>{const s=dia({at:[0,0,14],r:15,...o});town(s,o);return s};
 // ---- piezas unidas en una sola malla, con color y veta ----
 const veta=(()=>{const R=rng(12),c=document.createElement('canvas');c.width=512;c.height=256;const g=c.getContext('2d');g.fillStyle='#f4f0ee';g.fillRect(0,0,512,256);for(let i=0;i<70;i++){g.strokeStyle='rgba(60,25,30,'+(.05+R()*.17)+')';g.lineWidth=1+R()*3.5;const y=R()*256,a=R()*9;g.beginPath();g.moveTo(-5,y);for(let x=0;x<=520;x+=26)g.lineTo(x,y+Math.sin(x*.012+a)*7);g.stroke()}for(let i=0;i<3;i++){const x=R()*512,y=30+R()*196;for(let k=5;k>0;k--){g.strokeStyle='rgba(60,25,30,.3)';g.lineWidth=2;g.beginPath();g.ellipse(x,y,k*6,k*3.2,0,0,7);g.stroke()}}const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;return()=>t.clone()})();
