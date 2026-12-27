@@ -1,0 +1,5 @@
+# casi-caigo-piloto
+
+Voz de ElevenLabs: Elizabeth, QEIGKjGpQkPi1Fkscuqc, modelo eleven_v4.
+
+Me pagaron quinientos bolivianos por cuatro chompas. Y no me llegó ni uno. Sábado, puesto lleno. Viene un señor de sombrero elegante, y se lleva cuatro chompas sin regatear. En mi mercado, el que no regatea, o está enamorado... o esconde algo. Ya le pagué, casera, mire. Y me pone su celular en la cara. El monto, exacto. Mi nombre, completo. Hasta tenía un solcito. Yo ya estaba embolsando. Y mi nieta, sin soltar su helado, me dice: Abuela... ¿y en tu celular? Miré el mío. Nada. El sistema está lento, me dice. Apúrese, que me espera el taxi. Ah, no hay problema. Yo también soy lenta. Le saqué una silla. Le invité un café. Y esperamos. Al minuto dos, ya sudaba. Al minuto cinco, preguntó por el baño. Y en mi puesto no hay baño. Salió corriendo. Sin chompas. Y sin sombrero. Una captura se inventa en un minuto. La plata, no. Así que no mires su pantalla. Mira la tuya. Si no llegó a tu cuenta, no sale de tu puesto. Al rato entró el taxista, buscándolo. También le había pagado. Con una captura... muy bonita.
