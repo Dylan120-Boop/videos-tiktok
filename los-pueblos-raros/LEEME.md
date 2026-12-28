@@ -73,4 +73,13 @@ Poner `const ESTILO='claro';` en `escenas.js`, después de `// usa plaza`. Cambi
 
 Buscar qué se ve ahora: `node motor/viral_buscar.cjs en-este-pueblo-roblox in-this-town-roblox-story ...` (mide), `node motor/viral_textos.cjs usuario/video/ID ...` (lee lo que dicen) y `node motor/viral_fotos.cjs usuario/video/ID ...` (16 fotos). Solo para estudiar: no guardar en el repositorio videos, fotos ni textos de otros.
 
-Protagonista fijo: `P(s,nico({x,z}))` (gorro rojo a rayas con pompón y poncho verde azulado). Sale en la primera toma, saluda o reacciona de frente, y cuenta la historia en primera persona. Los números de la regla van en un letrero sobre su cabeza (y≈2.7, ancho ≤1.65). `node motor/viral_cuenta.cjs usuario` lista los videos de una cuenta con hora y vistas.
+Protagonista fijo en Instagram y YouTube: `P(s,nico({x,z}))` (piel clara, pelo negro, chompa turquesa y bufanda roja; sin poncho ni gorro, por pedido de Dylan). Sale en la primera toma y cuenta la historia en primera persona. Los números de la regla van en un letrero sobre su cabeza (y≈2.7, ancho ≤1.65). `node motor/viral_cuenta.cjs usuario` lista los videos de una cuenta con hora y vistas.
+
+## Voz de Dylan (Instagram)
+
+Los videos de Instagram salen con la voz de Dylan. Con el episodio ya hecho y su audio transcrito a `palabras.json` (`[["En",0.0,0.16],...]`):
+
+1. `node motor/mivoz.mjs llama audio.m4a palabras.json` crea `llama-voz/`. Avisa qué palabras no coinciden.
+2. `MAPA=llama-voz/mapa.json node llama-voz/audio.mjs` y después mezcla, `audio.flac`, `build.sh`, `grabar.cjs` y `entrega.sh` como siempre, con la carpeta `llama-voz`.
+
+Las tomas, la música y los sonidos se mueven a las palabras de la voz nueva; los subtítulos muestran lo que él dijo. Si repitió una frase, cortar el error del audio antes de transcribir.

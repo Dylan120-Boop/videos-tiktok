@@ -7,7 +7,7 @@ const mix=(a,b,k)=>a.map((v,i)=>lerp(v,b[i],k));
 const look=(p,t,f=35,roll=0)=>{cam.fov=f;cam.position.set(...p);cam.up.set(roll,1,0);cam.lookAt(...t);cam.updateProjectionMatrix()};
 const mv=(p0,p1,t0,t1,k,f0=35,f1=f0,r=0)=>{k=cl(k);look(mix(p0,p1,k),mix(t0,t1,k),lerp(f0,f1,k),r)};
 const S=[];const shot=(a,build)=>S.push({a,build});
-const nico=o=>C.boy({iris:'#6b3d17',...o}),papa=o=>({leg:.68,shirt:'#8a3b2a',pants:'#3b3f55',style:'x',hair:'#2a1a12',stache:1,skin:'#c0855a',...o}),mama=o=>C.mama({shirt:'#2f8f6b',...o});
+const nico=o=>({shirt:'#12a8b8',sleeve:'#12a8b8',liso:1,bufanda:'#e8283a',style:'spiky',hair:'#17131c',iris:'#5a3418',pants:'#2b3a67',shoe:'#f2f2f2',skin:'#f6cfae',nose:'#e8b592',leg:.28,...o}),papa=o=>({leg:.68,shirt:'#8a3b2a',pants:'#3b3f55',style:'x',hair:'#2a1a12',stache:1,skin:'#c0855a',...o}),mama=o=>C.mama({shirt:'#2f8f6b',...o});
 const vec=o=>({straw:1,stache:1,shirt:'#e8e0cc',skin:'#b9794e',...o});
 // ---- luz de noche ----
 const glowT=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),q=g.createRadialGradient(64,64,0,64,64,64);q.addColorStop(0,'rgba(255,255,255,1)');q.addColorStop(.25,'rgba(255,255,255,.42)');q.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=q;g.fillRect(0,0,128,128);return new T.CanvasTexture(c)})();
