@@ -75,11 +75,11 @@ Buscar qué se ve ahora: `node motor/viral_buscar.cjs en-este-pueblo-roblox in-t
 
 Protagonista fijo en Instagram y YouTube: `P(s,nico({x,z}))` (piel clara, pelo negro, chompa turquesa y bufanda roja; sin poncho ni gorro, por pedido de Dylan). Sale en la primera toma y cuenta la historia en primera persona. Los números de la regla van en un letrero sobre su cabeza (y≈2.7, ancho ≤1.65). `node motor/viral_cuenta.cjs usuario` lista los videos de una cuenta con hora y vistas.
 
-## Voz de Dylan (Instagram)
+## Cambiar la voz de un episodio ya hecho
 
-Los videos de Instagram salen con la voz de Dylan. Con el episodio ya hecho y su audio transcrito a `palabras.json` (`[["En",0.0,0.16],...]`):
+Los videos salen con la voz clonada de Dylan en ElevenLabs. Para poner otra voz a un episodio, con el audio nuevo transcrito a `palabras.json` (`[["En",0.0,0.16],...]`):
 
 1. `node motor/mivoz.mjs llama audio.m4a palabras.json` crea `llama-voz/`. Avisa qué palabras no coinciden.
 2. `MAPA=llama-voz/mapa.json node llama-voz/audio.mjs` y después mezcla, `audio.flac`, `build.sh`, `grabar.cjs` y `entrega.sh` como siempre, con la carpeta `llama-voz`.
 
-Las tomas, la música y los sonidos se mueven a las palabras de la voz nueva; los subtítulos muestran lo que él dijo. Si repitió una frase, cortar el error del audio antes de transcribir.
+Las tomas, la música y los sonidos se mueven a las palabras de la voz nueva; los subtítulos muestran lo que dice esa voz. Si es una grabación con frases repetidas, cortar el error antes de transcribir.
