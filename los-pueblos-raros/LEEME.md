@@ -75,6 +75,12 @@ Buscar qué se ve ahora: `node motor/viral_buscar.cjs en-este-pueblo-roblox in-t
 
 Protagonista fijo en Instagram y YouTube: `P(s,nico({x,z}))` (piel clara, pelo negro, chompa turquesa y bufanda roja; sin poncho ni gorro, por pedido de Dylan). Sale en la primera toma y cuenta la historia en primera persona. Los números de la regla van en un letrero sobre su cabeza (y≈2.7, ancho ≤1.65). `node motor/viral_cuenta.cjs usuario` lista los videos de una cuenta con hora y vistas.
 
+## Elenco y temas de música listos (desde el 28 de diciembre de 2026)
+
+- `motor2/elenco.js`: poner `// usa plaza y elenco` en la primera línea de `escenas.js`. Trae el elenco (`cast()`), decorados (`plaza`, `cuarto`, `kiosco`), objetos (papel, reloj, caja, perro, hoyo...) y `pl(inicio, decorado, [[personaje,{opciones}]], [cámara], fn)`, que aleja la cámara sola para que nadie quede bajo los subtítulos.
+- `motor/temas.mjs`: `abre('carpeta')` da los instrumentos y los temas `salta` (humor), `tierna` (emoción) y `tensa`. Se anclan a palabras de la voz con `en('frase', cuál)`. Ejemplos: `hipo/audio.mjs`, `hoyo/audio.mjs`, `devolver/audio.mjs`.
+- `bash motor/ver.sh CARPETA`: dos fotos por toma en rejillas, para revisar antes de grabar.
+
 ## Cambiar la voz de un episodio ya hecho
 
 Los videos salen con la voz clonada de Dylan en ElevenLabs. Para poner otra voz a un episodio, con el audio nuevo transcrito a `palabras.json` (`[["En",0.0,0.16],...]`):
