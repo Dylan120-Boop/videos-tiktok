@@ -40,7 +40,7 @@ const CASTING={
 };
 const REPARTO={...COMUN,...(CASTING[EPISODIO]||{})};
 globalThis.ELENCO=o=>{const n=REPARTO[o.shirt];if(o.quien||!n){return{...o,bowler:0,straw:0}}const q=n=='dante'?DANTE:FIJOS[n],viejo=n=='dante'&&o.barba?{hair:o.hair,brow:o.brow,barba:1,glasses:o.glasses}:{};
- const r={...o,bowler:0,straw:0,chullo:0,poncho:0,saturno:0,robe:0,veil:0,bow:0,fem:0,skirt:0,glasses:0,barba:0,stache:0,sleeve:0,...q,...viejo};if(o.style=='bald'&&n!='dante'&&o.leg<.2)r.style='bald';return r};
+ const r={...o,bowler:0,straw:0,chullo:0,poncho:0,saturno:0,robe:0,veil:0,bow:0,fem:0,skirt:0,glasses:0,barba:0,stache:0,sleeve:0,...q,...viejo};if(EPISODIO=='carbon'&&n=='abuela')r.shoe=r.pants=r.skin;if(o.style=='bald'&&n!='dante'&&o.leg<.2)r.style='bald';return r};
 const rayo=(p,c,x,y,z,s)=>{const f=new T.Shape();[[.02,.13],[-.075,-.015],[-.01,-.015],[-.035,-.13],[.075,.03],[.008,.03],[.06,.13]].forEach(([a,b],i)=>i?f.lineTo(a*s,b*s):f.moveTo(a*s,b*s));const m=add(p,new T.ExtrudeGeometry(f,{depth:.018,bevelEnabled:false}),new T.MeshStandardMaterial({color:c,roughness:.5,emissive:c,emissiveIntensity:.18}),x,y,z);return m};
 globalThis.VISTE=(me,o)=>{const osc=(h,k)=>{const z=new T.Color(h);z.offsetHSL(0,0,k);return '#'+z.getHexString()};
  if(o.capucha){const c=o.capucha,h=add(me.up,new T.TorusGeometry(.225,.085,12,28),c,0,.57,-.045);h.rotation.x=Math.PI/2-.22;h.scale.y=.88;const b=sph(me.up,.23,osc(c,-.05),0,.47,-.2);b.scale.set(1.1,.95,.55);
