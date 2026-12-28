@@ -1,0 +1,30 @@
+import{banda}from'../motor/son.mjs';const D=JSON.parse(await(await import('fs')).promises.readFile('noche/dur.json' )).dur,m=banda(D),f=banda(D),PI=Math.PI;
+// el tema de la llamita (caja de música en fa) vuelve en menor mientras no sabemos quién es la bestia, y como canción de cuna al final
+const Am=[[38,50,53,57],[34,50,53,58],[31,50,55,58],[33,49,52,57]],F2=[[41,57,60,65],[38,57,62,65],[46,58,62,65],[36,55,60,64]],T=[77,81,84,81,86,84,81,77,82,81,77,74,76,79,84,79],Tm=[74,77,81,77,82,81,77,74,79,77,74,70,73,76,81,76];
+const tambor=(t,g=.4,k=62)=>f.put(t,.5,x=>Math.sin(2*PI*(k*x-22*x*x))*Math.exp(-x*8)+(Math.random()-.5)*.35*Math.exp(-x*45),g);
+const sigilo=(t0,t1,g=1,b=.36)=>{for(let k=0;t0+k*b<t1;k++){const t=t0+k*b,c=Am[(k>>3)%4];if(k%2==0)m.punteo(t,c[0]+12,.12*g,-.1);else m.punteo(t,c[1+(k>>1)%3],.07*g,.3);if(k%8==0)m.pad(t,[c[1],c[2],c[3]],Math.min(b*8.4,t1-t+.5),.035*g,.5);if(k%8==3)m.caja(t,Tm[(k>>2)%16],.06*g,1.6)}};
+const susto2=(t0,t1,g=1,b=.18)=>{for(let k=0;t0+k*b<t1;k++){const t=t0+k*b,c=Am[(k>>3)%4];m.punteo(t,c[1+[0,2,1,2][k%4]],.09*g,k%2?.35:-.35);if(k%4==0){m.tuba(t,c[0],.18,.18*g);tambor(t,.16*g)}}};
+const marcha=(t0,t1,g=1,b=.3)=>{for(let k=0;t0+k*b<t1;k++){const t=t0+k*b,c=Am[(k>>3)%4];m.tuba(t,c[0]+(k%2?7:0),.2,.2*g);if(k%2)[1,2,3].forEach(i=>m.punteo(t,c[i],.06*g,(i-2)*.4));if(k%4==2)m.clap(t,.08*g)}};
+const tema=(t0,t1,g=1,b=.46,L=T,C=F2)=>{for(let k=0;t0+k*b<t1;k++){const t=t0+k*b,c=C[(k>>2)%4];if(k%4==0)m.pad(t,[c[1],c[2],c[3]],Math.min(b*4.4,t1-t+.6),.042*g,.6);m.caja(t,L[k%16],.115*g,1.9);if(k%2==0)m.punteo(t,c[1+(k>>1)%3]-12,.05*g,.2)}};
+const cuna=(t0,t1,g=1,b=.5)=>{for(let k=0;t0+k*b<t1;k++){const t=t0+k*b,c=F2[Math.floor(k/3)%4];if(k%3==0){m.pad(t,[c[1],c[2],c[3]],Math.min(b*3.3,t1-t+.6),.04*g,.5);m.piano(t,c[0],.1*g,3)}else m.punteo(t,c[2]-(k%3==1?0:-3),.045*g,.2);m.caja(t,T[k%16],.1*g,1.8)}};
+susto2(0,1.8,.7);m.grave(2.05,3.1,.26,34);tambor(3.0,.5,44);tambor(3.9,.6,42);tambor(4.7,.6,40);sigilo(5.2,10.4,.9);m.grave(10.7,4.9,.24,33);tambor(12.02,.75,38);m.pad(12.05,[38,44,50,53],3.2,.07,.2);
+marcha(15.7,24.3,.95);sigilo(24.7,29.4,.7,.42);[29.75,30.8].forEach(t=>{tambor(t,.45,48)});susto2(29.6,31.5,.8);m.grave(31.6,1.5,.2,36);[31.8,32.1,32.4,32.7].forEach((t,i)=>tambor(t,.12+.05*i,52));
+m.pad(33.2,[53,57,60,65],1.9,.045,.3);[77,81,84].forEach((n,i)=>m.caja(33.6+i*.22,n,.11,1.6));tema(35.4,41.2,.75,.5);tema(41.4,44.9,.55,.6,Tm,Am);m.pad(45.1,[46,53,58,62],1.6,.045,.5);tambor(46.3,.35,46);m.pad(46.3,[45,52,57,61],1.9,.05,.3);
+{const b=.7;[[48.1,[50,53,57,62],69],[49.5,[46,53,58,62],70],[50.9,[53,57,60,65],72],[52.2,[48,55,60,64],67]].forEach(([t,c,n])=>{m.pad(t,c,1.6,.05,.5);m.piano(t,c[0],.12,3);m.piano(t+.35,n,.14,3);m.piano(t+b,n+3,.11,3)})}
+tema(53.1,56.7,.5,.72,Tm,Am);
+for(let k=0;57.0+k*.4<68.3;k++){const t=57+k*.4,c=F2[(k>>2)%4],g=.35+.65*Math.min(1,k/22);m.caja(t,T[k%16],.115*g,1.6);if(k%4==0){m.pad(t,[c[1],c[2],c[3]],1.75,.045*g,.4);m.piano(t,c[0],.13*g,3)}if(k>7&&k%2)m.punteo(t,c[1+(k>>1)%3],.07*g,.25);if(k>16&&k%2==0)m.punteo(t,c[1+(k>>1)%3]+12,.06*g,-.25)}
+m.pad(68.6,[41,53,57,60,65,69],2.6,.055,.3);[77,81,84,89,93,96].forEach((n,i)=>m.caja(68.75+i*.13,n,.1,2));cuna(70.9,72.8,.8,.45);cuna(74.7,80.1,1);marcha(80.3,82.4,.6,.34);m.pad(82.5,[50,57,62,65],1.4,.035,.3);[72,77,81,84].forEach((n,i)=>m.caja(84.15+i*.09,n,.13,1.6));cuna(84.6,D-.9,.9,.42);m.tuba(D-.8,41,.5,.18);m.caja(D-.8,89,.12,1.6);
+// efectos
+const grr=(t,d,g=.2,a=48,ag=0)=>{let ph=0,l=0;f.put(t,d,x=>{const u=x/d;ph+=(a+ag*Math.sin(PI*u)+5*Math.sin(x*23))/44100;const w=2*(ph%1)-1;l+=.13*(w-l);return(l*1.6+(Math.random()-.5)*.12)*Math.sin(PI*u)**.7*(1+.35*Math.sin(x*70))},g)};
+const gemido=(t,d=.9,g=.14,a=230)=>{let ph=0;f.put(t,d,x=>{const u=x/d;ph+=(a*(1.25-.45*u)+7*Math.sin(x*34))/44100;return(Math.sin(2*PI*ph)+.4*Math.sin(4*PI*ph))*Math.sin(PI*u)*.7},g)};
+const soplo=(t,g=.14)=>f.fus(t,.28,g);const gota=(t,g=.2,k=900)=>f.put(t,.13,x=>Math.sin(2*PI*(k*x+k*3.4*x*x))*Math.exp(-x*30),g);
+const llm=(t0,d,g=.1)=>{let a=0;f.put(t0,d,x=>{const r=Math.random()*2-1;a+=.06*(r-a);return(a*3+(Math.random()<.0009?r*1.6:0))*Math.min(1,x*6)*Math.min(1,(d-x)*4)},g)};
+const miau=(t,g=.12)=>{let ph=0;f.put(t,.5,x=>{const u=x/.5;ph+=(520+260*Math.sin(PI*u))/44100;return(Math.sin(2*PI*ph)+.5*Math.sin(4*PI*ph)+.25*Math.sin(6*PI*ph))*Math.sin(PI*u)*.6},g)};
+f.pasos(.1,9,.2,.14);llm(0,2,.1);grr(2.9,2.0,.3);f.viento(2.1,3,.16);[5.9,6.25,6.65].forEach(t=>soplo(t,.17));for(let i=0;i<4;i++)f.tic(7.6+i*.33,.14,1200);f.viento(9.1,1.6,.2);f.pop(12.03,.14,180);grr(13.8,1.6,.34);
+f.pasos(15.95,5,.14,.1);f.fus(18.2,.25,.16);f.golpe(18.5,.12);f.fus(20.2,.4,.24);f.golpe(20.6,.25);f.pasos(22.2,14,.16,.12);f.crujido(23,.08);
+f.crujido(25.2,.25);f.crujido(26.3,.2);f.tic(27.9,.05,700);[28.9,29.25].forEach(t=>f.pop(t,.1,260));f.golpe(29.95,.55);f.crujido(29.9,.3);[30.1,30.2,30.33].forEach((t,i)=>f.ding(t,[84,79,88][i],.06));f.golpe(31.05,.55);f.crujido(31.0,.3);miau(31.1,.14);f.ding(32.7,72,.06);f.fus(33.25,.35,.12);llm(33.1,3.8,.08);llm(41.3,3.6,.05);
+grr(38.1,1.0,.1,40);grr(39.2,1.0,.1,38);grr(45.2,.9,.22);grr(46.3,1.4,.28,52,10);gemido(48.2,1.0,.16,210);[48.7,49.2].forEach(t=>gota(t,.14,700));gemido(52.7,.5,.07,240);llm(53.1,3.6,.05);gemido(55.8,.8,.08,180);
+f.fus(57.95,.2,.12);llm(58,1.1,.08);f.pasos(59.1,3,.3,.1);f.pasos(60,5,.36,.1);f.pop(62.9,.12,900);f.pasos(62,4,.36,.09);f.pasos(63.8,6,.5,.07);f.tic(67.5,.1,900);
+[68.8,69,69.2,69.45,69.7,69.95].forEach((t,i)=>f.ding(t,[93,98,96,101,105,103][i],.035));gemido(71.2,.5,.08,260);{let ph=0;f.put(72.15,.85,x=>{const u=x/.85;ph+=(150*(1.5-.8*u))/44100;const w=Math.sin(2*PI*ph)+.5*Math.sin(4*PI*ph)+.3*Math.sin(6*PI*ph)+(Math.random()-.5)*.5;return w*Math.sin(PI*u)*.6},.3)}
+[73.0,74.2].forEach(t=>{grr(t,.75,.5,58,16);f.fus(t+.72,.4,.12)});f.pop(75.1,.3,300);f.ding(75.3,84,.05);[76.6,78.4].forEach(t=>grr(t,1.2,.05,40));f.fus(78.9,.2,.05);f.pasos(80.3,6,.36,.09);f.tic(82.8,.03);f.fus(84.0,.3,.2,0);f.pop(84.3,.2);f.boing(84.35,.08);
+m.guardar('noche-voz/mus.wav');f.guardar('noche-voz/fx.wav');

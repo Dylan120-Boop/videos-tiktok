@@ -3,8 +3,10 @@ import fs from 'fs';export const sr=44100;const s=Math.sin,P2=Math.PI*2;export c
 // TK=1: usa tiktok/<episodio>/warp.json para mover cada nota y efecto a los tiempos de la voz nueva
 const epi=process.argv[1]?.split(/[\\/]/).at(-2),TK=process.env.TK&&JSON.parse(fs.readFileSync(`tiktok/${epi}/warp.json`)),W=TK&&TK.WARP;
 const mover=t=>{if(!W)return t;let k=1;while(k<W.length-1&&W[k][1]<=t)k++;const a=W[k-1],b=W[k];return a[0]+(b[1]>a[1]?(t-a[1])/(b[1]-a[1]):0)*(b[0]-a[0])};
-export const banda=dur=>{if(TK)dur=JSON.parse(fs.readFileSync(`tiktok/${epi}/dur.json`)).dur;const N=Math.round(dur*sr),L=new Float32Array(N),R=new Float32Array(N);let sd=7;const rnd=()=>((sd=sd*16807%2147483647)/2147483647)*2-1;
-const put=(t,d,f,g=1,pan=0)=>{const a=Math.round(mover(t)*sr),n=Math.round(d*sr),l=g*Math.min(1,1-pan),r=g*Math.min(1,1+pan);for(let i=0;i<n&&a+i<N;i++){if(a+i<0)continue;const v=f(i/sr);L[a+i]+=v*l;R[a+i]+=v*r}};
+// con MAPA=carpeta/mapa.json los sonidos se mueven a los tiempos de la voz nueva
+const MP=process.env.MAPA?JSON.parse(fs.readFileSync(process.env.MAPA)):0;const nuevo=t=>{if(!MP)return t;const{de,a}=MP;let k=1;while(k<de.length-1&&t>de[k])k++;return a[k-1]+(a[k]-a[k-1])*Math.min(1,(t-de[k-1])/Math.max(.001,de[k]-de[k-1]))};
+export const banda=dur0=>{const dur=TK?JSON.parse(fs.readFileSync(`tiktok/${epi}/dur.json`)).dur:MP?MP.dur:dur0;const N=Math.round(dur*sr),L=new Float32Array(N),R=new Float32Array(N);let sd=7;const rnd=()=>((sd=sd*16807%2147483647)/2147483647)*2-1;
+const put=(t,d,f,g=1,pan=0)=>{const a=Math.round((W?mover(t):nuevo(t))*sr),n=Math.round(d*sr),l=g*Math.min(1,1-pan),r=g*Math.min(1,1+pan);for(let i=0;i<n&&a+i<N;i++){if(a+i<0)continue;const v=f(i/sr);L[a+i]+=v*l;R[a+i]+=v*r}};
 const b={put,rnd,
 kick:(t,g=.7)=>put(t,.32,x=>s(P2*(48*x+9*(1-Math.exp(-x*28))))*Math.exp(-x*11),g),
 clap:(t,g=.3)=>{let y=0;put(t,.2,x=>{const n=rnd();y+=.45*(n-y);return(n-y)*Math.exp(-x*22)},g)},

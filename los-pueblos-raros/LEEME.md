@@ -73,7 +73,22 @@ Poner `const ESTILO='claro';` en `escenas.js`, después de `// usa plaza`. Cambi
 
 Buscar qué se ve ahora: `node motor/viral_buscar.cjs en-este-pueblo-roblox in-this-town-roblox-story ...` (mide), `node motor/viral_textos.cjs usuario/video/ID ...` (lee lo que dicen) y `node motor/viral_fotos.cjs usuario/video/ID ...` (16 fotos). Solo para estudiar: no guardar en el repositorio videos, fotos ni textos de otros.
 
-Protagonista fijo: `P(s,nico({x,z}))` (gorro rojo a rayas con pompón y poncho verde azulado). Sale en la primera toma, saluda o reacciona de frente, y cuenta la historia en primera persona. Los números de la regla van en un letrero sobre su cabeza (y≈2.7, ancho ≤1.65). `node motor/viral_cuenta.cjs usuario` lista los videos de una cuenta con hora y vistas.
+Protagonista fijo en Instagram y YouTube: `P(s,nico({x,z}))` (piel clara, pelo negro, chompa turquesa y bufanda roja; sin poncho ni gorro, por pedido de Dylan). Sale en la primera toma y cuenta la historia en primera persona. Los números de la regla van en un letrero sobre su cabeza (y≈2.7, ancho ≤1.65). `node motor/viral_cuenta.cjs usuario` lista los videos de una cuenta con hora y vistas.
+
+## Elenco y temas de música listos (desde el 28 de diciembre de 2026)
+
+- `motor2/elenco.js`: poner `// usa plaza y elenco` en la primera línea de `escenas.js`. Trae el elenco (`cast()`), decorados (`plaza`, `cuarto`, `kiosco`), objetos (papel, reloj, caja, perro, hoyo...) y `pl(inicio, decorado, [[personaje,{opciones}]], [cámara], fn)`, que aleja la cámara sola para que nadie quede bajo los subtítulos.
+- `motor/temas.mjs`: `abre('carpeta')` da los instrumentos y los temas `salta` (humor), `tierna` (emoción) y `tensa`. Se anclan a palabras de la voz con `en('frase', cuál)`. Ejemplos: `hipo/audio.mjs`, `hoyo/audio.mjs`, `devolver/audio.mjs`.
+- `bash motor/ver.sh CARPETA`: dos fotos por toma en rejillas, para revisar antes de grabar.
+
+## Cambiar la voz de un episodio ya hecho
+
+Los videos salen con la voz clonada de Dylan en ElevenLabs. Para poner otra voz a un episodio, con el audio nuevo transcrito a `palabras.json` (`[["En",0.0,0.16],...]`):
+
+1. `node motor/mivoz.mjs llama audio.m4a palabras.json` crea `llama-voz/`. Avisa qué palabras no coinciden.
+2. `MAPA=llama-voz/mapa.json node llama-voz/audio.mjs` y después mezcla, `audio.flac`, `build.sh`, `grabar.cjs` y `entrega.sh` como siempre, con la carpeta `llama-voz`.
+
+Las tomas, la música y los sonidos se mueven a las palabras de la voz nueva; los subtítulos muestran lo que dice esa voz. Si es una grabación con frases repetidas, cortar el error antes de transcribir.
 
 ## Versión de TikTok: Dante y su grupo
 
@@ -86,3 +101,7 @@ TikTok tiene otro elenco (`motor2/elenco-tiktok.js`). Dante es el protagonista: 
 5. `SW=1 node motor/grabar.cjs tiktok/EPISODIO 4` y `bash motor/unir.sh tiktok/EPISODIO tiktok/EPISODIO/audio.wav videos/tiktok-nombre.mp4`.
 
 Los nombres escritos en pantalla y otros cambios por episodio van en `motor/tiktok.mjs`. TikTok lo sube Dylan a mano: no se programa.
+
+### Historia nueva solo de TikTok
+
+Carpeta normal en la raíz (ejemplo: `perdon/`). La primera línea de `escenas.js` es `// usa plaza y elenco y dante`, que suma el elenco de Dante (`DANTE`, `FIJOS`) a los decorados y ayudas de `elenco.js`. Se arma igual que un episodio nuevo: `bash motor/ver.sh perdon`, `node perdon/audio.mjs`, `bash motor/mezcla.sh perdon`, `SW=1 node motor/grabar.cjs perdon 4` (repetir si se corta: no pierde lo grabado) y `bash motor/unir.sh perdon perdon/audio.wav videos/tiktok-nombre.mp4`. Con dos personas lado a lado hay que alejar la cámara (ver `PL` en `perdon/escenas.js`).

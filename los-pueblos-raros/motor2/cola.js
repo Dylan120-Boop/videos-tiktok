@@ -1,8 +1,8 @@
 // ---- subtitulos ----
-const words=window.WORDS,HI=typeof COLORES=='undefined'?{}:COLORES;
+const words=window.WORDS,MP=window.MAPA,HI=typeof COLORES=='undefined'?{}:COLORES;
 const N=t=>t.normalize('NFD').replace(/[^a-zA-Z]/g,'').toLowerCase();const G=[];let q=[];
-words.forEach((w,i)=>{q.push(w);const len=q.map(x=>x[0]).join(' ').length,nx=words[i+1];if(/[.,:?]$/.test(w[0])||!nx||q.length>=2||N(w[0]).length>4||len+(nx?.[0].length||0)>11){G.push(q);q=[]}});
-G.forEach((g,i)=>{g.s=g[0][1];g.e=Math.min(G[i+1]?G[i+1][0][1]:DUR,g.at(-1)[2]+.45)});
+const SUB=MP?MP.palabras:words;SUB.forEach((w,i)=>{q.push(w);const len=q.map(x=>x[0]).join(' ').length,nx=SUB[i+1];if(/[.,:?]$/.test(w[0])||!nx||q.length>=2||N(w[0]).length>4||len+(nx?.[0].length||0)>11){G.push(q);q=[]}});
+G.forEach((g,i)=>{g.s=g[0][1];g.e=Math.min(G[i+1]?G[i+1][0][1]:(MP?MP.dur:DUR),g.at(-1)[2]+.45)});
 S.forEach((s,i)=>s.b=S[i+1]?S[i+1].a:(window.DUR0||DUR));
 const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(W,H);r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;r.toneMapping=T.NeutralToneMapping;r.toneMappingExposure=claro()?.93:.74;
 const cv=document.createElement('canvas');cv.width=W;cv.height=H;document.body.append(cv);const x=cv.getContext('2d');let cur=-1,live;
@@ -20,4 +20,5 @@ const brillo=()=>{if(claro()&&!live?.[2]?.noche){const k=.16;g1.filter='brightne
 // otra voz sobre las mismas escenas: WARP=[[tiempo nuevo, tiempo original],...] (ver motor/alinea.mjs)
 const tramo=(t,i,j)=>{const A=window.WARP;if(!A)return t;let k=1;while(k<A.length-1&&A[k][i]<=t)k++;const a=A[k-1],b=A[k];return a[j]+(b[i]>a[i]?(t-a[i])/(b[i]-a[i]):0)*(b[j]-a[j])};
 window.SHOTS=S.map(s=>[tramo(s.a,1,0),tramo(s.b,1,0)]);
-window.frame=tv=>{const t=tramo(tv,0,1);let i=S.findIndex(s=>t>=s.a&&t<s.b);if(i<0)i=S.length-1;if(i!==cur){if(live)limpia(live[0]);VIVOS.length=0;live=S[i].build();cur=i;live[1](t-S[i].a)}if(r.getContext().isContextLost())throw new Error('CONTEXTO PERDIDO');live[1](t-S[i].a);VIVOS.forEach(p=>p.pinta());golpe(t,S[i]);r.render(live[0],cam);if(r.getContext().isContextLost())throw new Error('CONTEXTO PERDIDO');x.drawImage(r.domElement,0,0);brillo();x.fillStyle=vg;x.fillRect(0,0,W,H);if(!claro())motas(tv);cap(tv);if(typeof extra=='function')extra(t);return cv.toDataURL('image/jpeg',.93).slice(23)};
+const viejo=t=>{if(!MP)return t;const{de,a}=MP;let k=1;while(k<a.length-1&&t>a[k])k++;return de[k-1]+(de[k]-de[k-1])*Math.max(0,Math.min(1,(t-a[k-1])/Math.max(.001,a[k]-a[k-1])))};
+window.frame=tv=>{const t=window.WARP?tramo(tv,0,1):viejo(tv);let i=S.findIndex(s=>t>=s.a&&t<s.b);if(i<0)i=S.length-1;if(i!==cur){if(live)limpia(live[0]);VIVOS.length=0;live=S[i].build();cur=i;live[1](t-S[i].a)}if(r.getContext().isContextLost())throw new Error('CONTEXTO PERDIDO');live[1](t-S[i].a);VIVOS.forEach(p=>p.pinta());golpe(t,S[i]);r.render(live[0],cam);if(r.getContext().isContextLost())throw new Error('CONTEXTO PERDIDO');x.drawImage(r.domElement,0,0);brillo();x.fillStyle=vg;x.fillRect(0,0,W,H);if(!claro())motas(tv);cap(tv);if(typeof extra=='function')extra(t);return cv.toDataURL('image/jpeg',.93).slice(23)};
