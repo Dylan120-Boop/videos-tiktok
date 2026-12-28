@@ -1,0 +1,10 @@
+node_modules/
+tiktok/*/main.js
+tiktok/*/sh/
+tiktok/*/seg*.mp4
+tiktok/*/*.wav
+tiktok/*/hoja.jpg
+tiktok/*/l.txt
+tiktok/*/palabras.json
+elenco/main.js
+elenco/sh/

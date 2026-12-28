@@ -1,0 +1,19 @@
+// node motor/tiktok.mjs episodio: devuelve escenas.js con los cambios de texto o adornos propios de la versión de TikTok
+import fs from 'fs';const e=process.argv[2];let s=fs.readFileSync(e+'/escenas.js','utf8');
+const C={
+ // sin gorro en el protagonista
+ adios:[["const yo=(p,o={})=>gorro(","const yo=(p,o={})=>(q=>q)("],["leg:.28,casco:1,...o}","leg:.28,...o}"]],
+ // Dante sale junto a su abuela cuando dice quién es
+ abrazo:[["const a=abu(q.s,{x:0,z:.6});const e=edad(a,'99','#c9b0ff');","const a=abu(q.s,{x:.42,z:.6});const dz=yo(q.s,{x:-.62,z:.75});const e=edad(a,'99','#c9b0ff');"],["f(t);a.idle(t);a.face('smile');a.look(0,.05);","f(t);dz.idle(t,1);dz.talk(t,t<.5);dz.arm(0,-2.6,-.25+.25*Math.sin(t*14));a.idle(t);a.face('smile');a.look(0,.05);"],["mv([.15,1.6,5.4],[.05,1.5,4.0],[0,1.4,.4],[0,1.38,.5],ss(t,0,2),40)","mv([-.05,1.6,6.5],[-.05,1.55,5.7],[-.1,1.45,.4],[-.1,1.45,.5],ss(t,0,2),40)"]],
+ // nombres escritos en pantalla
+ turnos:[["['SÁB','INÉS']","['SÁB','DANTE']"]],
+ carbon:[["'Leo...'","'Dante...'"]],
+ fuego2:[["'¡LEO!'","'¡DANTE!'"],["'¡LEO!'","'¡DANTE!'"]],
+ recuerdos:[["'MATEO:'","'DANTE:'"]],
+ // sin capa: Dante va siempre con la misma ropa
+ medias:[["return q};","if(q.capa)q.capa.visible=false;return q};"]],
+};
+for(const[a,b]of C[e]||[]){if(!s.includes(a))throw new Error(e+': no encuentro '+a);s=s.replace(a,b)}
+// en los primeros planos de la mano de Dante, su piel y su manga roja
+s=s.replace(/skin:'#(e6a980',sleeve:'#2fa89c|f0b890',sleeve:'#ffe9b8|d99a6c',sleeve:'#ffc93a|e0a878',sleeve:'#ffd24a)'(?=,flat:1|\}\))/g,"skin:'#f7d3b8',sleeve:'#e5322d'");
+process.stdout.write(s);

@@ -1,7 +1,10 @@
 // Instrumentos propios sintetizados. Uso: const m=banda(seg), f=banda(seg); ...; m.guardar('mus.wav')
 import fs from 'fs';export const sr=44100;const s=Math.sin,P2=Math.PI*2;export const hz=m=>440*2**((m-69)/12);
-export const banda=dur=>{const N=Math.round(dur*sr),L=new Float32Array(N),R=new Float32Array(N);let sd=7;const rnd=()=>((sd=sd*16807%2147483647)/2147483647)*2-1;
-const put=(t,d,f,g=1,pan=0)=>{const a=Math.round(t*sr),n=Math.round(d*sr),l=g*Math.min(1,1-pan),r=g*Math.min(1,1+pan);for(let i=0;i<n&&a+i<N;i++){if(a+i<0)continue;const v=f(i/sr);L[a+i]+=v*l;R[a+i]+=v*r}};
+// TK=1: usa tiktok/<episodio>/warp.json para mover cada nota y efecto a los tiempos de la voz nueva
+const epi=process.argv[1]?.split(/[\\/]/).at(-2),TK=process.env.TK&&JSON.parse(fs.readFileSync(`tiktok/${epi}/warp.json`)),W=TK&&TK.WARP;
+const mover=t=>{if(!W)return t;let k=1;while(k<W.length-1&&W[k][1]<=t)k++;const a=W[k-1],b=W[k];return a[0]+(b[1]>a[1]?(t-a[1])/(b[1]-a[1]):0)*(b[0]-a[0])};
+export const banda=dur=>{if(TK)dur=JSON.parse(fs.readFileSync(`tiktok/${epi}/dur.json`)).dur;const N=Math.round(dur*sr),L=new Float32Array(N),R=new Float32Array(N);let sd=7;const rnd=()=>((sd=sd*16807%2147483647)/2147483647)*2-1;
+const put=(t,d,f,g=1,pan=0)=>{const a=Math.round(mover(t)*sr),n=Math.round(d*sr),l=g*Math.min(1,1-pan),r=g*Math.min(1,1+pan);for(let i=0;i<n&&a+i<N;i++){if(a+i<0)continue;const v=f(i/sr);L[a+i]+=v*l;R[a+i]+=v*r}};
 const b={put,rnd,
 kick:(t,g=.7)=>put(t,.32,x=>s(P2*(48*x+9*(1-Math.exp(-x*28))))*Math.exp(-x*11),g),
 clap:(t,g=.3)=>{let y=0;put(t,.2,x=>{const n=rnd();y+=.45*(n-y);return(n-y)*Math.exp(-x*22)},g)},
@@ -30,4 +33,4 @@ hervir:(t,d,g=.12)=>{for(let q=0;q<d;q+=.07+.05*(rnd()+1))b.pop(t+q,g*(.6+.4*rnd
 pasos:(t,n,dt=.3,g=.2)=>{for(let i=0;i<n;i++)put(t+i*dt,.12,x=>(s(P2*95*x)+.3*rnd())*Math.exp(-x*42),g,i%2?.2:-.2)},
 lluvia:(t,d,g=.1)=>{let y=0;put(t,d,x=>{const n=rnd();y+=.35*(n-y);return(n-y)*Math.min(1,x*4)*Math.min(1,(d-x)*4)},g)},
 viento:(t,d,g=.3)=>{let y=0;put(t,d,x=>{y+=.018*(rnd()-y);return y*4*(.6+.4*s(x*1.9))*Math.min(1,x)*Math.min(1,d-x)},g)},
-guardar:f=>{let mx=0;for(let i=0;i<N;i++){L[i]=Math.tanh(L[i]);R[i]=Math.tanh(R[i]);mx=Math.max(mx,Math.abs(L[i]),Math.abs(R[i]))}const o=Buffer.alloc(44+N*4);o.write('RIFF');o.writeUInt32LE(36+N*4,4);o.write('WAVEfmt ',8);o.writeUInt32LE(16,16);o.writeUInt16LE(1,20);o.writeUInt16LE(2,22);o.writeUInt32LE(sr,24);o.writeUInt32LE(sr*4,28);o.writeUInt16LE(4,32);o.writeUInt16LE(16,34);o.write('data',36);o.writeUInt32LE(N*4,40);for(let i=0;i<N;i++){o.writeInt16LE(L[i]*31000,44+i*4);o.writeInt16LE(R[i]*31000,46+i*4)}fs.writeFileSync(f,o);console.log(f,'pico',mx.toFixed(2))}};return b};
+guardar:f=>{if(TK)f='tiktok/'+f;let mx=0;for(let i=0;i<N;i++){L[i]=Math.tanh(L[i]);R[i]=Math.tanh(R[i]);mx=Math.max(mx,Math.abs(L[i]),Math.abs(R[i]))}const o=Buffer.alloc(44+N*4);o.write('RIFF');o.writeUInt32LE(36+N*4,4);o.write('WAVEfmt ',8);o.writeUInt32LE(16,16);o.writeUInt16LE(1,20);o.writeUInt16LE(2,22);o.writeUInt32LE(sr,24);o.writeUInt32LE(sr*4,28);o.writeUInt16LE(4,32);o.writeUInt16LE(16,34);o.write('data',36);o.writeUInt32LE(N*4,40);for(let i=0;i<N;i++){o.writeInt16LE(L[i]*31000,44+i*4);o.writeInt16LE(R[i]*31000,46+i*4)}fs.writeFileSync(f,o);console.log(f,'pico',mx.toFixed(2))}};if(TK){for(const k of['lluvia','viento','fuego','grave']){const q=b[k];b[k]=(t,d,...r)=>q(t,Math.max(.2,mover(t+d)-mover(t)),...r)}const q=b.pad;b.pad=(t,n,d,...r)=>q(t,n,Math.max(.3,mover(t+d)-mover(t)),...r)}return b};

@@ -1,3 +1,9 @@
 # uso: bash motor/build.sh carpeta   (junta cabeza + escenas + cola en carpeta/main.js)
+# versión de TikTok: TK=1 bash motor/build.sh lluvia  -> tiktok/lluvia/main.js, con el elenco nuevo y el estilo claro
 PZ=; head -1 "$1/escenas.js" | grep -q "usa plaza" && PZ=motor2/plaza.js
-cat ${M:-motor2}/cabeza.js ${M:-motor2}/cocina.js ${M:-motor2}/comun.js $PZ "$1/escenas.js" ${M:-motor2}/cola.js > ${M:-motor2}/_$1.js && node_modules/.bin/esbuild ${M:-motor2}/_$1.js --bundle --outfile="$1/main.js" --log-level=warning && rm ${M:-motor2}/_$1.js
+MM=${M:-motor2}; EL=; SAL=$1; ESC=$1/escenas.js; TMP=$MM/_$1.js
+if [ -n "$TK" ]; then
+  SAL=tiktok/$1; TMP=$MM/_tk_$1.js; mkdir -p $SAL; ESC=$SAL/_escenas.js; node motor/tiktok.mjs $1 > $ESC || exit 1
+  EL=$SAL/_elenco.js; { echo "const EPISODIO='$1';"; [ "$1" = gravedad ] || grep -q "ESTILO" $ESC || echo "const ESTILO='claro';"; cat motor2/elenco-tiktok.js; } > $EL
+fi
+cat $MM/cabeza.js $MM/cocina.js $MM/comun.js $PZ $EL "$ESC" $MM/cola.js > $TMP && node_modules/.bin/esbuild $TMP --bundle --outfile="$SAL/main.js" --log-level=warning && rm -f $TMP $SAL/_escenas.js $SAL/_elenco.js

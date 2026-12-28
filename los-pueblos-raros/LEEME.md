@@ -74,3 +74,15 @@ Poner `const ESTILO='claro';` en `escenas.js`, después de `// usa plaza`. Cambi
 Buscar qué se ve ahora: `node motor/viral_buscar.cjs en-este-pueblo-roblox in-this-town-roblox-story ...` (mide), `node motor/viral_textos.cjs usuario/video/ID ...` (lee lo que dicen) y `node motor/viral_fotos.cjs usuario/video/ID ...` (16 fotos). Solo para estudiar: no guardar en el repositorio videos, fotos ni textos de otros.
 
 Protagonista fijo: `P(s,nico({x,z}))` (gorro rojo a rayas con pompón y poncho verde azulado). Sale en la primera toma, saluda o reacciona de frente, y cuenta la historia en primera persona. Los números de la regla van en un letrero sobre su cabeza (y≈2.7, ancho ≤1.65). `node motor/viral_cuenta.cjs usuario` lista los videos de una cuenta con hora y vistas.
+
+## Versión de TikTok: Dante y su grupo
+
+TikTok tiene otro elenco (`motor2/elenco-tiktok.js`). Dante es el protagonista: piel clara, pelo negro en puntas y buzo rojo con un rayo. Se usan las mismas escenas de cada episodio, con otra gente, el estilo claro y la voz clonada de Dylan. Los episodios originales no cambian. Para hacer uno:
+
+1. Escribir el guion en `guiones/tiktok/NN-nombre.txt`, con "Yo soy Dante" y los nombres del elenco. Generar la voz y pedir los tiempos de palabras. Guardar `tiktok/EPISODIO/voz.mp3` y `tiktok/EPISODIO/palabras.json` (`[[palabra, inicio, fin], ...]`, sin las marcas entre corchetes).
+2. `node motor/alinea.mjs EPISODIO tiktok/EPISODIO/palabras.json guiones/tiktok/NN-nombre.txt`. Mueve tomas, sonidos y subtítulos a la voz nueva y avisa si algo no coincide.
+3. `TK=1 bash motor/build.sh EPISODIO`, `TK=1 node EPISODIO/audio.mjs` y `bash motor/mezcla.sh tiktok/EPISODIO`.
+4. Revisar fotos: `SW=1 node motor/render.cjs tiktok/EPISODIO sheet 0 1` y `bash motor/hoja.sh tiktok/EPISODIO 8x9 230`.
+5. `SW=1 node motor/grabar.cjs tiktok/EPISODIO 4` y `bash motor/unir.sh tiktok/EPISODIO tiktok/EPISODIO/audio.wav videos/tiktok-nombre.mp4`.
+
+Los nombres escritos en pantalla y otros cambios por episodio van en `motor/tiktok.mjs`. TikTok lo sube Dylan a mano: no se programa.
