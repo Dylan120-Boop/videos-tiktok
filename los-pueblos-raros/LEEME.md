@@ -83,7 +83,7 @@ Protagonista fijo en Instagram y YouTube: `P(s,nico({x,z}))` (piel clara, pelo n
 
 ## Cambiar la voz de un episodio ya hecho
 
-Los videos salen con la voz clonada de Dylan en ElevenLabs. Para poner otra voz a un episodio, con el audio nuevo transcrito a `palabras.json` (`[["En",0.0,0.16],...]`):
+Desde el 28 de diciembre de 2026 los videos nuevos usan la voz "Alejandro Ballesteros" de la biblioteca de ElevenLabs (YKUjKbMlejgvkOZlnnvt, eleven_v4); antes, la voz clonada de Dylan. Para poner otra voz a un episodio, con el audio nuevo transcrito a `palabras.json` (`[["En",0.0,0.16],...]`):
 
 1. `node motor/mivoz.mjs llama audio.m4a palabras.json` crea `llama-voz/`. Avisa qué palabras no coinciden.
 2. `MAPA=llama-voz/mapa.json node llama-voz/audio.mjs` y después mezcla, `audio.flac`, `build.sh`, `grabar.cjs` y `entrega.sh` como siempre, con la carpeta `llama-voz`.
@@ -92,7 +92,7 @@ Las tomas, la música y los sonidos se mueven a las palabras de la voz nueva; lo
 
 ## Versión de TikTok: Dante y su grupo
 
-TikTok tiene otro elenco (`motor2/elenco-tiktok.js`). Dante es el protagonista: piel clara, pelo negro en puntas y buzo rojo con un rayo. Se usan las mismas escenas de cada episodio, con otra gente, el estilo claro y la voz clonada de Dylan. Los episodios originales no cambian. Para hacer uno:
+TikTok tiene otro elenco (`motor2/elenco-tiktok.js`). Dante es el protagonista: piel clara, pelo negro en puntas y buzo rojo con un rayo. Se usan las mismas escenas de cada episodio, con otra gente, el estilo claro y la voz del momento (ver arriba). Los episodios originales no cambian. Para hacer uno:
 
 1. Escribir el guion en `guiones/tiktok/NN-nombre.txt`, con "Yo soy Dante" y los nombres del elenco. Generar la voz y pedir los tiempos de palabras. Guardar `tiktok/EPISODIO/voz.mp3` y `tiktok/EPISODIO/palabras.json` (`[[palabra, inicio, fin], ...]`, sin las marcas entre corchetes).
 2. `node motor/alinea.mjs EPISODIO tiktok/EPISODIO/palabras.json guiones/tiktok/NN-nombre.txt`. Mueve tomas, sonidos y subtítulos a la voz nueva y avisa si algo no coincide.
