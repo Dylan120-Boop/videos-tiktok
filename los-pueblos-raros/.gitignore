@@ -1,0 +1,4 @@
+node_modules/
+seg_*.mp4
+*.wav
+main.js
