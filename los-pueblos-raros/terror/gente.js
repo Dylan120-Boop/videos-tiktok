@@ -57,6 +57,7 @@ export function H(parent,o={}){const g=grp(parent,o.x,o.y,o.z);g.rotation.y=o.ry
  add(tr,tubo([[-.09,.15*an,.105*an],[0,.158*an,.115*an],[.12,.148*an*fe,.108*an,.004],[.28,.17*an*fe,.12*an,.006],[.40,.178*an*fe,.108*an,-.002],[.47,.13*an*fe,.085,-.008],[.515,.062,.06,-.01]]),mr);
  if(o.abrigo){const c=paño(o.abrigo,1.8);add(tr,tubo([[-.26,.2*an,.16*an],[-.1,.18*an,.14*an],[.1,.165*an*fe,.125*an],[.3,.182*an*fe,.13*an,.004],[.42,.187*an*fe,.115*an],[.485,.135*an*fe,.092,-.008],[.52,.08,.07,-.012]],28,0),c);[-1,1].forEach(d=>{const q=box(tr,.055,.2,.012,c,d*.04,.37,.128*an,.005);q.rotation.set(-.12,d*.2,d*.28)});for(let i=0;i<4;i++)cyl(tr,.011,.011,.008,o.boton||'#1c1a1a',.0,.24-i*.1,.139*an).rotation.x=1.57}
  if(o.capucha){const c=paño(o.capucha);const q=add(tr,new T.TorusGeometry(.082,.034,12,26),c,0,.5,-.018);q.rotation.x=1.2;q.scale.set(1.15,1.25,1);const b=sph(tr,.085,c,0,.45,-.105);b.scale.set(1.15,.95,.6);[-1,1].forEach(d=>cap(tr,.004,.09,M('#e8e2d4'),d*.032,.40,.122*an).rotation.x=-.06)}
+ if(o.basta)add(tr,tubo([[-.165,.165*an,.12*an],[-.16,.182*an,.137*an],[-.11,.184*an,.138*an],[-.095,.178*an,.132*an],[-.02,.165*an,.122*an],[.04,.158*an,.115*an]],28,0),mr);
  if(o.cierre){box(tr,.008,.42,.006,M('#8d8f96',{metalness:.8,roughness:.35}),0,.2,.126*an);}
  if(o.bufanda){const c=lana(o.bufanda);const q=add(tr,new T.TorusGeometry(.078,.034,12,26),c,0,.525,0);q.rotation.x=1.45;q.scale.set(1.1,1.1,1.2);const b=box(tr,.075,.26,.025,c,.05,.36,.125,.01);b.rotation.z=.08}
  cyl(tr,.05,.058,.12,mpi,0,.55,-.004);
