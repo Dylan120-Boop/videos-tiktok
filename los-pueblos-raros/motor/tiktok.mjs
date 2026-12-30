@@ -11,6 +11,8 @@ const C={
  carbon:[["skin:'#d9a27c',sleeve:'#b99ad6'","skin:'#f3cbb0',sleeve:'#2fa89c'"],["'Leo...'","'Dante...'"]],
  fuego2:[["'¡LEO!','#ff5a1a',2)","'¡DANTE!','#ff5a1a',1.55)"],["'¡LEO!','#ff4a1a',2.5)","'¡DANTE!','#ff4a1a',2)"]],
  recuerdos:[["'MATEO:'","'DANTE:'"]],
+ maleta:[["'#d8503a',1],[320,1,'#2fa87a',2],[470,.72,'#12a8b8',0],[620,.76,'#ffd23a',3]","'#2f62b8',1],[320,1,'#ffffff',2],[470,.72,'#e5322d',0],[620,.76,'#f2b21f',3]"],["q.fillStyle='#e8283a';q.fillRect(x-56*k,y-h*.57","q.fillStyle='#e5322d';q.fillRect(x-56*k,y-h*.57"]],
+ uvas:[["sph(q.head,.13,'#f6cfae'","sph(q.head,.13,'#f7d3b8'"]],
  // sin capa: Dante va siempre con la misma ropa
  medias:[["return q};","if(q.capa)q.capa.visible=false;return q};"]],
 };
