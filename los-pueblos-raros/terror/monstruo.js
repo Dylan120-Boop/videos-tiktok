@@ -14,10 +14,12 @@ export const cobrador=(p,o={})=>{const piel='#aeb3a2';const base={piel,ropa:'#1d
  a.bocas=bocas;a.susurra=(t,k=1)=>bocas.forEach((b,i)=>b.abre(k*(.12+.5*Math.max(0,Math.sin(t*7+i*2.1)*Math.sin(t*3.1+i)))));
  a.nueva=grp(tr,.0,.345,.121);{const g=a.nueva;const f=sph(g,.036,M('#e0ab8c',{roughness:.6}),0,0,-.004,20);f.scale.set(1.15,.66,.2);const b=boca(g,0,0,.0025,{s:.95,c:'#c21f35'});for(let k=0;k<14;k++){const an=k/14*6.28,c=cap(g,.0013,.012,M('#c81f28'),Math.cos(an)*.04,Math.sin(an)*.023,.002);c.rotation.z=an-1.57}a.nb=b;g.visible=false}
  a.perf=perforadora(b.br[1].m.g);a.perf.g.position.set(.0,-.12,.035);a.perf.g.rotation.set(0,0,Math.PI);a.perf.g.scale.setScalar(1.45);a.perf.g.visible=false;
+ // lengua larga; lame(k) la saca
+ {const L=grp(h,0,-.088,.085);const pts=[V(0,0,0),V(0,-.004,.05),V(0,.004,.1),V(0,.03,.145),V(0,.07,.17)];const q=add(L,new T.TubeGeometry(new T.CatmullRomCurve3(pts),30,.017,12),M('#a01c2c',{roughness:.18}));q.scale.x=1.35;const pu=sph(L,.0175,M('#a01c2c',{roughness:.18}),0,.07,.17,16);pu.scale.set(1.35,1.2,.9);a.lengua=L;a.lame=(k,x=0)=>{L.visible=k>.02;L.scale.set(1,1,Math.max(.02,k));L.rotation.x=x}}
  a.B=b;a.brazos=[a.br[0],a.br[1],b.br[0],b.br[1]];
  // la mano n (0-3) va al punto del mundo
  a.va=(n,p,polo)=>{(n<2?a:b).ik(n%2,V(...p),polo||[n%2?.8:-.8,-.4,.2])};
  a.sigue=()=>{b.cad.position.copy(a.cad.position);b.cad.rotation.copy(a.cad.rotation);b.tr.rotation.copy(a.tr.rotation);b.tr.scale.copy(a.tr.scale)};
  a.agarra=(n,k=1)=>a.brazos[n].m.puño(k);
- a.pose=(t,k=0)=>{a.base();b.base();a.sigue();a.rie(k);a.susurra(t);[0,1].forEach(i=>{a.brazo(i,-2.5,.5,-.6);b.brazo(i,-.6,.5,-1.2)});a.parp(1.2)};
+ a.pose=(t,k=0)=>{a.base();b.base();a.sigue();a.rie(k);a.lame(0);a.susurra(t);[0,1].forEach(i=>{a.brazo(i,-2.5,.5,-.6);b.brazo(i,-.6,.5,-1.2)});a.parp(1.2)};
  return a};
