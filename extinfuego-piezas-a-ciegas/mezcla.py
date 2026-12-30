@@ -18,7 +18,7 @@ PZ=[(10.47,11.8),(14.73,15.75),(18.87,19.7),(22.87,23.95),(26.7,27.62),(31.93,34
 pon('whoosh',.02,.3);pon('pop',.05,.3);pon('pop',.33,.35);pon('pop',5.5,.3);pon('vine',7.69,.75)
 for a,b in PZ:pon('whoosh-short',a,.22);pon('pop',a+.05,.25);pon('chime',b,.3,1.2)
 pon('tictac',11.95,.3,.95);pon('aplauso',21.8,.3,1.3);pon('boing',30.24,.3)
-for t,d in [(20.42,1.35),(27.98,1.1),(32.46,.8)]:pon('fah',t,.8,d,True)
+for t,d in [(20.42,1.35),(27.98,1.1)]:pon('fah',t,.4,d,True)
 for n,t in [('tres',10.42),('dos',10.89),('uno',11.36),('ya',11.83)]:pon('cuenta-'+n,t,.75,None,True);pon('impact-bass-1',t,.5,None,True)
 pon('scratch',30.9,.5);pon('vine',31.02,.7);pon('samba',34.45,.4,1.6);pon('aplauso',39.0,.3,1.4)
 pon('bocina',42.15,.4,1.7);pon('sparkle',42.2,.3);pon('caja',44.3,.45);pon('whoosh',45.13,.25);pon('grillos',45.3,.4,1.2);pon('vine',46.5,.7);pon('trombon',46.55,.4,1.25)

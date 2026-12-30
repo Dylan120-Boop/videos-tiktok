@@ -4,7 +4,7 @@ Video vertical 1080×1920 a 30 fps, 55 s. Archivo final: `piezas-a-ciegas.mp4`.
 
 Dos técnicos con los ojos vendados reciben la misma pieza y tienen que decir qué es. Son 7 piezas: vástago de la válvula, manómetro, O-ring, manguera, tubo sifón, válvula de CO₂ y la llave del gabinete de hidrantes. Gana don Alberto, y el premio resulta ser una bolsa vacía: "Me siento engañado".
 
-Versión con memes: cuenta 3-2-1-¡YA! estilo juego de pelea (diseño y voz propios), "FAHHHHH" cada vez que se tardan, 💀, "cargando respuesta…", "¡Objeción!", banderas de Brasil, 💸 y violín triste en el remate. Los sonidos se generaron con ElevenLabs.
+Versión con memes: cuenta 3-2-1-¡YA! estilo juego de pelea (diseño y voz propios), "FAHHH" 2 veces cuando se tardan (sonido que pasó Dylan), 💀, "cargando respuesta…", "¡Objeción!", 💸 y violín triste en el remate. Los demás sonidos se generaron con ElevenLabs.
 
 ## Texto para TikTok
 
