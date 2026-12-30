@@ -1,0 +1,73 @@
+<!doctype html><meta charset="utf-8"><title>Piezas a ciegas: gráficos</title>
+<style>
+@font-face{font-family:Archivo;font-weight:400 900;font-stretch:62% 125%;font-display:block;src:url(fuentes/archivo-latin.woff2) format('woff2')}
+*{margin:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:transparent;font-family:Archivo;color:#fff}
+.c{position:absolute;left:0;top:0;will-change:transform;transform-origin:50% 50%;white-space:nowrap}
+.ti{font-weight:900;font-stretch:68%;line-height:.92;letter-spacing:-.01em}
+#som{position:absolute;inset:0;background:linear-gradient(#0b1020cc 0,#0b102000 22%,#0b102000 58%,#0b1020b0 100%)}
+#fin{position:absolute;inset:0;background:#14213d}
+.sub{font-weight:800;font-stretch:88%;font-size:66px;line-height:1.12;text-align:center;text-shadow:0 4px 0 #0b1020,0 0 22px #0b1020,0 0 8px #0b1020;-webkit-text-stroke:10px #0b1020;paint-order:stroke fill}
+.sub em{font-style:normal;color:#ffd21f}.sub.g{font-size:128px;font-weight:900;font-stretch:68%;line-height:.95}
+.chip{display:flex;align-items:center;gap:18px;background:#fff;color:#14213d;border-radius:99px;padding:14px 34px 16px 16px;font-weight:800;font-size:44px;box-shadow:0 10px 30px #0006}
+.chip b{background:#ee252c;color:#fff;border-radius:99px;padding:6px 22px 8px;font-weight:900;font-stretch:75%;font-size:46px}
+.pts{display:flex;gap:10px;margin-left:6px}.pts i{width:22px;height:22px;border-radius:50%;background:#d5d9e3}.pts i.ok{background:#1fb86a}.pts i.ya{background:#ee252c}
+.res{display:flex;align-items:center;gap:22px;background:#14213d;border:5px solid #fff;border-radius:28px;padding:18px 40px 22px 22px;font-weight:900;font-stretch:72%;font-size:76px;box-shadow:0 14px 40px #0008}
+.res svg{width:84px;height:84px;flex:none}.res small{display:block;font-weight:700;font-stretch:95%;font-size:34px;color:#ffd21f;margin-bottom:-4px}
+.tag{background:#ffd21f;color:#14213d;border-radius:18px;padding:10px 30px 14px;font-weight:900;font-stretch:72%;font-size:70px;box-shadow:0 10px 30px #0007}
+.gan{text-align:center}.gan span{display:inline-block;background:#ffd21f;color:#14213d;border-radius:14px;padding:4px 26px 8px;font-weight:900;font-stretch:75%;font-size:54px}
+.gan b{display:block;font-weight:900;font-stretch:66%;font-size:170px;line-height:.95;margin-top:14px;-webkit-text-stroke:14px #14213d;paint-order:stroke fill;text-shadow:0 8px 0 #14213d}
+canvas{position:absolute;inset:0}
+</style>
+<div id="som"></div><div id="fin"></div><canvas id="cf" width="1080" height="1920"></canvas><div id="e"></div>
+<script>
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),P=(t,a,d)=>cl((t-a)/d),mix=(a,b,k)=>a+(b-a)*k,out=k=>1-(1-k)**3,io=k=>k<.5?4*k*k*k:1-(-2*k+2)**3/2;
+const back=k=>{const c=1.9;return 1+(c+1)*(k-1)**3+c*(k-1)**2},rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const E=document.getElementById('e'),el=h=>{const d=document.createElement('div');d.innerHTML=h;const n=d.firstElementChild;E.appendChild(n);return n};
+const C=(n,x,y,s=1,r=0,o=1)=>{n.style.opacity=o;n.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%) rotate(${r}deg) scale(${s})`};
+const TOTAL=52.37,FIN=49.77;
+// inicio de cada pieza, momento en que la nombran, nombre
+const PZ=[[10.47,11.8,'Vástago','de la válvula'],[14.73,15.75,'Manómetro',''],[18.87,19.7,'O-ring',''],[22.87,23.95,'Manguera',''],[26.7,27.62,'Tubo sifón',''],[31.93,34.3,'Válvula de CO₂',''],[35.3,38.45,'Llave del gabinete','de hidrantes']];
+const SUB=[[.05,2.3,'Hoy puse a competir|a *mis trabajadores*'],[2.42,4.45,'para que adivinen|*las partes del extintor*'],[4.6,5.36,'El *ganador*…'],[5.38,6.45,'le vamos a dar *esto*'],[6.5,7.5,'y el que *pierda*…'],[7.68,8.42,'*¡no le pago!*','g'],
+[8.5,10.42,'A la cuenta de tres|le vamos a dar *las piezas*'],[11.2,12.7,'Un *vástago*…'],[12.9,14.65,'de la válvula|de *polvo químico*'],[15.05,16.2,'Un *manómetro*'],[16.5,18.1,'de la válvula|de polvo químico'],
+[19.1,20.95,'Un *O-ring*|de polvo químico'],[21.75,22.75,'¡Muy bien!'],[23.2,24.3,'Una *manguera*…'],[24.7,26.68,'de… de polvo químico'],[27.0,27.8,'Un *sifón*'],[28.35,29.25,'¿De qué?'],[29.32,30.75,'De *4 kilos*'],[31.0,31.9,'*¡De 6 kilos!*'],
+[33.0,34.4,'Una válvula de *CO₂*'],[34.5,35.28,'eh… *brasilera*'],[35.75,37.98,'Esto es la llave|de la caja'],[38.02,38.95,'de los *hidrantes*'],[39.0,40.0,'¡Muy bien!'],
+[40.62,42.06,'Aquí le entregamos|su premio'],[42.08,43.6,'a *don Alberto*'],[43.75,45.0,'Muchas gracias|por el *incentivo*'],[48.05,49.72,'Me siento|*engañado*','g']];
+const fmt=s=>s.replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/\|/g,'<br>');
+const OK='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#1fb86a"/><path d="M6.5 12.5l3.6 3.6 7.4-8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+// --- elementos
+const t1=el('<div class="c ti" style="font-size:116px;text-align:center;-webkit-text-stroke:14px #14213d;paint-order:stroke fill;text-shadow:0 10px 0 #14213d">¿Adivinan las piezas</div>');
+const t2=el('<div class="c ti" style="font-size:250px;color:#ffd21f;-webkit-text-stroke:18px #14213d;paint-order:stroke fill;text-shadow:0 12px 0 #14213d">a ciegas?</div>');
+const chip=el('<div class="c chip"><b>A ciegas</b><span id="pz">Pieza 1 de 7</span><div class="pts">'+'<i></i>'.repeat(7)+'</div></div>'),pz=chip.querySelector('#pz'),pts=[...chip.querySelectorAll('i')];
+const res=PZ.map(p=>el(`<div class="c res">${OK}<div>${p[3]&&p[2].length<12?'':''}${p[2]}${p[3]?`<small>${p[3]}</small>`:''}</div></div>`));
+const duda=el('<div class="c tag">¿De 4 o de 6 kilos?</div>');
+const prem=el('<div class="c tag">El premio</div>');
+const gan=el('<div class="c gan"><span>Ganador</span><b>Don Alberto</b></div>');
+const bol=el('<div class="c tag">¿Y el premio?</div>');
+const subs=SUB.map(s=>el(`<div class="c sub ${s[3]||''}">${fmt(s[2])}</div>`));
+const logo=el('<img class="c" src="img/logo-dark.svg" style="width:560px">');
+const f1=el('<div class="c ti" style="font-size:150px;text-align:center">¿Y tú cuántas<br>adivinabas?</div>');
+const f2=el('<div class="c tag" style="font-size:64px">Comenta del 1 al 7</div>');
+const som=document.getElementById('som'),fin=document.getElementById('fin'),cf=document.getElementById('cf'),x=cf.getContext('2d');
+const COL=['#ee252c','#ffd21f','#ffffff','#1fb86a','#3b82f6'];
+function confeti(t,t0){x.clearRect(0,0,1080,1920);const u=t-t0;if(u<0||u>3.2)return;for(let i=0;i<150;i++){const a=-Math.PI/2+(rnd(i)-.5)*2.2,v=900+rnd(i+7)*1300,px=540+Math.cos(a)*v*u*(1-.12*u)+(rnd(i+3)-.5)*300,py=1150+Math.sin(a)*v*u+1500*u*u;
+ x.save();x.translate(px,py);x.rotate(u*(4+rnd(i+1)*9)+i);x.globalAlpha=cl(3.2-u)*cl(u*8);x.fillStyle=COL[i%5];x.fillRect(-13,-7,26+rnd(i+5)*12,14);x.restore()}}
+function render(t){
+ // título de arranque
+ const k1=back(P(t,.0,.3)),k2=back(P(t,.28,.3)),s=1-P(t,4.25,.25);C(t1,540,345,mix(.6,1,k1),-3,cl(k1*3)*s);C(t2,540,520,mix(.5,1,k2),-3,cl(k2*3)*s);
+ // chip de pieza
+ let n=-1;PZ.forEach((p,i)=>{if(t>=p[0])n=i});const kc=out(P(t,PZ[0][0],.3))*(1-P(t,40.45,.2));const pop=n>=0?1+.12*Math.sin(Math.PI*P(t,PZ[n][0],.25)):1;
+ C(chip,540,mix(60,215,kc),pop,0,kc);pz.textContent=`Pieza ${Math.max(n,0)+1} de 7`;pts.forEach((p,i)=>p.className=t>=PZ[i][1]?'ok':i===n?'ya':'');
+ // respuestas
+ PZ.forEach((p,i)=>{const fin=i<6?PZ[i+1][0]-.12:40.45,k=back(P(t,p[1],.28)),o=cl(k*3)*(1-P(t,fin-.18,.18));C(res[i],540,365,mix(.6,1,k),-2,o)});
+ {const k=back(P(t,31.05,.25));C(duda,540,520,mix(.6,1,k),3,cl(k*3)*(1-P(t,31.75,.15)))}
+ {const k=back(P(t,5.5,.25));C(prem,760,880,mix(.6,1,k),6,cl(k*3)*(1-P(t,6.3,.12)))}
+ {const k=back(P(t,42.15,.32));C(gan,540,420,mix(.5,1,k),-3,cl(k*3)*(1-P(t,44.95,.15)));confeti(t,42.15)}
+ {const k=back(P(t,45.3,.28));C(bol,540,330,mix(.6,1,k),-3,cl(k*3)*(1-P(t,47.6,.15)))}
+ // subtítulos
+ SUB.forEach((u,i)=>{const on=t>=u[0]&&t<u[1],k=back(P(t,u[0],.16)),g=u[3]==='g';C(subs[i],540,g?1330:1420,(g?mix(.5,1,k):mix(.85,1,k))*(g?1+.02*Math.sin(t*40):1),g?-3:0,on?1:0)});
+ // cierre
+ const kf=out(P(t,FIN+.05,.35));fin.style.opacity=.9*kf;som.style.opacity=1-kf;
+ C(f1,540,mix(760,700,kf),1,0,kf);{const k=back(P(t,FIN+.4,.3));C(f2,540,960,mix(.6,1,k),-2,cl(k*3))}{const k=out(P(t,FIN+.6,.4));C(logo,540,mix(1340,1300,k),1,0,k)}
+}
+document.fonts.ready.then(async()=>{await document.fonts.load('900 60px Archivo');await logo.decode().catch(()=>0);render(0);window.ready=1});
+</script>
