@@ -48,7 +48,7 @@ const res=PZ.map(p=>el(`<div class="c res">${OK}<div>${p[3]&&p[2].length<12?'':'
 const duda=el('<div class="c meme" style="color:#ff3b3b;font-size:190px">¡Objeción!</div>');
 const m1=el('<div class="c meme">El que pierda:</div>'),cal=el('<div class="c emo">💀</div>');
 const carga=el('<div class="c carga">🧠 cargando respuesta…<i><u id="bar"></u></i></div>'),bar=carga.querySelector('#bar');
-const aura=el('<div class="c aura">+1000 de aura ✨</div>'),palmas=el('<div class="c emo" style="font-size:170px">👏👏👏</div>');
+const palmas=el('<div class="c emo" style="font-size:170px">👏👏👏</div>');
 const grillo=el('<div class="c emo" style="font-size:200px">🦗</div>'),exe=el('<div class="c carga" style="width:auto">pensando.exe no responde</div>');
 const seguro=el('<div class="c meme" style="font-size:120px">100% seguro 😎</div>'),ceja=el('<div class="c emo">🤨</div>');
 const br=[...Array(14)].map(()=>el('<div class="c emo" style="font-size:150px">🇧🇷</div>')),cracks=el('<div class="c aura">🔥 unos cracks 🔥</div>');
@@ -85,7 +85,6 @@ function render(real){const t=viejo(real);extra(real);
  {const k=back(P(t,30.98,.2));C(duda,540,560,mix(1.8,1,out(P(t,30.98,.2))),-5,cl(k*3)*(1-P(t,31.8,.12)));C(ceja,880,1000,mix(.3,1,k),12,cl(k*3)*(1-P(t,31.8,.12)))}
  {const k=back(P(t,7.67,.18)),o=cl(k*3)*(1-P(t,8.32,.08));C(m1,540,300,mix(.6,1,k),-3,o);C(cal,230,1050,mix(.3,1,k)*(1+.05*Math.sin(t*30)),-12,o)}
  {const k=back(P(t,11.95,.2)),o=cl(k*3)*(1-P(t,12.85,.1));C(carga,540,570,mix(.7,1,k),-2,o);bar.style.width=(P(t,11.95,.9)**.6*92)+'%'}
- {const k=out(P(t,16.0,.5)),o=cl(k*4)*(1-P(t,17.7,.3));C(aura,540,mix(640,540,k),mix(.7,1,back(P(t,16.0,.25))),-4,o)}
  {const k=back(P(t,21.8,.22)),o=cl(k*3)*(1-P(t,22.65,.12));C(palmas,540,570,mix(.5,1,k)*(1+.06*Math.sin(t*26)),0,o)}
  {const k=back(P(t,99,.22)),o=0*(1-P(t,25.95,.12));C(grillo,250+60*Math.sin(t*3),600+18*Math.abs(Math.sin(t*9)),mix(.5,1,k),-10,o);C(exe,640,560,mix(.7,1,k),2,o)}
  {const k=back(P(t,30.24,.18)),o=cl(k*3)*(1-P(t,30.85,.1));C(seguro,540,1170,mix(.6,1,k),-3,o)}
