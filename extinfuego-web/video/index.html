@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Extinfuego: cómo hicimos la página, video</title>
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Día 43: la página de Extinfuego, video</title>
 <style>
 @font-face{font-family:Archivo;font-weight:400 900;font-stretch:62% 125%;font-display:block;src:url(a/fuentes/archivo-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:Archivo;font-weight:400 900;font-stretch:62% 125%;font-display:block;src:url(a/fuentes/archivo-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -61,6 +61,36 @@
 .lap .base{width:1060px;height:40px;margin-left:-50px;border-radius:0 0 30px 30px;background:linear-gradient(#cfd5df,#9aa3b3)}
 .tile{width:262px;height:466px;border-radius:14px;overflow:hidden;background:#1c2c50}
 .tile img{width:100%;height:100%;display:block;object-fit:cover}
+/* v2: editor del Chico Fresa y vista previa */
+.pr{color:#82aaff}
+.ed.fresa{background:#fff7f9;box-shadow:0 0 0 2px #ffd0dc,0 40px 90px #0009}
+.ed.fresa .bar{background:#ffe4ec;border-bottom-color:#ffd0dc}.ed.fresa .bar span{background:#fff7f9;color:#c2185b}
+.ed.fresa pre{color:#5b2333}.ed.fresa pre .l::before{color:#efa6ba}
+.fresa .tg{color:#d81b60}.fresa .at{color:#8e24aa}.fresa .st{color:#2e7d32}.fresa .cm{color:#c98a9b}.fresa .nu{color:#e65100}.fresa .pr{color:#1e63c4}.fresa .cur{background:#ff2e63}
+.pv{left:44px;top:935px;width:992px;height:420px;border-radius:26px;background:#fff;overflow:hidden;box-shadow:0 30px 70px #0007}
+.pv .bar{height:58px;background:#f3e6ea;display:flex;align-items:center;gap:12px;padding:0 24px}
+.pv .bar i{width:16px;height:16px;border-radius:50%;background:#dcc5cc}.pv .bar span{margin-left:14px;font:500 24px JB;color:#a37080}
+.pv .cab{height:112px;display:flex;align-items:center;padding:0 40px;border-bottom:2px solid #f6dfe6}.pv .cab svg{width:76px;height:85px}
+.pv .hero{height:250px;padding:52px 50px}.pv h1{font:900 120px/1 Archivo;font-stretch:72%;color:#fff;white-space:nowrap}
+.nota{width:440px;padding:32px 34px 38px;background:#ffe066;color:#14213d;font:800 48px/1.08 Archivo;font-stretch:85%;white-space:normal;box-shadow:0 20px 40px #0006;border-radius:4px}
+/* buscador, bandas, etiquetas, manómetro, chat, sticker */
+.bus{width:760px;height:124px;border-radius:62px;background:#fff;box-shadow:0 20px 50px #14213d26,0 0 0 3px #14213d12;display:flex;align-items:center;gap:22px;padding:0 42px;color:#14213d;font:600 60px Archivo}
+.bus svg{width:60px;height:60px;flex:none}.bus i{width:5px;height:64px;background:#ee252c;margin-left:-16px}
+.banda{left:0;width:1080px;height:640px;overflow:hidden}
+.banda b{position:absolute;left:64px;top:50%;transform:translateY(-52%);font-size:180px;z-index:1}
+.banda img{position:absolute;filter:drop-shadow(0 20px 30px #0006)}
+.chip{background:#fff;color:#ee252c;border-radius:999px;padding:18px 42px 20px 32px;font:800 66px/1 Archivo;font-stretch:82%;display:flex;align-items:center;gap:18px;box-shadow:0 18px 40px #0003}
+.chip svg{width:64px;height:64px;fill:currentColor}
+.chat{width:900px;border-radius:34px;overflow:hidden;background:#efeae2;box-shadow:0 40px 90px #14213d40;font-family:Archivo;color:#111b21;white-space:normal}
+.chat .cab{height:132px;background:#008069;color:#fff;display:flex;align-items:center;gap:22px;padding:0 30px}
+.chat .av{width:78px;height:78px;border-radius:50%;background:#dfe5e7;color:#54656f;display:grid;place-items:center;font:800 30px Archivo}
+.chat b{display:block;font:700 40px Archivo}.chat small{font:400 28px Archivo;opacity:.85}
+.chat .bu{position:relative;margin:34px 30px 40px;background:#fff;border-radius:4px 26px 26px 26px;padding:26px 30px 52px;font:400 38px/1.42 Archivo;box-shadow:0 2px 2px #0001}
+.chat .bu p{display:flex;align-items:center;gap:12px}.chat .ck{width:40px;height:40px;flex:none;opacity:0}
+.chat .h{position:absolute;right:22px;bottom:12px;font-size:26px;color:#667781}
+.ok{width:150px;height:150px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 16px 36px #0004}.ok svg{width:96px;height:96px}
+.fresa-st{display:flex;align-items:center;gap:30px;background:#ff3d6e;border-radius:40px;padding:30px 54px 30px 40px;box-shadow:0 26px 60px #0008}
+.fresa-st svg{width:150px;height:168px;filter:drop-shadow(0 8px 0 #c2185b)}.fresa-st b{font-size:150px;color:#fff}
 </style></head><body><div id="st">
 <svg width="0" height="0" style="position:absolute"><defs>
 <symbol id="pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></symbol>

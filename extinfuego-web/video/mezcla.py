@@ -1,7 +1,7 @@
-# Mezcla voz + música (entra con el logo y baja sola bajo la voz) + efectos. Uso: python3 mezcla.py mix.wav
+# Día 43. Mezcla voz + música (entra con el logo y baja sola bajo la voz) + efectos. Uso: python3 mezcla.py mix.wav
 # Efectos de a/sfx (Pixabay) más fuego, descarga y alarma sintetizados acá mismo.
 import subprocess,sys,numpy as np,wave
-SR=44100;T=71.1;N=int(SR*T);R=np.random.default_rng(7)
+SR=44100;T=82.9;N=int(SR*T);R=np.random.default_rng(7)
 def rd(f):
     a=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-f','f32le','-ac','2','-ar',str(SR),'-'],capture_output=True,check=True).stdout,np.float32).reshape(-1,2);return a.copy()
 fx=np.zeros((N,2));amb=np.zeros((N,2))
@@ -35,38 +35,53 @@ def alarma(d,on=.15,off=.09,f0=3150):  # detector de humo
     t=np.arange(int(d*SR))/SR;w=np.sin(2*np.pi*f0*t)+np.sin(6*np.pi*f0*t)/3;g=(t%(on+off))<on
     g=np.convolve(g.astype(float),np.ones(80)/80,'same');return np.stack([w*g]*2,1)*.6
 # ---- ambiente (baja un poco bajo la voz)
-pon('typing',.12,.22,False,amb,fade=.05);pon('typing',1.62,.22,False,amb,dur=1.35,fade=.1)
-mete(fuego(2.5,1.4)*np.linspace(0,1,int(2.5*SR))[:,None]**2,2.95,.22,amb,.02)   # el humo: algo se quema
-mete(alarma(.48),4.86,.1,amb);mete(alarma(3.45),5.45,.12,amb)                      # pi-pi-pi
-mete(fuego(2.1),5.45,.5,amb);pon('fuego-real',5.45,.45,False,amb,dur=2.05,fade=.1)
-mete(descarga(2.25),8.68,.42,amb,.25);pon('descarga-real',8.6,.35,False,amb,dur=2.2,fade=.3)
-mete(fuego(1.05,.6),30.02,.18,amb,.2)                                               # el fuego del logo
-mete(fuego(3.7,.8),37.6,.16,amb,.4);mete(descarga(1.5),39.8,.3,amb,.12)             # la página: apagás el fuego
-mete(fuego(1.45),62.12,.42,amb,.08);mete(alarma(1.35),62.14,.1,amb)                 # "no tocar"
-mete(descarga(.85),63.42,.42,amb,.2)
+mete(fuego(3.3,.5)*np.linspace(.5,1,int(3.3*SR))[:,None],0,.1,amb,.3)                            # brasas del título
+pon('typing',3.25,.45,False,amb,fade=.05);pon('typing',4.6,.4,False,amb,dur=1.1,fade=.1)          # el Chico Fresa
+mete(fuego(3.0,1.4)*np.linspace(0,1,int(3.0*SR))[:,None]**2,5.55,.24,amb,.02)                    # algo se quema
+mete(alarma(.48),6.55,.09,amb);mete(alarma(3.55),7.15,.11,amb)                                    # pi-pi-pi
+mete(fuego(3.2),8.5,.5,amb,.05);pon('fuego-real',8.5,.45,False,amb,dur=2.4,fade=.1);pon('fuego-real',10.6,.3,False,amb,dur=1.0,fade=.3)
+mete(descarga(1.3),11.62,.42,amb,.25);pon('descarga-real',11.58,.35,False,amb,dur=1.35,fade=.3) # el extintor
+pon('typing',22.45,.38,False,amb,fade=.05)                                                          # hoy le toca a Extinfuego
+mete(fuego(1.9,.9),40.88,.3,amb,.25);pon('fuego-real',40.88,.3,False,amb,dur=1.9,fade=.4)        # capacitación con fuego real
+mete(fuego(.8,.6),47.9,.16,amb,.2)                                                                 # el fuego del logo
+mete(fuego(3.7,.8),52.9,.15,amb,.4);mete(descarga(1.5),54.88,.28,amb,.12)                         # la página: apagás el fuego
+mete(fuego(.75),68.72,.42,amb,.08);mete(alarma(.65),68.74,.1,amb)                                  # "no tocar"
+mete(descarga(.85),69.08,.42,amb,.2)
+mete(fuego(8.6,.45),74.3,.08,amb,.5)                                                               # brasas del cierre
+mete(fuego(.75,.9),80.88,.4,amb,.06);mete(descarga(1.1),81.28,.42,amb,.3);pon('descarga-real',81.25,.3,False,amb,dur=1.2,fade=.35)
 # ---- golpes y transiciones
-L=[('impact-bass-2',5.45,.55),('pop',5.5,.3),('pop',6.02,.3),('pop',6.64,.32),('whoosh',7.42,.3),('pop',8.75,.3),('whoosh',10.42,.3),
- ('impact-bass-1',10.72,.55),('sparkle',10.8,.22),('impact-bass-2',11.84,.4),('whoosh-short',13.86,.15),('pop',13.95,.3),('whoosh-short',14.62,.15),('pop',14.71,.3),
- ('whoosh-short',15.22,.15),('pop',15.31,.3),('whoosh',16.12,.3),('impact-bass-1',16.3,.4),('impact-bass-2',18.3,.35),('whoosh-short',20.0,.25),('error',21.2,.4),
- ('whoosh',22.03,.3),('whoosh-short',22.15,.15),('impact-bass-2',22.3,.35),('whoosh',24.0,.28),('click',24.72,.4),('pop',24.82,.3),('whoosh-short',25.93,.2),
- ('click',26.47,.4),('pop',26.57,.3),('whoosh',27.68,.3),('sparkle',27.95,.25),('pop',28.45,.3),('pop',28.75,.3),('whoosh-short',31.05,.15),('whoosh-short',31.43,.12),
- ('impact-bass-1',32.0,.42),('whoosh',32.55,.3),('whoosh',35.35,.3),('impact-bass-2',35.85,.4),('chime',41.3,.3),
- ('whoosh-short',43.35,.18),('whoosh-short',46.55,.18),('pop',47.15,.25),('pop',47.45,.25),('pop',47.75,.25),('pop',48.05,.25),('whoosh-short',48.95,.15),
- ('whoosh-short',49.15,.18),('whoosh-short',52.75,.18),('whoosh-short',55.65,.18),('whoosh',58.0,.22),('notification',58.2,.35),('whoosh-short',59.05,.18),
- ('impact-bass-1',62.12,.6),('whoosh',63.42,.25),('whoosh',63.8,.2),('whoosh-short',64.05,.18),('whoosh',65.85,.22),
- ('whoosh',68.53,.3),('impact-bass-1',68.62,.5),('impact-bass-2',68.9,.35),('pop',69.4,.28)]
+L=[('impact-bass-2',.3,.45),('pop',1.41,.25),('pop',2.29,.22),('whoosh-short',3.0,.18),
+ ('whoosh',8.45,.32),('impact-bass-2',8.79,.55),('pop',8.79,.3),('pop',9.27,.3),('pop',9.61,.32),('whoosh',10.45,.3),('click',10.95,.35),('pop',10.95,.2),
+ ('sparkle',12.95,.22),('impact-bass-1',13.95,.55),('whoosh-short',14.82,.15),('impact-bass-2',15.65,.4),
+ ('whoosh-short',16.98,.15),('pop',17.07,.3),('whoosh-short',17.66,.15),('pop',17.75,.3),('whoosh-short',18.23,.15),('pop',18.32,.3),
+ ('whoosh-short',19.05,.22),('error',20.12,.4),('whoosh',20.82,.3),('pop',21.23,.3),('whoosh',22.05,.3),('whoosh-short',22.15,.15),
+ ('whoosh',23.75,.28),('impact-bass-2',24.32,.35),('whoosh',25.2,.25),('pop',25.39,.3),('impact-bass-1',26.08,.4),
+ ('whoosh-short',26.84,.25),('whoosh-short',27.14,.25),('whoosh-short',27.45,.25),('whoosh',28.15,.3),('pop',29.43,.3),('pop',30.04,.3),('pop',30.8,.32),
+ ('whoosh',31.15,.28),('impact-bass-2',31.26,.35),('whoosh-short',32.27,.2),('pop',32.4,.25),('whoosh-short',32.93,.2),('pop',33.06,.25),('whoosh-short',33.54,.2),('pop',33.66,.25),
+ ('whoosh',34.4,.28),('impact-bass-1',36.36,.4),('impact-bass-2',36.9,.35),
+ ('whoosh',38.3,.28),('impact-bass-2',38.51,.35),('whoosh-short',39.47,.2),('chime',39.8,.22),('whoosh-short',40.08,.2),('pop',40.2,.25),('whoosh',40.85,.28),('impact-bass-1',41.1,.4),
+ ('whoosh',42.55,.28),('click',43.12,.4),('pop',43.22,.3),('whoosh-short',44.35,.18),('click',44.87,.4),('pop',44.97,.3),
+ ('whoosh',46.0,.28),('sparkle',46.2,.25),('pop',46.55,.3),('pop',46.97,.3),('whoosh-short',48.62,.15),('whoosh-short',48.95,.12),('impact-bass-1',49.41,.42),
+ ('whoosh',49.95,.3),('whoosh',51.6,.3),('impact-bass-2',51.95,.4),
+ ('whoosh-short',56.45,.18),('whoosh-short',59.0,.18),('whoosh-short',62.3,.18),('whoosh',64.65,.22),('notification',64.85,.35),('whoosh-short',65.65,.18),('whoosh-short',66.1,.12),
+ ('impact-bass-1',68.72,.6),('whoosh',69.08,.25),('impact-bass-2',69.4,.35),('whoosh-short',70.3,.15),('whoosh',70.44,.2),('pop',71.58,.3),
+ ('whoosh',72.68,.25),('notification',72.78,.35),('whoosh',74.25,.3),('impact-bass-2',76.08,.35),('whoosh-short',77.11,.15),('impact-bass-1',77.72,.5),('pop',79.09,.35),
+ ('whoosh',80.88,.25),('whoosh',81.28,.3)]
 for n,t,v in L:pon(n,t,v)
-for t in [43.72,44.62,45.55,49.45,55.98,56.98,57.92,67.92]:pon('click-soft',t,.3)              # toques del dedo
-for k in range(0,20,2):pon('click-soft',11.84+.7*(1-(1-(k+.5)/20)**.25),.12)                    # contador +20
-for k in range(12):pon('click-soft',18.3+1.3*(1-(1-(k+.5)/12)**.25),.1)                         # contador 1.200 m
-for k in range(12):pon('key-press',20.05+k*.066,.2)                                             # buscador
-for k in range(7):pon('key-press',57.07+k*.075,.18)                                             # "Carlos Rojas"
-for i in range(19):pon('click-soft',32.6+((np.sin((i+40)*127.1+311.7)*43758.5453)%1)*.7,.07)   # cuadritos del muro
+for t in [54.88,56.82,57.72,58.65,59.3,62.63,63.63,64.57,68.72]:pon('click-soft',t,.3)       # toques del dedo
+for k in range(8):pon('click-soft',23.82+k*.07+.2,.08)                                           # fotos del muro
+for k in range(0,20,2):pon('click-soft',15.65+.75*(1-(1-(k+.5)/20)**.25),.12)                    # contador +20
+for k in range(12):pon('click-soft',36.9+1.25*(1-(1-(k+.5)/12)**.25),.1)                         # contador 1.200 m
+for k in range(10):pon('key-press',14.95+k*.04,.18)                                              # buscador: extinfuego
+for k in range(12):pon('key-press',19.1+k*.062,.2)                                               # "página web de extinfuego"
+for k in range(7):pon('key-press',63.72+k*.075,.18)                                              # "Carlos Rojas"
+for k in range(4):pon('click-soft',73.0+k*.2,.14)                                                # el pedido, armado
+for i in range(19):pon('click-soft',49.95+((np.sin((i+40)*127.1+311.7)*43758.5453)%1)*.45,.07)  # cuadritos del muro
 # ---- voz, música y mezcla
 voz=rd('voz.mp3')[:N];v=np.zeros((N,2));v[:len(voz)]=voz;v/=abs(v).max()
-m0=rd('musica.mp3');m0/=abs(m0).max();m=np.zeros((N,2));i0=int(10.70*SR);m[i0:]=m0[:N-i0];m[i0:i0+int(.04*SR)]*=np.linspace(0,1,int(.04*SR))[:,None]
+m0=rd('musica.mp3');m0/=abs(m0).max();m=np.zeros((N,2));i0=int(13.93*SR);m[i0:]=m0[:N-i0];m[i0:i0+int(.04*SR)]*=np.linspace(0,1,int(.04*SR))[:,None]
 e=np.abs(v).max(1);k=int(.25*SR);c=np.concatenate([[0],np.cumsum(e)]);h=np.clip((c[np.minimum(np.arange(N)+k,N)]-c[np.maximum(np.arange(N)-k,0)])/(2*k)/.05,0,1)
-tt=np.arange(N)/SR;corte=1-.85*np.clip((tt-62.1)/.1,0,1)*np.clip((63.9-tt)/.2,0,1)              # silencio musical al tocar el botón
+tt=np.arange(N)/SR;corte=1-.85*np.clip((tt-68.7)/.1,0,1)*np.clip((69.45-tt)/.2,0,1)              # silencio musical al tocar el botón
 g=(.32-.22*h)*corte;g[-int(1.2*SR):]*=np.linspace(1,0,int(1.2*SR))
 x=v*.85+m*g[:,None]+fx*.42+amb*.42*(1-.45*h)[:,None]
 x/=max(1,abs(x).max())/.98
