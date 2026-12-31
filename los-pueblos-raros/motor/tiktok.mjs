@@ -12,6 +12,11 @@ const C={
  fuego2:[["'¡LEO!','#ff5a1a',2)","'¡DANTE!','#ff5a1a',1.55)"],["'¡LEO!','#ff4a1a',2.5)","'¡DANTE!','#ff4a1a',2)"]],
  recuerdos:[["'MATEO:'","'DANTE:'"]],
  maleta:[["'#d8503a',1],[320,1,'#2fa87a',2],[470,.72,'#12a8b8',0],[620,.76,'#ffd23a',3]","'#2f62b8',1],[320,1,'#ffffff',2],[470,.72,'#e5322d',0],[620,.76,'#f2b21f',3]"],["q.fillStyle='#e8283a';q.fillRect(x-56*k,y-h*.57","q.fillStyle='#e5322d';q.fillRect(x-56*k,y-h*.57"]],
+ mama:[["style:'spiky',hair:'#17131c',skin:'#f6cfae'","style:'spiky',hair:'#9a5a24',skin:'#f6cfae'"]],
+ hipo:[["q.fillStyle='#4a8ad0';q.fillRect(290,355,190,50)","q.fillStyle='#e8962e';q.fillRect(290,355,190,50)"],["q.strokeStyle='#c9a24a';q.lineWidth=10;","q.strokeStyle='#f0c4a4';q.lineWidth=0.01;"]],
+ devolver:[["'NICO'","'DANTE'"]],
+ abuelos:[["shirt:'#ffffff',sleeve:'#ffffff',pants:'#ffffff',bufanda:0,","shirt:'#fffdf8',sleeve:'#fffdf8',pants:'#fffdf8',hair:'#17141c',skin:'#f7d3b8',iris:'#5a3a22',bufanda:0,"],["P(p,{shirt:'#ffc83a',sleeve:'#fffdf2',liso:1,pants:'#5a4a8a'","P(p,{shirt:'#e8962e',sleeve:'#e8962e',liso:1,pants:'#44506a'"],["rot('NICO'","rot('DANTE'"],["skin:'#f6cfae',sleeve:'#12a8b8',flat:1","skin:'#f7d3b8',sleeve:'#e5322d',flat:1"]],
+ llegando:[["tx='NICO'","tx='DANTE'"],["papel(s,'NICO',.5,.3,'#d8362c',250)","papel(s,'DANTE',.5,.3,'#d8362c',210)"],["papel(c,'NICO',.44,.26,'#d8362c',250)","papel(c,'DANTE',.44,.26,'#d8362c',210)"]],
  uvas:[["sph(q.head,.13,'#f6cfae'","sph(q.head,.13,'#f7d3b8'"]],
  // sin capa: Dante va siempre con la misma ropa
  medias:[["return q};","if(q.capa)q.capa.visible=false;return q};"]],
