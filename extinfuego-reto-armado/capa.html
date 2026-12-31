@@ -1,0 +1,162 @@
+<!doctype html><meta charset="utf-8"><title>Reto de armado: gráficos</title>
+<style>
+@font-face{font-family:Archivo;font-weight:400 900;font-stretch:62% 125%;font-display:block;src:url(fuentes/archivo-latin.woff2) format('woff2')}
+*{margin:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:transparent;font-family:Archivo,'Noto Color Emoji';color:#fff}
+.c{position:absolute;left:0;top:0;will-change:transform;transform-origin:50% 50%;white-space:nowrap}
+.ti{font-weight:900;font-stretch:68%;line-height:.92;letter-spacing:-.01em;text-align:center;-webkit-text-stroke:14px #14213d;paint-order:stroke fill;text-shadow:0 10px 0 #14213d}
+#som{position:absolute;inset:0;background:linear-gradient(#0b1020cc 0,#0b102000 22%,#0b102000 58%,#0b1020b0 100%)}
+#fin{position:absolute;inset:0;background:#14213d}
+.sub{font-weight:800;font-stretch:88%;font-size:66px;line-height:1.12;text-align:center;text-shadow:0 4px 0 #0b1020,0 0 22px #0b1020,0 0 8px #0b1020;-webkit-text-stroke:10px #0b1020;paint-order:stroke fill}
+.sub em{font-style:normal;color:#ffd21f}.sub.g{font-size:150px;font-weight:900;font-stretch:66%;line-height:.95;text-transform:uppercase}
+.tag{background:#ffd21f;color:#14213d;border-radius:18px;padding:10px 30px 14px;font-weight:900;font-stretch:72%;font-size:64px;box-shadow:0 10px 30px #0007}
+.pill{background:#14213deb;border:4px solid #fff;border-radius:99px;padding:10px 32px 14px;font-weight:800;font-stretch:90%;font-size:46px;box-shadow:0 10px 30px #0007}
+.gan{text-align:center}.gan span{display:inline-block;background:#ffd21f;color:#14213d;border-radius:14px;padding:4px 26px 8px;font-weight:900;font-stretch:75%;font-size:54px}
+.gan b{display:block;font-weight:900;font-stretch:66%;font-size:170px;line-height:.95;margin-top:14px;-webkit-text-stroke:14px #14213d;paint-order:stroke fill;text-shadow:0 8px 0 #14213d}
+.meme{font-weight:900;font-stretch:64%;font-size:120px;line-height:.94;text-transform:uppercase;text-align:center;-webkit-text-stroke:15px #000;paint-order:stroke fill;text-shadow:0 8px 0 #000}
+.emo{font-family:'Noto Color Emoji';font-size:200px;line-height:1;filter:drop-shadow(0 10px 18px #0008)}
+.placa{text-align:center}.placa span{display:inline-block;border-radius:12px;padding:4px 26px 8px;font-weight:900;font-stretch:78%;font-size:50px}
+.placa b{display:block;font-weight:900;font-stretch:66%;font-size:190px;line-height:.95;margin-top:12px;text-transform:uppercase;-webkit-text-stroke:16px #14213d;paint-order:stroke fill;text-shadow:0 10px 0 #14213d}
+.az span{background:#2f7df6}.ro span{background:#ee252c}
+.sello{font-weight:900;font-stretch:70%;font-size:200px;line-height:1.05;background:#1fb86a;border:10px solid #fff;border-radius:28px;padding:0 44px 14px;box-shadow:0 14px 40px #0009}
+/* marcador tipo juego de pelea */
+#hud{position:absolute;left:40px;top:150px;width:1000px;height:170px;transform-origin:50% 0}
+.lado{position:absolute;top:0;width:428px}.lado.d{right:0;text-align:right}
+.nom{font-weight:900;font-stretch:66%;font-size:56px;line-height:1;letter-spacing:.01em;-webkit-text-stroke:9px #14213d;paint-order:stroke fill}
+.barra{height:40px;margin-top:8px;background:#0b1020e0;border:4px solid #fff;transform:skewX(-14deg);overflow:hidden;box-shadow:0 6px 18px #0009}.lado.d .barra{transform:skewX(14deg)}
+.barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,#a9d4ff,#2f7df6)}.lado.d .barra i{background:linear-gradient(270deg,#ffc56e,#ee252c);margin-left:auto}
+.paso{font-weight:800;font-stretch:86%;font-size:32px;line-height:1.1;margin-top:8px;-webkit-text-stroke:7px #0b1020;paint-order:stroke fill}
+.vsb{position:absolute;left:448px;top:36px;width:104px;height:104px;border-radius:50%;background:#14213d;border:5px solid #fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-style:italic;font-stretch:110%;font-size:44px;color:#ffd21f;box-shadow:0 8px 22px #0009}
+/* placa de VS */
+#vs{position:absolute;inset:0;background:#0b1020;overflow:hidden}
+.pan{position:absolute;inset:0}.pan img{position:absolute;left:0;top:0;width:1080px;height:1920px}.pan u{position:absolute;inset:0}
+.pan.iz{clip-path:polygon(0 0,62% 0,38% 100%,0 100%)}.pan.iz u{background:linear-gradient(180deg,#123c9acc 0,#123c9a33 32%,#123c9a22 55%,#0b1020ee 100%)}
+.pan.de{clip-path:polygon(62% 0,100% 0,100% 100%,38% 100%)}.pan.de u{background:linear-gradient(180deg,#0b1020ee 0,#a5101822 45%,#a5101833 62%,#a51018cc 100%)}
+.fuego{font-weight:900;font-stretch:125%;font-style:italic;line-height:.8;padding:40px;background:linear-gradient(#fff 12%,#ffe14a 38%,#ff7a1a 62%,#d3121c 88%);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 3px #fff) drop-shadow(0 16px 0 #14213d) drop-shadow(0 0 45px #ff5a1f)}
+.noti{display:flex;gap:26px;align-items:center;width:960px;white-space:normal;background:#fffffff5;color:#14213d;border-radius:38px;padding:26px 36px 30px 30px;box-shadow:0 18px 50px #000a}
+.noti .ic{font-family:'Noto Color Emoji';font-size:100px;line-height:1}.noti small{display:block;font-weight:700;font-size:34px;color:#5b6475}.noti b{display:block;font-weight:900;font-stretch:80%;font-size:58px;line-height:1.08}
+.noti span{display:block;font-weight:700;font-size:40px;margin-top:6px}.noti em{font-style:normal;font-weight:900;background:#ffd21f;border-radius:10px;padding:0 14px 4px}
+canvas{position:absolute;inset:0}
+</style>
+<div id="som"></div><div id="e"></div><div id="fin"></div><canvas id="cf" width="1080" height="1920"></canvas><div id="e2"></div>
+<script src="tiempos.js"></script>
+<script>
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),P=(t,a,d)=>cl((t-a)/d),mix=(a,b,k)=>a+(b-a)*k,out=k=>1-(1-k)**3;
+const back=k=>{const c=1.9;return 1+(c+1)*(k-1)**3+c*(k-1)**2},rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+let E=document.getElementById('e');const el=h=>{const d=document.createElement('div');d.innerHTML=h;const n=d.firstElementChild;E.appendChild(n);return n};
+const C=(n,x,y,s=1,r=0,o=1)=>{n.style.opacity=o;n.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%) rotate(${r}deg) scale(${s})`};
+// entra con rebote en a, sale en b
+const pop=(t,a,b,e=.2,s=.12)=>{const k=back(P(t,a,e));return [k,cl(k*3)*(1-P(t,b-s,s))]};
+// --- tiempos: T = inicio de cada tramo del video; sv(pieza, segundo del crudo) = momento del video en que suena
+const T={},D={};for(const k in PLAN.T){T[k]=PLAN.T[k].t;D[k]=PLAN.T[k].d}const TOTAL=PLAN.total,YA=T.r1,FIN=T.fin+2.31;
+const sv=(n,s)=>{const p=PLAN.voz.find(v=>v.n===n);return p.v+(s-p.a)/p.tempo};
+const fmt=s=>s.replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/\|/g,'<br>');
+// subtítulos: [pieza, entra, sale (segundos del crudo), texto, estilo, pieza de salida]
+const SUB=[['gancho',.2,1.82,'Hoy reté a|*mis trabajadores*'],['gancho',1.84,3.0,'para ver *quién arma*'],['gancho',3.0,4.43,'*más rápido*|el extintor'],
+['son',4.5,6.2,'Nuestros *concursantes* son…'],['van',31.64,32.56,'Van a comenzar en…'],
+['a',10.6,12.86,'Ahora, una *aclaratoria*|muy importante'],['b',13.1,15.28,'Este reto es una|*dinámica interna*'],['c',16.54,19.1,'de compartir entre|*compañeros de trabajo*','','d'],
+['e',19.66,21.06,'y de resaltar|*habilidades*'],['e',21.06,22.8,'que tiene cada uno|de los *trabajadores*'],['f',23.2,24.42,'Pero dentro de|*Extinfuego*'],['f',24.42,26.02,'nosotros realizamos|un trabajo'],
+['g',27.26,29.12,'que incluya|*responsabilidad*'],['g',29.12,31.14,'y *seguridad*|al momento de trabajar'],
+['final',95.47,96.24,'El *ganador* es…'],['final',97.22,98.66,'¿Qué quiere de *premio*,|don Alberto?']]
+ .map(s=>({a:sv(s[0],s[1]),b:sv(s[5]||s[0],s[2]),n:el(`<div class="c sub ${s[4]||''}">${fmt(s[3])}</div>`),g:s[4]==='g'}));
+// --- título
+const t1=el('<div class="c ti" style="font-size:112px">¿Quién arma</div>'),t2=el('<div class="c ti" style="font-size:212px;color:#ffd21f;-webkit-text-stroke-width:18px;text-shadow:0 12px 0 #14213d">más rápido</div>'),t3=el('<div class="c ti" style="font-size:112px">un extintor?</div>');
+// --- placas de nombre
+const pd=el('<div class="c placa az"><span>JUGADOR 1</span><b>David</b></div>'),pa=el('<div class="c placa ro"><span>JUGADOR 2</span><b style="font-size:150px">Don Alberto</b></div>');
+// --- marcador
+const hud=el('<div id="hud"><div class="lado i"><div class="nom">DAVID</div><div class="barra"><i></i></div><div class="paso"></div></div><div class="vsb">VS</div><div class="lado d"><div class="nom">DON ALBERTO</div><div class="barra"><i></i></div><div class="paso"></div></div></div>');
+const [hD,hA]=[...hud.querySelectorAll('.lado')].map(l=>({l,nom:l.querySelector('.nom'),bar:l.querySelector('i'),paso:l.querySelector('.paso')}));
+// avance de cada uno (ilustrativo: 4 pasos, según lo que se ve en cámara) y paso en el que va
+const PAN=T.r3+.77;   // en r3 la cámara pasa de David a don Alberto
+const AV={D:[[YA,0],[T.r3+.7,.25],[T.r5+.5,.25],[T.r5+1.3,.14],[T.r6,.14],[T.r8,.25],[T.r8+2.5,.45],[T.listo,.5],[T.espera,.52],[T.rapido,.75],[T.david2,.97],[T.david2+.3,1]],
+          A:[[YA,0],[T.r2+2.5,.25],[PAN+1,.27],[T.r6+2,.5],[T.r7+2.5,.72],[T.r9,.75],[T.r9+3,.92],[T.listo-.06,.97],[T.listo,1]]};
+const PASO={D:[[T.van,'En sus marcas…'],[YA,'Tubo sifón'],[T.r3,'Válvula'],[T.espera,'Manguera'],[T.rapido,'Seguro y precinto'],[T.david2+.3,'¡Listo! ✅']],
+            A:[[T.van,'En sus marcas…'],[YA,'Tubo sifón'],[PAN,'Válvula'],[T.r7,'Seguro y precinto'],[T.r9,'Manguera'],[T.listo,'¡LISTO! ✅']]};
+const lin=(k,t)=>{let v=k[0][1];for(let i=1;i<k.length;i++){if(t<k[i-1][0])break;v=t>=k[i][0]?k[i][1]:mix(k[i-1][1],k[i][1],(t-k[i-1][0])/(k[i][0]-k[i-1][0]))}return v};
+const ult=(k,t)=>{let v='';for(const[a,s]of k)if(t>=a)v=s;return v};
+const CAM={r2:'A',r6:'A',r7:'A',r9:'A',r10:'A',r5:'D',r5f:'D',r8:'D',rapido:'D',david2:'D'};   // quién está en cámara
+const tramo=t=>{let m='';for(const k in T)if(t>=T[k]&&t<T[k]+D[k])m=k;return m};
+// --- carrera
+const tagAcl=el('<div class="c tag" style="font-size:40px;border-radius:14px;padding:6px 22px 10px;background:#14213d;color:#fff;border:3px solid #ffd21f">⚠️ Aclaratoria importante</div>');
+const seg=el('<div class="c pill">🧯 No desarmes tu extintor en casa</div>');
+const agit=el('<div class="c meme">Los nervios<br>de la competencia</div>'),ceja=el('<div class="c emo" style="font-size:170px">😅</div>');
+const lupa=el('<div class="c" style="width:460px;height:460px;border-radius:50%;border:12px solid #fff;overflow:hidden;box-shadow:0 16px 44px #000c;background:#14213d"><img src="img/gag.jpg" style="display:block;width:100%;height:100%"></div>');
+const ajuste=el('<div class="c meme" style="font-size:104px">Último ajuste…</div>'),llave=el('<div class="c emo" style="font-size:170px">🔧</div>');
+const sello=el('<div class="c sello">¡LISTO!</div>'),sello2=el('<div class="c sello" style="font-size:150px;background:#2f7df6">¡LISTO!</div>');
+const aun=el('<div class="c pill">👆 David sigue armando</div>');
+const esp=el('<div class="c meme" style="font-size:104px">Don Alberto<br>esperando a David:</div>'),reloj=el('<div class="c emo" style="font-size:150px">⏳</div>');
+const ff=el('<div class="c pill" style="font-size:54px;font-weight:900;background:#ee252ceb">⏩ x5</div>'),mient=el('<div class="c sub">Mientras tanto, <em>David</em>…</div>');
+const fah=el('<div class="c meme" style="font-size:104px">FAHHH</div>'),fcara=el('<div class="c emo" style="font-size:130px">😩</div>');
+const desp=el('<div class="c tag">⏱ +20 segundos después…</div>');
+// --- final
+const gan=el('<div class="c gan"><span>Ganador</span><b>Don Alberto</b></div>'),copa=el('<div class="c emo" style="font-size:210px">🏆</div>');
+const au=el('<div class="c sub g"><em>¡Aumento!</em></div>'),ch=el('<div class="c sub g">y <em>churrasco</em></div>'),plata=el('<div class="c emo">💰</div>'),carne=el('<div class="c emo">🥩</div>');
+E=document.getElementById('e2');
+const noti=el('<div class="c noti"><div class="ic">📩</div><div><small>Solicitud de premio · ahora</small><b>Aumento 💰 + churrasco 🥩</b><span>Estado: <em>en revisión…</em> ⏳</span></div></div>');
+const f1=el('<div class="c ti" style="font-size:150px;-webkit-text-stroke:0;text-shadow:none">¿Se ganó<br>el churrasco?</div>'),f0=el('<div class="c emo" style="font-size:230px">🥩</div>');
+const f2=el('<div class="c tag" style="font-size:62px">Comenta SÍ o REVANCHA 🔥</div>'),logo=el('<img class="c" src="img/logo-dark.svg" style="width:540px">'),wsp=el('<div class="c" style="font-weight:800;font-stretch:90%;font-size:50px">📲 WhatsApp <b style="font-weight:900;color:#ffd21f">67752337</b></div>');
+// --- VS y cuenta, por encima de todo
+const vs=el('<div id="vs"><div class="pan iz"><img src="img/vs-david.jpg"><u></u></div><div class="pan de"><img src="img/vs-alberto.jpg"><u></u></div></div>'),[pI,pDe]=vs.children;
+const raya2=el('<div class="c" style="width:24px;height:2200px;background:#fff;box-shadow:0 0 40px #fff"></div>'),vsT=el('<div class="c fuego" style="font-size:350px">VS</div>');
+const vn1=el('<div class="c ti" style="font-size:150px;-webkit-text-stroke-width:16px">DAVID</div>'),vn2=el('<div class="c ti" style="font-size:118px;-webkit-text-stroke-width:16px">DON<br>ALBERTO</div>');
+const cnt=['3','2','1','¡YA!'].map((n,i)=>el(`<div class="c fuego" style="font-size:${i<3?760:330}px">${n}</div>`));
+const raya=el('<div class="c" style="width:1500px;height:26px;background:linear-gradient(90deg,#fff0,#fff,#fff0)"></div>'),flash=el('<div style="position:absolute;left:0;top:0;width:1080px;height:1920px;background:#fff"></div>');
+const som=document.getElementById('som'),fin=document.getElementById('fin'),cf=document.getElementById('cf'),x=cf.getContext('2d');
+const COL=['#ee252c','#ffd21f','#ffffff','#1fb86a','#3b82f6'];
+function confeti(t,t0){x.clearRect(0,0,1080,1920);const u=t-t0;if(u<0||u>3.2)return;for(let i=0;i<150;i++){const a=-Math.PI/2+(rnd(i)-.5)*2.2,v=900+rnd(i+7)*1300,px=540+Math.cos(a)*v*u*(1-.12*u)+(rnd(i+3)-.5)*300,py=1150+Math.sin(a)*v*u+1500*u*u;
+ x.save();x.translate(px,py);x.rotate(u*(4+rnd(i+1)*9)+i);x.globalAlpha=cl(3.2-u)*cl(u*8);x.fillStyle=COL[i%5];x.fillRect(-13,-7,26+rnd(i+5)*12,14);x.restore()}}
+const CU=[0,1,2].map(i=>T.cuenta+i*D.cuenta/3).concat(YA),GAN=sv('final',96.26),AUM=sv('final',98.84),CHU=sv('final',99.3),VOa=sv('a',10.6),VOd=sv('d',19.1),VOe=sv('e',19.66),VOg=sv('g',31.14);
+function render(t){
+ const m=tramo(t);let fl=0;
+ // título (ya está puesto en el primer cuadro)
+ {const s=1-P(t,T.son-.22,.2);[[t1,300,-.3],[t2,442,-.2],[t3,588,-.1]].forEach(([n,y,a])=>{const k=back(P(t,a,.3));C(n,540,y,mix(.6,1,k),-3,cl(k*3)*s)})}
+ // placas de nombre
+ {const[k,o]=pop(t,T.david+.02,T.david+D.david,.16,.06);C(pd,540,1300,mix(1.7,1,out(P(t,T.david+.02,.16))),-3,o)}
+ {const[k,o]=pop(t,T.alberto+.1,T.alberto+D.alberto,.16,.06);C(pa,540,1300,mix(1.7,1,out(P(t,T.alberto+.1,.16))),-3,o)}
+ // placa de VS
+ {const u=t-T.vs,on=u>=0&&u<D.vs,z=P(u,D.vs-.12,.12);vs.style.opacity=on?1-z:0;vs.style.transform=`scale(${1+.12*z})`;
+  const ki=out(P(u,0,.14)),sh=u>.133&&u<.43?Math.sin(u*90)*7*(1-P(u,.133,.3)):0;pI.style.transform=`translate(${mix(-760,0,ki)+sh}px,0)`;pDe.style.transform=`translate(${mix(760,0,ki)-sh}px,0)`;
+  const kv=out(P(u,.133,.13));C(raya2,540,960,1,7.69,on?cl((u-.08)*12)*(1-z):0);C(vsT,540+sh,905,mix(3.4,1,kv),-6,on?cl((u-.133)*14)*(1-z):0);
+  const kn=back(P(u,.28,.18));C(vn1,290,322,mix(.5,1,kn),-4,on?cl(kn*3)*(1-z):0);C(vn2,715,1450,mix(.5,1,kn),-4,on?cl(kn*3)*(1-z):0);
+  if(u>=.133&&u<.3)fl=.8*(1-(u-.133)/.167)}
+ // cuenta 3-2-1-¡YA!
+ {let r=0;cnt.forEach((n,i)=>{const u=t-CU[i],d=i<3?D.cuenta/3:.62;if(u<0||u>=d){n.style.opacity=0;return}const k=out(cl(u/.13)),z=cl((u-d+.12)/.12);C(n,540,830,mix(3.2,1,k)*(1+z*.5),-6+rnd(Math.floor(t*30))*(u<.2?3:0),cl(u*14)*(1-z));r=1;C(raya,mix(-400,1500,cl(u/.35)),830+(i%2?90:-90),1,-14,1-cl(u/.35))});if(!r)raya.style.opacity=0;
+  const uy=t-YA;if(uy>=0&&uy<.18)fl=.75*(1-uy/.18)}
+ // marcador
+ {const k=out(P(t,T.van,.3))*(1-P(t,T.ganador-.1,.25));hud.style.opacity=k;hud.style.transform=`translateY(${mix(-240,0,k)}px)`;
+  const cam=m==='r3'?(t<PAN?'D':'A'):CAM[m]||'AD';
+  for(const[h,j]of[[hD,'D'],[hA,'A']]){const v=t<YA?0:lin(AV[j],t),on=cam.includes(j),hecho=v>=1;h.bar.style.width=(v*100)+'%';h.paso.textContent=ult(PASO[j],t);h.nom.style.color=hecho?'#6dfcab':on?'#ffd21f':'#fff';h.l.style.opacity=on||hecho?1:.72;
+   h.bar.style.filter=hecho?`brightness(${1.15+.25*Math.sin(t*14)})`:''}}
+ // aclaratoria en off: etiqueta sobre los subtítulos
+ {const on=t>=VOa-.1&&t<VOd+.1||t>=VOe-.1&&t<VOg+.1,k=back(P(t,VOa-.1,.2));C(tagAcl,540,1292,mix(.6,1,k),-2,on?cl(k*3):0)}
+ {const a=sv('g',27.26),[k,o]=pop(t,a,VOg+.3,.22,.15);C(seg,540,378,mix(.6,1,k),0,o)}
+ // David voltea el cilindro
+ {const a=T.r5f,b=a+D.r5f,[k,o]=pop(t,a+.04,b,.2,.08);C(lupa,770,600,mix(.3,1,k)*(1+.04*P(t,a,D.r5f)),4,o);const[k2,o2]=pop(t,a+.16,b,.18,.08);C(agit,540,1340,mix(.6,1,k2),-3,o2);C(ceja,965,800,mix(.3,1,k2),12,o2)}
+ // último ajuste con la llave
+ {const a=T.r10+.15,[k,o]=pop(t,a,T.listo,.18,.06);C(ajuste,540,1380,mix(.6,1,k),-3,o);C(llave,170,520,mix(.3,1,k)*(1+.05*Math.sin(t*30)),-20+12*Math.sin(t*16),o)}
+ // ¡LISTO! de don Alberto
+ {const a=T.listo,k=out(P(t,a,.14)),o=cl((t-a)*14)*(1-P(t,T.espera-.12,.12));C(sello,600,1370,mix(2.6,1,k),-7,o);if(t>=a&&t<a+.16)fl=.7*(1-(t-a)/.16);
+  const[k2,o2]=pop(t,a+.5,T.espera,.2,.1);C(aun,600,735,mix(.6,1,k2),0,o2)}
+ // don Alberto esperando
+ {const a=T.espera+.1,[k,o]=pop(t,a,T.rapido,.2,.08);C(esp,540,1370,mix(.6,1,k),-3,o);C(reloj,770,400,mix(.3,1,k),Math.sin(t*5)*14,o)}
+ // cámara rápida
+ {const a=T.rapido,b=T.david2,[k,o]=pop(t,a,b,.16,.08);C(ff,885,392,mix(.6,1,k)*(1+.06*Math.sin(t*22)),0,o);C(mient,540,1420,mix(.85,1,k),0,o);
+  const u=t-a-.5,d=1.35,ok=u>=0&&u<d,kf=back(cl(u/.15)),of=ok?1-cl((u-d+.12)/.12):0;C(fah,380+Math.sin(t*60)*3,470+Math.cos(t*50)*3,mix(.4,1,kf)*(1+.1*cl(u/d)),-4,of);C(fcara,700,470,mix(.3,1,kf),Math.sin(t*20)*3,of)}
+ // David termina
+ {const a=T.david2,[k,o]=pop(t,a+.05,T.ganador,.2,.1);C(desp,540,400,mix(.6,1,k),-2,o);const k2=out(P(t,a+.55,.14));C(sello2,540,1380,mix(2.4,1,k2),-6,cl((t-a-.55)*14)*(1-P(t,T.ganador-.1,.1)))}
+ // ganador
+ {const k=back(P(t,GAN,.32)),o=cl(k*3)*(1-P(t,T.churrasco-.15,.15));C(gan,540,400,mix(.5,1,k),-3,o);const k2=back(P(t,GAN+.2,.25));C(copa,900,650,mix(.3,1,k2)*(1+.05*Math.sin(t*12)),10,cl(k2*3)*(1-P(t,T.churrasco-.15,.15)));confeti(t,GAN)}
+ // aumento y churrasco
+ {const b=T.fin+.1,[k,o]=pop(t,AUM,b,.16,.1);C(au,540,330,mix(.5,1,k)*(1+.015*Math.sin(t*40)),-4,o);C(plata,150,640,mix(.3,1,k),-14,o);
+  const[k2,o2]=pop(t,CHU,b,.16,.1);C(ch,500,1390,mix(.5,1,k2)*(1+.015*Math.sin(t*40)),-4,o2);C(carne,790,1160,mix(.3,1,k2),12,o2)}
+ // notificación sobre el cuadro congelado
+ {const a=T.fin+.12,k=back(P(t,a,.3)),s=P(t,FIN-.1,.25);C(noti,540,mix(-160,420,k)-500*s,1,0,t>=a?1-s:0)}
+ // subtítulos
+ SUB.forEach(u=>{const on=t>=u.a&&t<u.b,k=back(P(t,u.a,.16));C(u.n,540,1420,mix(.85,1,k),0,on?1:0)});
+ // cierre
+ const kf=out(P(t,FIN,.35));fin.style.opacity=.92*kf;som.style.opacity=1-kf;
+ {const k=back(P(t,FIN+.05,.3));C(f0,540,470,mix(.3,1,k),-8+4*Math.sin(t*4),cl(k*3))}C(f1,540,mix(820,770,kf),1,0,kf);
+ {const k=back(P(t,FIN+.4,.3));C(f2,540,1030,mix(.6,1,k),-2,cl(k*3))}{const k=out(P(t,FIN+.6,.4));C(logo,540,mix(1320,1280,k),1,0,k);const k2=out(P(t,FIN+.8,.4));C(wsp,540,mix(1470,1450,k2),1,0,k2)}
+ flash.style.opacity=fl;
+}
+document.fonts.ready.then(async()=>{await document.fonts.load('900 60px Archivo');await Promise.all([...document.images].map(i=>i.decode().catch(()=>0)));render(0);window.ready=1});
+</script>
