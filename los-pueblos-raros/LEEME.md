@@ -102,7 +102,7 @@ TikTok tiene otro elenco (`motor2/elenco-tiktok.js`). Dante es el protagonista: 
 
 Los nombres escritos en pantalla y otros cambios por episodio van en `motor/tiktok.mjs`. TikTok sale automático: el hilo de las cuentas lo programa con el enlace del repo.
 
-**Atajo para los episodios que ya tienen la voz clonada de Dylan** (hipo, hoyo, devolver, mama, maleta, taper, uvas, abuelos, llegando): no hace falta voz nueva. Agregar el episodio a `CASTING` con `NUEVOS` en `motor2/elenco-tiktok.js`, copiar `w.json`, `dur.json` y `voz.mp3` a `tiktok/EPISODIO/`, y usar la mezcla original (`ffmpeg -i EPISODIO/audio.flac tiktok/EPISODIO/audio.wav`). Seguir desde `TK=1 bash motor/build.sh EPISODIO`, sin los pasos de audio. Ejemplos: `tiktok/uvas`, `tiktok/maleta`, `tiktok/hoyo`.
+**Atajo para los episodios que ya tienen la voz clonada de Dylan** (hipo, hoyo, devolver, mama, maleta, taper, uvas, abuelos, llegando; los nueve ya están hechos): no hace falta voz nueva. Agregar el episodio a `CASTING` con `NUEVOS` en `motor2/elenco-tiktok.js`, copiar `w.json`, `dur.json` y `voz.mp3` a `tiktok/EPISODIO/`, y usar la mezcla original (`ffmpeg -i EPISODIO/audio.flac tiktok/EPISODIO/audio.wav`). Seguir desde `TK=1 bash motor/build.sh EPISODIO`, sin los pasos de audio. Los nombres en pantalla ("NICO" pasa a "DANTE") y los dibujos se corrigen en `motor/tiktok.mjs`. Mirar todas las fotos antes de grabar: buscar mujeres cambiadas por hombres, dos personajes iguales y al abuelo vestido de Dante.
 
 ### Historia nueva solo de TikTok
 
