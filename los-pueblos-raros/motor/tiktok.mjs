@@ -17,6 +17,7 @@ const C={
  devolver:[["'NICO'","'DANTE'"]],
  abuelos:[["shirt:'#ffffff',sleeve:'#ffffff',pants:'#ffffff',bufanda:0,","shirt:'#fffdf8',sleeve:'#fffdf8',pants:'#fffdf8',hair:'#17141c',skin:'#f7d3b8',iris:'#5a3a22',bufanda:0,"],["P(p,{shirt:'#ffc83a',sleeve:'#fffdf2',liso:1,pants:'#5a4a8a'","P(p,{shirt:'#e8962e',sleeve:'#e8962e',liso:1,pants:'#44506a'"],["rot('NICO'","rot('DANTE'"],["skin:'#f6cfae',sleeve:'#12a8b8',flat:1","skin:'#f7d3b8',sleeve:'#e5322d',flat:1"]],
  llegando:[["tx='NICO'","tx='DANTE'"],["papel(s,'NICO',.5,.3,'#d8362c',250)","papel(s,'DANTE',.5,.3,'#d8362c',210)"],["papel(c,'NICO',.44,.26,'#d8362c',250)","papel(c,'DANTE',.44,.26,'#d8362c',210)"]],
+ casa:[["const abuJ=(p,o={})=>P(p,C.abuela({shirt:'#e88aa8',sleeve:'#e88aa8',skirt:'#5a4aa0'","const abuJ=(p,o={})=>P(p,C.abuela({shirt:'#2fa89d',sleeve:'#2fa89d',skirt:'#6a4ab0'"],["const abueJ=(p,o={})=>P(p,{shirt:'#4a8ad0',sleeve:'#4a8ad0'","const abueJ=(p,o={})=>P(p,{shirt:'#e8962f',sleeve:'#e8962f'"]],
  uvas:[["sph(q.head,.13,'#f6cfae'","sph(q.head,.13,'#f7d3b8'"]],
  // sin capa: Dante va siempre con la misma ropa
  medias:[["return q};","if(q.capa)q.capa.visible=false;return q};"]],

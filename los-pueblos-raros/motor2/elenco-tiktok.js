@@ -22,7 +22,7 @@ const FIJOS={
 const COMUN={'#5a7ac8':'profe','#c23f6a':'profe','#e8703a':'vecino','#3f9ad0':'vecino','#5a8a4a':'vecino','#ffffff':'panadero','#f6efe6':'panadero','#f6efe2':'panadero','#f3e3c8':'rosa','#e8e0cc':'chucho','#b99ad6':'abuela','#e88aa8':'abuela','#2f8f6b':'vecina','#f4c430':'rulo','#4f9ac0':'chucho','#3f7fd1':'rulo'};
 const NUEVOS={'#12a8b8':'dante','#2fa87a':'mama','#d8503a':'papa','#ffd23a':'lucia','#4a8ad0':'abuelo'}; // la familia de elenco.js (episodios desde el hipo)
 const CASTING={
- uvas:NUEVOS,maleta:NUEVOS,hoyo:NUEVOS,hipo:NUEVOS,taper:NUEVOS,mama:NUEVOS,devolver:NUEVOS,abuelos:{...NUEVOS,'#ffc83a':'abuelo'},llegando:NUEVOS,
+ uvas:NUEVOS,maleta:NUEVOS,hoyo:NUEVOS,hipo:NUEVOS,taper:NUEVOS,mama:NUEVOS,devolver:NUEVOS,abuelos:{...NUEVOS,'#ffc83a':'abuelo'},llegando:NUEVOS,sombras:{...NUEVOS,'#4a78c8':'papa'},casa:NUEVOS,sopa:NUEVOS,
  lluvia:{'#ffc93a':'dante','#3f8f6a':'papa','#d8405a':'mama'},
  llama:{'#ffc93a':'dante','#3f8f6a':'papa'},
  piedra:{'#ff9a3a':'dante','#c2503f':'abuelo','#3f8f7a':'tioAbuelo'},
