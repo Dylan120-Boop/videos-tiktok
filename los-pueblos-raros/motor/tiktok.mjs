@@ -19,6 +19,10 @@ const C={
  llegando:[["tx='NICO'","tx='DANTE'"],["papel(s,'NICO',.5,.3,'#d8362c',250)","papel(s,'DANTE',.5,.3,'#d8362c',210)"],["papel(c,'NICO',.44,.26,'#d8362c',250)","papel(c,'DANTE',.44,.26,'#d8362c',210)"]],
  casa:[["const abuJ=(p,o={})=>P(p,C.abuela({shirt:'#e88aa8',sleeve:'#e88aa8',skirt:'#5a4aa0'","const abuJ=(p,o={})=>P(p,C.abuela({shirt:'#2fa89d',sleeve:'#2fa89d',skirt:'#6a4ab0'"],["const abueJ=(p,o={})=>P(p,{shirt:'#4a8ad0',sleeve:'#4a8ad0'","const abueJ=(p,o={})=>P(p,{shirt:'#e8962f',sleeve:'#e8962f'"]],
  uvas:[["sph(q.head,.13,'#f6cfae'","sph(q.head,.13,'#f7d3b8'"]],
+ puerta:[["skin:'#f3c8a6',sleeve:'#1fb5b0'","skin:'#f7d3b8',sleeve:'#e5322d'"],["skin:'#f3c8a6',sleeve:'#1fb5b0'","skin:'#f7d3b8',sleeve:'#e5322d'"]],
+ salud:[["box(n.head,.74,.2,.66,'#d8405a',0,.56,0,.08)","box(n.head,.98,.26,.9,'#d8405a',0,.6,0,.1)"]],
+ // la voz de la chancla dice Dante
+ chancla:[["const DES='#f6cfae';const ND=(p,o={})=>Nic(p,{shoe:DES,...o});","const DES='#f7d3b8';const ND=(p,o={})=>{const q=Nic(p,o);q.legs.forEach(l=>l.f.traverse(e=>{if(e.isMesh)e.material=new T.MeshStandardMaterial({color:DES,roughness:.6})}));return q};"],["SI('porque nico'","SI('porque dante'"],["SI('nico bano'","SI('dante bano'"],["SI('nico quiso'","SI('dante quiso'"],["SI('a nico le cayo'","SI('a dante le cayo'"],["SI('nico me recogio'","SI('dante me recogio'"]],
  // sin capa: Dante va siempre con la misma ropa
  medias:[["return q};","if(q.capa)q.capa.visible=false;return q};"]],
 };
