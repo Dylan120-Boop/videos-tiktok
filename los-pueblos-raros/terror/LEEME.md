@@ -18,3 +18,6 @@ Una parte, de principio a fin (desde `los-pueblos-raros/`, después de `npm i`):
 - En `motor.js`: `grande(u,'10')` número de cuenta regresiva; `listo({estilo:'tela'})` portada con letras de tela cosida.
 - `muneco1/coro.py`: la gente cuenta, hecho con copias de la misma voz en otro tono. Después `bash muneco1/mezcla.sh .9 .75`.
 - Final: tus manos son de trapo y el muñeco tiene tu cara. A, le quitas tu chaqueta; B, te escondes hasta las doce.
+
+## El muñeco, parte 2 (muneco2/)
+Base más completa de la serie: `base2` (limpia todo antes de cada toma), muñeco de la calle (DT), muñeco de la abuela (AD), chaqueta vacía `sola()`, paja que vuela `vuela()`. En gente.js la boca tiene `hueco()`: el interior y los dientes siguen la curva; `sonrisa(boca,k)` guarda `sk` y lo llama. Audio: `campana`, `rasga`, `forcejeo`. Grabar siempre en segundo plano (nohup): cada tramo de 150 cuadros tarda unos 2 minutos.
