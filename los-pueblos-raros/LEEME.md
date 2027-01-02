@@ -53,7 +53,19 @@ Las referencias solo sirven como nivel de calidad; no se copian personajes, hist
 | Una palabra grande con rebote | subtítulos de `cola.js`: una o dos palabras |
 | Cortes rápidos, de unos 1,4 a 2,4 segundos de promedio | acercamiento automático en las tomas de más de 2,1 s; `s.solo` lo evita |
 
-Lo que este motor no alcanza: telas y pelo que se mueven solos, luz que rebota de verdad y desenfoque de cámara. Para eso haría falta un programa 3D completo como Blender y un equipo potente.
+Tela que se arrugue de verdad sigue sin alcanzarse: haría falta un programa 3D completo como Blender y un equipo potente.
+
+## Calidad (desde el 2 de enero de 2027)
+
+Se activa con `const CALIDAD=2;` al lado de `const ESTILO='claro';`. Código en `motor2/calidad.js`; ejemplo de todo en `muestra/escenas.js`. Sin esa línea, los episodios viejos salen como antes.
+
+- **Movimiento, solo:** codos y rodillas que doblan, resortes en brazos, piernas, cuerpo y cabeza (nada salta de una pose a otra), gestos al hablar, pelo y bufanda que siguen al cuerpo. Se ajusta por personaje: `p.codo=[a,b]`, `p.rodilla=[a,b]`, `p.seco=1` (sin resortes), `p.quieto=1` (sin balanceo, para estatuas). Un vaivén muy rápido del brazo (más de 15 por segundo) sale más chico.
+- **Imagen, sola:** luz que rebota, sombra de contacto, fondo fuera de foco, luz más de costado. En la escena: `s.borroso=0` quita el desenfoque (letreros del fondo que se leen), `s.contacto=0`, `s.luzFija=1`.
+- **Cámaras:** `CAM.bajo, alto, aereo, lado, hombro, cosa, cara, sigue`. No más de dos tomas seguidas de frente. `lado` mira desde la derecha: girar a los dos personajes un poco hacia la cámara para que se vean las caras.
+- **Lugares:** `PLAZA2()` (pasto, faroles, bancas, macetas, banderines y nubes que se mueven) y `CUARTO2(color,{cort,alf,piso,noche,vx})` (esquina, ventana, cortinas, cuadros, alfombra).
+- **Revisar el movimiento:** además de dos fotos por toma, pedir 6 a 8 tiempos seguidos cada 0,1 s en las tomas con acción.
+- Sirve también con el elenco de TikTok (`TK=1` y `// usa plaza y elenco y dante`): probado con Dante, Rulo, Vale, don Chucho, la abuela y el alcalde.
+- Cada cuadro tarda más: calcular unos 50 minutos de grabación por episodio de 2 minutos (en la nube, 4 procesos).
 
 ## Al hacer un episodio nuevo
 
@@ -74,12 +86,6 @@ Poner `const ESTILO='claro';` en `escenas.js`, después de `// usa plaza`. Cambi
 Buscar qué se ve ahora: `node motor/viral_buscar.cjs en-este-pueblo-roblox in-this-town-roblox-story ...` (mide), `node motor/viral_textos.cjs usuario/video/ID ...` (lee lo que dicen) y `node motor/viral_fotos.cjs usuario/video/ID ...` (16 fotos). Solo para estudiar: no guardar en el repositorio videos, fotos ni textos de otros.
 
 Protagonista fijo en Instagram y YouTube: `P(s,nico({x,z}))` (piel clara, pelo negro, chompa turquesa y bufanda roja; sin poncho ni gorro, por pedido de Dylan). Sale en la primera toma y cuenta la historia en primera persona. Los números de la regla van en un letrero sobre su cabeza (y≈2.7, ancho ≤1.65). `node motor/viral_cuenta.cjs usuario` lista los videos de una cuenta con hora y vistas.
-
-## Elenco y temas de música listos (desde el 28 de diciembre de 2026)
-
-- `motor2/elenco.js`: poner `// usa plaza y elenco` en la primera línea de `escenas.js`. Trae el elenco (`cast()`), decorados (`plaza`, `cuarto`, `kiosco`), objetos (papel, reloj, caja, perro, hoyo...) y `pl(inicio, decorado, [[personaje,{opciones}]], [cámara], fn)`, que aleja la cámara sola para que nadie quede bajo los subtítulos.
-- `motor/temas.mjs`: `abre('carpeta')` da los instrumentos y los temas `salta` (humor), `tierna` (emoción) y `tensa`. Se anclan a palabras de la voz con `en('frase', cuál)`. Ejemplos: `hipo/audio.mjs`, `hoyo/audio.mjs`, `devolver/audio.mjs`. Calle que corre detrás de quien corre y maleta con ruedas: `maleta/escenas.js`. Táper con tapa, comida, piano y mesa larga: `taper/escenas.js`. Chancho y sandía: `mama/escenas.js`.
-- `bash motor/ver.sh CARPETA`: dos fotos por toma en rejillas, para revisar antes de grabar.
 
 ## Cambiar la voz de un episodio ya hecho
 
