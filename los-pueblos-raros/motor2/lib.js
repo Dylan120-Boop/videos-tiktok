@@ -70,7 +70,7 @@ export function P(parent,o={}){
   const head=grp(up,0,.6,0);box(up,.2,.1,.2,skin,0,.6,0,.03);box(head,.62,.56,.54,skin,0,.28,0,.1);[-1,1].forEach(d=>box(head,.06,.12,.1,skin,d*.325,.25,.0,.028));
   const st={m:o.face||'smile',mk:1,lx:0,ly:0,ls:1,op:1,ek:1,ba:0,by:0,t:0,sudor:0,lagrima:0};const ca=cara({...o,nino:(o.leg||.42)<.35},st);const fp=add(head,new T.PlaneGeometry(.56,.56*FH/FW),new T.MeshStandardMaterial({map:ca.t,transparent:true,roughness:.55,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}),0,.27,.2735);fp.castShadow=false;fp.renderOrder=2;ca.pinta();
   const hc=o.hair||'#3a2015',som=o.bowler||o.straw||o.saturno||o.chullo||o.casco;
-  if(o.style==='bald')[-1,1].forEach(d=>box(head,.1,.22,.36,hc,d*.3,.33,-.06,.04));else if(!o.chullo)pelo(head,hc,o.style||'x',som);
+  if(o.style==='bald')[-1,1].forEach(d=>box(head,.1,.22,.36,hc,d*.3,.33,-.06,.04));else if(!o.chullo)o._pelo=pelo(head,hc,o.style||'x',som);
   if(o.style==='bun'){const b=sph(head,.18,hc,0,.79,-.1);b.scale.y=.85;add(head,new T.TorusGeometry(.13,.025,8,20),'#e8437a',0,.69,-.1).rotation.x=1.57}
   if(o.fem)[-1,1].forEach(d=>sph(head,.035,'#ffd24a',d*.345,.16,.03));
   if(o.style==='long'){box(head,.16,.05,.05,'#ff5d8f',.24,.58,.27,.02);sph(head,.05,'#ffd24a',.24,.58,.31)}
@@ -81,7 +81,7 @@ export function P(parent,o={}){
   if(o.chullo){const hh=grp(head,0,.065,0);const b=add(hh,new T.SphereGeometry(.39,28,16,0,7,0,1.6),'#d8352f',0,.4,-.01);b.scale.set(1,1.1,.92);
     cyl(hh,.392,.392,.06,'#ffd24a',0,.44,-.01).scale.z=.93;cyl(hh,.36,.375,.05,'#1fa39a',0,.56,-.01).scale.z=.93;cyl(hh,.327,.345,.04,'#fff3d6',0,.66,-.01).scale.z=.93;
     [-1,1].forEach(d=>{box(hh,.07,.3,.26,'#d8352f',d*.37,.26,-.02,.03);box(hh,.075,.05,.27,'#ffd24a',d*.37,.2,-.02,.02);cyl(hh,.015,.015,.2,'#ffd24a',d*.37,.03,-.02);sph(hh,.045,'#1fa39a',d*.37,-.08,-.02)});sph(hh,.09,'#ffd24a',0,.86,-.01)}
-  if(o.bufanda){const b=o.bufanda,b2=osc(b,-.07);F4(up,.3,.33,.13,b,0,.585,0,.72);F4(up,.315,.335,.05,b2,0,.55,0,.72);const c=grp(up,.13,.53,.2);box(c,.14,.34,.05,b,0,-.17,0,.02);[0,1].forEach(i=>box(c,.145,.035,.055,'#fff3d6',0,-.2-i*.07,0,.01));box(c,.15,.13,.09,b2,0,0,0,.03)}
+  if(o.bufanda){const b=o.bufanda,b2=osc(b,-.07);F4(up,.3,.33,.13,b,0,.585,0,.72);F4(up,.315,.335,.05,b2,0,.55,0,.72);const c=grp(up,.13,.53,.2);o._cola=c;box(c,.14,.34,.05,b,0,-.17,0,.02);[0,1].forEach(i=>box(c,.145,.035,.055,'#fff3d6',0,-.2-i*.07,0,.01));box(c,.15,.13,.09,b2,0,0,0,.03)}
   if(o.poncho){F4(up,.325,.36,.5,o.poncho,0,.33,0,.62);[['#ffd24a',.13],['#d8352f',.2],['#fff3d6',.27]].forEach(([q,y])=>{const r=.36-(y-.08)/.5*.035+.006;F4(up,r,r+.003,.045,q,0,y,0,.62)})}
   if(o.glasses)[-1,1].forEach(d=>{add(head,new T.TorusGeometry(.108,.012,8,28),'#c9a24a',d*.13,.262,.3)}),box(head,.06,.015,.015,'#c9a24a',0,.275,.305,.005);
   if(o.collar){box(up,.2,.07,.03,'#ffffff',0,.54,.165,.01);box(up,.05,.2,.02,'#d9b65a',0,.27,.18,.01);box(up,.13,.05,.02,'#d9b65a',0,.31,.18,.01)}
@@ -90,13 +90,13 @@ export function P(parent,o={}){
 
   if(o.stache){const G=[-1,1].map(d=>loft([[0,.165,.29],[d*.06,.175,.325],[d*.13,.15,.32],[d*.2,.175,.29]],.042,.8));const m=add(head,mergeGeometries(G),new T.MeshStandardMaterial({color:hc,vertexColors:true,roughness:.5,side:T.DoubleSide}));}
   if(o.barba){const G=[];for(let i=0;i<15;i++){const u=i/14*2-1;G.push(loft([[u*.325,.2-.2*Math.sqrt(1-u*u*.98),.17+.1*(1-u**4)],[u*.335,.06-.1*(1-u*u),.2+.12*(1-u**4)],[u*.27,-.1-.08*(1-u*u),.18+.11*(1-u*u)]],.062,.7))}add(head,mergeGeometries(G),new T.MeshStandardMaterial({color:hc,vertexColors:true,roughness:.5,side:T.DoubleSide}))}
-  const me={g,up,head,arms,legs,st,leg:.42,ek:1,look(x,y=0,s=1){st.lx=x;st.ly=y;st.ls=s},wide(k){me.ek=k},face(n){st.m=n;st.mk=1},
+  const me={g,up,head,arms,legs,st,o:{...o,sl,pa},pelo:o._pelo,cola:o._cola,falda:o._s,leg:.42,ek:1,look(x,y=0,s=1){st.lx=x;st.ly=y;st.ls=s},wide(k){me.ek=k},face(n){st.m=n;st.mk=1},
     setLeg(L){me.leg=L;up.position.y=L;legs.forEach(({l,m,f})=>{l.position.y=L;m.scale.y=L;f.position.y=-L+.08});if(o._r){o._r.scale.y=L+.1;o._r.position.y=(L+.1)/2+.03}},
     walk(t,sp=9,a=.6){const k=Math.sin(t*sp);legs[0].l.rotation.x=k*a;legs[1].l.rotation.x=-k*a;arms[0].rotation.x=-k*a;arms[1].rotation.x=k*a;up.position.y=me.leg+Math.abs(Math.cos(t*sp))*.05;up.rotation.z=.04*k;head.rotation.z=-.05*k},
-    idle(t,ph=0){st.t=t;const b=Math.sin(t*3+ph);up.scale.set(1-b*.006,1+b*.014,1-b*.006);head.rotation.z=Math.sin(t*1.7+ph)*.045;head.position.y=.6+Math.sin(t*3+ph-.5)*.006;const u=(t+ph*1.3)%2.7;st.op=u<.13?Math.abs(u-.065)/.065:1;st.ek=me.ek},
+    idle(t,ph=0){st.t=t;const b=Math.sin(t*3+ph);up.scale.set(1-b*.006,1+b*.014,1-b*.006);head.rotation.z=Math.sin(t*1.7+ph)*.045;head.position.y=.6+Math.sin(t*3+ph-.5)*.006;const u=(t+ph*1.3+1.3)%2.7;st.op=u<.13?Math.abs(u-.065)/.065:1;st.ek=me.ek},
     arm(i,x,z=0){arms[i].rotation.set(x,0,(i?1:-1)*z)},
     brow(a,y=0){st.ba=a;st.by=y},
-    talk(t,on,rest='smile'){if(!on){me.face(rest);return}const k=.5+.5*Math.sin(t*23)*Math.sin(t*9.3+1);st.m=k<.12?'flat':k>.4&&k<.5?'o':'open';st.mk=k;head.position.y+=.01*Math.sin(t*12)},
+    talk(t,on,rest='smile'){me.hab=on?1:0;if(!on){me.face(rest);return}const k=.5+.5*Math.sin(t*23)*Math.sin(t*9.3+1);st.m=k<.12?'flat':k>.4&&k<.5?'o':'open';st.mk=k;head.position.y+=.01*Math.sin(t*12)},
     pinta(){if(me.ek!==st.ek)st.ek=me.ek;ca.pinta()}};
   VIVOS.push(me);me.setLeg(o.leg||.42);me.arm(0,0,.05);me.arm(1,0,.05);return me}
 export const C={ // elenco

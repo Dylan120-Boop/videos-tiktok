@@ -1,10 +1,10 @@
-import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import {T,M,add,box,cyl,sph,grp,rng,cl,ss,pop,lerp,sign,P,C,sky,light,town,win,dog,VIVOS,loft} from './lib.js';
 // contorno luminoso suave en los materiales
 T.ShaderChunk.opaque_fragment='#ifdef STANDARD\n{float rf=pow(1.-saturate(abs(dot(normal,normalize(vViewPosition)))),3.2);outgoingLight+=(diffuseColor.rgb*.75+vec3(.10,.05,.16))*rf*.55;}\n#endif\n'+T.ShaderChunk.opaque_fragment;
 const W=1080,H=1920,DUR=window.DUR;const cam=new T.PerspectiveCamera(35,W/H,.05,300);
 const mix=(a,b,k)=>a.map((v,i)=>lerp(v,b[i],k));
-const look=(p,t,f=35,roll=0)=>{cam.fov=f;cam.position.set(...p);cam.up.set(roll,1,0);cam.lookAt(...t);cam.updateProjectionMatrix()};
+const look=(p,t,f=35,roll=0)=>{cam.fov=f;cam.mira=t;cam.position.set(...p);cam.up.set(roll,1,0);cam.lookAt(...t);cam.updateProjectionMatrix()};
 const mv=(p0,p1,t0,t1,k,f0=35,f1=f0,r=0)=>{k=cl(k);look(mix(p0,p1,k),mix(t0,t1,k),lerp(f0,f1,k),r)};
 const S=[];const shot=(a,build)=>S.push({a,build});
 const nico=o=>({shirt:'#12a8b8',sleeve:'#12a8b8',liso:1,bufanda:'#e8283a',style:'spiky',hair:'#17131c',iris:'#5a3418',pants:'#2b3a67',shoe:'#f2f2f2',skin:'#f6cfae',nose:'#e8b592',leg:.28,...o}),papa=o=>({leg:.68,shirt:'#8a3b2a',pants:'#3b3f55',style:'x',hair:'#2a1a12',stache:1,skin:'#c0855a',...o}),mama=o=>C.mama({shirt:'#2f8f6b',...o});
